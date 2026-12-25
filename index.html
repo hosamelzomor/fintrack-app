@@ -2443,10 +2443,10 @@ const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 // users just press Connect and approve — no Google Cloud setup of their own.
 // A Client ID is a public identifier, not a secret. The data file is always
 // created in the CONNECTING USER's own Drive; the owner never sees it.
-// TODO(owner): fill in after publishing the OAuth consent screen to
-// production and adding this site's origin to Authorized JavaScript origins.
-// While empty, the app gracefully falls back to the manual setup flow.
-const DEFAULT_CLIENT_ID = '';
+// This is the public app's own OAuth client (project fintrack-503608,
+// consent screen published to Production, origin hosamelzomor.github.io
+// authorised). If ever emptied, the app falls back to manual setup.
+const DEFAULT_CLIENT_ID = '387068672098-dhcdca2mnvnaqe9ibjfg4hc94ouavfn1.apps.googleusercontent.com';
 let driveAccessToken = null;
 let driveFileId = null;
 let tokenClient = null;
