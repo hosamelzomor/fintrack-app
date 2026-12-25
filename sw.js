@@ -1,8 +1,8 @@
-/* FinTrack PUBLIC service worker — offline shell only.
+/* MoneyMap PUBLIC service worker — offline shell only.
    HTML is network-first so updates always win when online;
    the cache is only an offline fallback. Cross-origin requests
    (Google Drive / OAuth / fonts) are never intercepted or cached. */
-const CACHE = 'fintrack-public-shell-v1';
+const CACHE = 'fintrack-public-shell-v2';
 const SHELL = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

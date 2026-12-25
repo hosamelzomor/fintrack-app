@@ -1,6 +1,6 @@
 {
-  "name": "FinTrack \u2014 Personal Wealth Management",
-  "short_name": "FinTrack",
+  "name": "MoneyMap — Your money, mapped",
+  "short_name": "MoneyMap",
   "start_url": "./index.html",
   "scope": ".",
   "display": "standalone",

@@ -1,12 +1,12 @@
-# FinTrack
+# MoneyMap — خريطة فلوسك
 
-نظام إدارة مالية شخصي — بواسطة **Hossam Al-Zomor**
-Personal finance management system — by **Hossam Al-Zomor**
+خريطة فلوسك — نظام إدارة مالية شخصي بواسطة **Hossam Al-Zomor**
+Your money, mapped — personal finance by **Hossam Al-Zomor**
 
-FinTrack يساعدك تتابع حساباتك ومصاريفك وميزانياتك الشهرية، بالعربي والإنجليزي،
+MoneyMap يساعدك تتابع حساباتك ومصاريفك وميزانياتك الشهرية، بالعربي والإنجليزي،
 ويشتغل على الموبايل والكمبيوتر ويتثبت كتطبيق (PWA) ويشتغل من غير نت.
 
-FinTrack helps you track your accounts, expenses and monthly budgets, in Arabic
+MoneyMap helps you track your accounts, expenses and monthly budgets, in Arabic
 and English. It runs on phone and desktop, installs as an app (PWA), and works
 offline.
 
