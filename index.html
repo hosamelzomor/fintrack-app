@@ -115,12 +115,11 @@
   .nav button.active{background:var(--accent-soft);color:var(--accent-bright);}
   .nav button{position:relative;}
   .nav button .ic{display:flex;align-items:center;justify-content:center;flex:none;opacity:.9;}
-  .nav button .ic svg{width:18px;height:18px;display:block;transform:none;}
+  .nav button .ic{font-size:17px;line-height:1;}
   .nav button.active .ic{opacity:1;}
   .nav button.active::before{content:'';position:absolute;inset-inline-start:0;top:8px;bottom:8px;
     width:3px;border-radius:2px;background:var(--accent-bright);}
-  .nav .nav-more-btn{display:none;}
-  .nav-more-sheet{display:none;}
+
 
   .nav-footer{padding:14px 20px 0 20px;border-top:1px solid var(--border);margin-top:14px;}
   .nav-footer button{
@@ -468,33 +467,22 @@
       flex-direction:row;justify-content:flex-start;gap:2px;
       background:var(--surface);border-top:1px solid var(--border);border-right:none;
       padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));
+      overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+      scroll-behavior:smooth;scrollbar-width:none;
+      -webkit-mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+      mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);
     }
+    .nav::-webkit-scrollbar{display:none;}
     .nav button{
       flex-direction:column;gap:3px;align-items:center;justify-content:center;
-      flex:1 1 0;min-width:0;min-height:52px;padding:6px 2px;font-size:10px;text-align:center;
-      border-radius:10px;
+      flex:0 0 68px;width:68px;min-height:52px;padding:6px 2px;font-size:10px;text-align:center;
+      border-radius:10px;scroll-snap-align:center;
     }
-    .nav button.nav-secondary{display:none;}
-    .nav .nav-more-btn{display:flex;}
-    .nav button .ic svg{width:20px;height:20px;}
+    .nav button .ic{font-size:19px;}
     .nav button .lbl{line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
     .nav button.active::before{inset-inline-start:18px;inset-inline-end:18px;top:0;bottom:auto;
       width:auto;height:3px;border-radius:0 0 3px 3px;}
-    .nav-more-sheet{
-      position:fixed;inset-inline:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:71;
-      grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;
-      background:var(--surface);border:1px solid var(--border);border-radius:16px;
-      box-shadow:0 18px 50px rgba(0,0,0,.45);
-    }
-    .nav-more-sheet.open{display:grid;}
-    .nav-more-sheet button{
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-      min-height:64px;padding:10px 4px;background:none;border:none;border-radius:12px;
-      color:var(--text-muted);font-size:11.5px;font-weight:500;text-align:center;
-    }
-    .nav-more-sheet button .ic{display:flex;}
-    .nav-more-sheet button .ic svg{width:22px;height:22px;display:block;transform:none;}
-    .nav-more-sheet button.active{background:var(--accent-soft);color:var(--accent-bright);}
+
 
     .nav-footer{
       position:fixed;top:51px;left:0;right:0;z-index:65;
@@ -1004,19 +992,17 @@
       <div class="sub">Your money, mapped</div>
     </div>
     <nav class="nav" id="nav">
-      <button data-view="dashboard" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="lbl">Dashboard</span></button>
-      <button data-view="transactions"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M21 7H8"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h13"/></svg></span><span class="lbl">Transactions</span></button>
-      <button data-view="commitments"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg></span><span class="lbl">Commitments</span></button>
-      <button data-view="reports"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-7"/></svg></span><span class="lbl">Reports</span></button>
-      <button data-view="accounts" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span><span class="lbl">Accounts</span></button>
-      <button data-view="wealth" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6z"/></svg></span><span class="lbl">Wealth</span></button>
-      <button data-view="vehicles" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-2v-6l2-5h9l4 5h3a2 2 0 0 1 2 2v4h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M10 17h4"/></svg></span><span class="lbl">Vehicles</span></button>
-      <button data-view="budgets" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="lbl">Budgets</span></button>
-      <button data-view="categories" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41L11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><span class="lbl">Categories</span></button>
-      <button data-view="guide" class="nav-secondary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="lbl">دليل الاستخدام</span></button>
-      <button class="nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="lbl" id="nav-more-lbl">المزيد</span></button>
+      <button data-view="dashboard" class="active"><span class="ic">🧭</span><span class="lbl">Dashboard</span></button>
+      <button data-view="transactions"><span class="ic">💸</span><span class="lbl">Transactions</span></button>
+      <button data-view="commitments"><span class="ic">🔄</span><span class="lbl">Commitments</span></button>
+      <button data-view="reports"><span class="ic">📊</span><span class="lbl">Reports</span></button>
+      <button data-view="accounts"><span class="ic">🏦</span><span class="lbl">Accounts</span></button>
+      <button data-view="wealth"><span class="ic">💎</span><span class="lbl">Wealth</span></button>
+      <button data-view="vehicles"><span class="ic">🚗</span><span class="lbl">Vehicles</span></button>
+      <button data-view="budgets"><span class="ic">🎯</span><span class="lbl">Budgets</span></button>
+      <button data-view="categories"><span class="ic">🗂️</span><span class="lbl">Categories</span></button>
+      <button data-view="guide"><span class="ic">📖</span><span class="lbl">دليل الاستخدام</span></button>
     </nav>
-    <div class="nav-more-sheet" id="nav-more-sheet" role="menu"><button data-view="accounts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span><span class="lbl">Accounts</span></button><button data-view="wealth"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6z"/></svg></span><span class="lbl">Wealth</span></button><button data-view="vehicles"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-2v-6l2-5h9l4 5h3a2 2 0 0 1 2 2v4h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M10 17h4"/></svg></span><span class="lbl">Vehicles</span></button><button data-view="budgets"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="lbl">Budgets</span></button><button data-view="categories"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41L11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><span class="lbl">Categories</span></button><button data-view="guide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="lbl">دليل الاستخدام</span></button></div>
     <input type="file" id="file-import" accept="application/json" style="display:none;">
   </aside>
 
@@ -3107,34 +3093,14 @@ document.getElementById('btn-sidebar-toggle').addEventListener('click', ()=>{
   try{ localStorage.setItem('fintrack_sidebar_collapsed', collapsed ? '1' : '0'); }catch(e){}
 });
 document.getElementById('nav').addEventListener('click', e=>{
-  if(e.target.closest('#nav-more-btn')){
-    var sheet = document.getElementById('nav-more-sheet');
-    var open = sheet.classList.toggle('open');
-    document.getElementById('nav-more-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
-    return;
-  }
   const btn = e.target.closest('button[data-view]');
   if(!btn) return;
   showView(btn.dataset.view);
 });
-document.getElementById('nav-more-sheet').addEventListener('click', e=>{
-  const btn = e.target.closest('button[data-view]');
-  if(btn) showView(btn.dataset.view);
-});
-document.addEventListener('click', e=>{
-  var sheet = document.getElementById('nav-more-sheet');
-  if(sheet && sheet.classList.contains('open') && !e.target.closest('#nav-more-sheet') && !e.target.closest('#nav-more-btn')){
-    sheet.classList.remove('open');
-    document.getElementById('nav-more-btn').setAttribute('aria-expanded','false');
-  }
-});
 function showView(name){
-  document.querySelectorAll('.nav button, .nav-more-sheet button').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll(`.nav button[data-view="${name}"], .nav-more-sheet button[data-view="${name}"]`).forEach(b=>b.classList.add('active'));
-  var moreBtn = document.getElementById('nav-more-btn');
-  if(moreBtn && ['accounts','wealth','vehicles','budgets','categories','guide'].includes(name)) moreBtn.classList.add('active');
-  var sheet = document.getElementById('nav-more-sheet');
-  if(sheet){ sheet.classList.remove('open'); if(moreBtn) moreBtn.setAttribute('aria-expanded','false'); }
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  var _ab = document.querySelector(`.nav button[data-view="${name}"]`);
+  if(_ab){ _ab.classList.add('active'); try{ _ab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }catch(e){} }
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   renderAll();
@@ -8210,12 +8176,10 @@ function applyLang(lang){
     commitments:'nav_commitments',reports:'nav_reports',accounts:'nav_accounts',
     wealth:'nav_wealth',
     vehicles:'nav_vehicles',budgets:'nav_budgets',categories:'nav_categories',guide:'nav_guide'};
-  document.querySelectorAll('.nav button[data-view], .nav-more-sheet button[data-view]').forEach(function(btn){
+  document.querySelectorAll('.nav button[data-view]').forEach(function(btn){
     var lbl = btn.querySelector('.lbl');
     if(lbl && navMap[btn.dataset.view]) lbl.textContent = t(navMap[btn.dataset.view]);
   });
-  var moreLbl = document.getElementById('nav-more-lbl');
-  if(moreLbl) moreLbl.textContent = tt('المزيد','More');
 
   // Global icon toolbar tooltips
   var bl = document.getElementById('btn-lang-toggle'); if(bl) bl.dataset.tip = t('btn_lang');
