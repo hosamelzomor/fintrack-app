@@ -1087,6 +1087,115 @@
     body .settings-panel,body .notify-panel{top:112px !important;}
   }
 
+  /* ===== All-pages UX 2026-12-26 (late block: wins cascade) ===== */
+  .btn{min-height:40px;}
+  .btn.sm{min-height:40px;}
+  .btn.ghost{min-height:40px;}
+  .tag{font-size:11.5px;max-width:100%;}
+  .card h3{font-size:12px;}
+  .card .delta{font-size:12px;overflow-wrap:anywhere;}
+  .help-text{font-size:12px;}
+  .field label{font-size:12px;}
+  thead th{font-size:11.5px;}
+  .bsum-l{font-size:11.5px;} .bsum-f,.bsum-n{font-size:11.5px;overflow-wrap:anywhere;}
+  .bsum-v{white-space:nowrap;overflow:hidden;max-width:100%;font-size:clamp(13px,4vw,17px);}
+  .catpick-h{font-size:11.5px;} .catpick-chip small{font-size:11.5px;}
+  .catpick-btn.compact{min-height:40px;}
+  .catpick-btn-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .catpick-close{width:40px;height:40px;}
+  .section-title .hint{font-size:12px;}
+  .topbar .today{font-size:12px;}
+  .commit-card{min-width:0;overflow:hidden;}
+  .commit-card .meta,.commit-card .stats{font-size:11.5px;overflow-wrap:anywhere;}
+  .commit-card .name{overflow-wrap:anywhere;min-width:0;}
+  .commit-card .top{flex-wrap:wrap;gap:6px 10px;}
+  .commit-card .top>div{min-width:0;}
+  .commit-card .actions{display:flex;flex-wrap:wrap;gap:8px;}
+  .commit-card .actions .btn{flex:1 1 auto;white-space:normal;}
+  .commit-card .money-line{font-family:var(--font-mono);font-size:19px;font-weight:700;
+    margin:8px 0 2px;white-space:nowrap;overflow:hidden;max-width:100%;}
+  .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .grid.cols-2{grid-template-columns:2fr 1fr;}
+  .grid.cols-2>*{min-width:0;}
+  @media(max-width:900px){.grid.cols-3,.grid.cols-2,.grid.cols-4{grid-template-columns:minmax(0,1fr);}}
+  @media(max-width:640px){.grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .table-wrap tbody td{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+  .table-wrap tbody td.td-actions{flex-wrap:wrap;}
+  .table-wrap tbody td.td-actions .btn{white-space:nowrap;}
+  td .btn + .btn{margin-inline-start:8px;margin-left:0;}
+  [data-del-account],[data-del-asset],[data-del-liability],[data-del-commit],
+  [data-del-cat],[data-del-txn],[data-del-vehicle],[data-del-vlog],
+  [data-del-payment],[data-debt-del],[data-del-acc],[data-del-vdoc]{color:var(--negative) !important;}
+  /* Bare section headers (Wealth/gold/silver/diamonds) */
+  .head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .head-row h3{margin:0;font-size:15px;font-weight:700;}
+  /* Inline add-forms (debts/gold/silver/diamonds): styled, 40px */
+  #debts-section input,#debts-section select,
+  #gold-section input,#gold-section select,
+  #silver-section input,#silver-section select,
+  #diamonds-section input,#diamonds-section select{
+    min-height:40px;padding:9px 10px;background:var(--surface-2);
+    border:1px solid var(--border);color:var(--text);border-radius:7px;
+    box-sizing:border-box;max-width:100%;}
+  #debts-section .help-text{margin-bottom:0;}
+  details.commit-history summary{min-height:40px;display:flex;align-items:center;cursor:pointer;}
+  /* Wealth + debts cards: numbers never clip */
+  #wealth-cards .card{min-width:0;}
+  #wealth-cards .big{font-size:clamp(15px,2.2vw,23px);white-space:nowrap;overflow:hidden;max-width:100%;}
+  #debts-section .card .big{font-size:clamp(15px,4.5vw,23px);white-space:nowrap;overflow:hidden;max-width:100%;}
+  /* Filter bars */
+  #txn-filter-bar input,#txn-filter-bar select,#txn-filter-bar .catpick-btn,
+  #rep-filter-bar input,#rep-filter-bar select,#rep-filter-bar .catpick-btn,
+  #vlogs-filter-bar input,#vlogs-filter-bar select,#vlogs-filter-bar .catpick-btn{min-height:40px;}
+  #txn-filter-bar .catpick-btn,#rep-filter-bar .catpick-btn{width:100%;min-width:0;}
+  #txn-date-range input{flex:1;min-width:0;}
+  #txn-cat-dropdown,#rep-cat-dropdown,#vlogs-type-dropdown{
+    width:min(290px,calc(100vw - 24px)) !important;inset-inline-start:0;left:auto !important;}
+  #txn-pagination .btn{min-width:40px;}
+  /* Reports strip numbers fit 3-across */
+  #rep-summary-strip .num{font-size:clamp(11px,3.4vw,15px) !important;white-space:nowrap;overflow:hidden;max-width:100%;}
+  /* Guide readability */
+  #guide-root{max-width:780px;margin-inline:auto;}
+  .g-hero{flex-direction:column;}
+  .g-table-wrap{overflow-x:auto;}
+  .g-steps::before{inset-inline-start:17px;right:auto;}
+  .guide-tab{min-height:40px;}
+  html[lang="ar"] .g-section-title,html[lang="ar"] thead th{letter-spacing:normal;}
+  .modal{max-height:92dvh;overflow-x:hidden;}
+  .modal h2{overflow-wrap:anywhere;}
+  .modal-actions{display:flex;gap:10px;}
+  .modal-actions .btn{flex:1;}
+  input[type="checkbox"]{width:20px;height:20px;flex:none;}
+  @media (max-width:760px){
+    .btn.sm{min-height:40px;}
+    .table-wrap tbody td.td-actions .btn{min-height:40px;padding:9px 12px;font-size:12px;}
+    .tag{font-size:11.5px;}
+    .card h3{font-size:11.5px;}
+    .card .delta{font-size:11.5px;}
+    .help-text{font-size:11.5px;}
+    .field label{font-size:11.5px;}
+    .section-title .hint{font-size:11.5px;}
+    .topbar .today{font-size:11.5px;}
+    .commit-card .meta,.commit-card .stats{font-size:11.5px;}
+    .table-wrap tbody td[data-label]::before{font-size:11.5px;}
+    .table-wrap tbody td[data-label=""]::before{content:none;}
+    input,select,textarea,.field input,.field select,.field textarea,
+    .catpick-search input{font-size:16px !important;}
+    .empty{padding:24px 14px;}
+    .guide-tab{font-size:12px;padding:8px 12px;min-height:40px;}
+    .g-table-wrap tbody td{padding:8px 10px;font-size:12.5px;}
+    /* Wealth: hero net worth full width, rest 2-col */
+    #wealth-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px;}
+    #wealth-cards .card:first-child{grid-column:1/-1;}
+    #wealth-cards .card:first-child .big{font-size:30px;}
+    #wealth-cards .card{padding:12px;}
+    /* Debts summary: owed/owing side by side, net full width */
+    #debts-section .grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    #debts-section .grid.cols-3 .card:last-child{grid-column:1/-1;}
+    .modal-actions{bottom:-14px;border-top:1px solid var(--border);
+      padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));}
+  }
+
   /* ===== Negative amounts ± (2026-12-26) ===== */
   .neg-wrap{display:flex;gap:6px;align-items:stretch;min-width:0;}
   .neg-wrap>input{flex:1 1 auto;min-width:0;}
@@ -1115,13 +1224,13 @@
         'guide-ov-hero-sub': 'خريطة فلوسك — نظام إدارة مالية شخصي بواسطة Hossam Al-Zomor',
         'guide-ov-desc': 'MoneyMap نظام مالي شخصي متكامل يعمل في المتصفح مباشرةً — بدون سيرفرات خارجية أو اشتراكات. بياناتك عندك أنت فقط.',
         'guide-ov-pills': '<span class="g-pill">💾 يعمل بدون إنترنت بالكامل</span><span class="g-pill">🌐 مزامنة Google Drive اختيارية</span><span class="g-pill">🔒 بياناتك عندك أنت فقط</span><span class="g-pill">📱 يعمل على الموبايل والكمبيوتر</span>',
-        'guide-ov-rest': '<div class="g-section-title">هيكل النظام</div><div class="g-table-wrap"><table><thead><tr><th>القسم</th><th>وظيفته</th><th>الأهمية</th></tr></thead><tbody><tr><td><strong>الحسابات</strong></td><td>محافظك وحساباتك البنكية</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>المعاملات</strong></td><td>تسجيل دخل ومصروف وتحويل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الفئات</strong></td><td>تصنيف المصاريف والدخل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الالتزامات</strong></td><td>أقساط وجمعيات</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>المركبات</strong></td><td>تتبع مصاريف العربية والسكوتر</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>الميزانيات</strong></td><td>تحديد حد شهري لكل فئة</td><td><span class="g-badge">اختياري</span></td></tr><tr><td><strong>التقارير</strong></td><td>تحليل مصاريفك بالتفصيل</td><td><span class="g-badge">اختياري</span></td></tr></tbody></table></div><div class="g-section-title">الترتيب الموصى به للبداية</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">أضف حساباتك</div><div class="g-step-desc">روح صفحة <strong>الحسابات</strong> واضغط <strong>حساب جديد</strong>. أضف كل وعاء مالي عندك مع الرصيد الافتتاحي الصحيح.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">راجع الفئات</div><div class="g-step-desc">روح صفحة <strong>الفئات</strong> وعدّل التصنيفات اللي تناسبك.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">أضف مركباتك (لو عندك)</div><div class="g-step-desc">روح صفحة <strong>المركبات</strong> وأضف عربيتك أو سكوترك مع بيانات الزيت والوقود.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">ابدأ تسجيل المعاملات</div><div class="g-step-desc">اضغط <strong>+ معاملة جديدة</strong> من أي صفحة وسجّل مصاريفك ودخلك يومياً.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من زرار الإعدادات ⚙️ فوق اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div></div><div class="g-section-title">🧭 معالج إعداد البداية</div><p class="g-p">أول مرة تفتح MoneyMap هيقابلك معالج إعداد من ٤ خطوات: ١) حساباتك الأساسية وأرصدتها الافتتاحية (كاش، بنك، محفظة، أخرى — تقدر تضيف وتحذف وتسمي براحتك) ٢) ليك إيه وعليك إيه ولمين، مع تاريخ استحقاق وملحوظة اختيارية ٣) بنود الدخل والمصاريف وفروعها ٤) ملخص البداية: إجمالي أرصدتك، اللي ليك واللي عليك، وصافي مركزك الافتتاحي، وزر ربط Google Drive. كل خطوة فيها زر تخطي وزر رجوع، وفيه زر تغيير اللغة فوق في المعالج نفسه. تقدر تعيد فتح المعالج في أي وقت من زر «🧭 إعداد البداية» في أول صفحة الدليل.</p><div class="g-section-title">🏠 الداشبورد (الصفحة الرئيسية)</div><p class="g-p">الداشبورد بيبدأ بكارت كبير للفلوس الحرة (أهم رقم)، وتحته شريط فيه الرصيد الحالي (كاش + بنك + محافظ بكل العملات محوّلة لجنيه)، الالتزامات المتبقية (أقساط وجمعيات لسه عليك)، صافي المركز (الرصيد ناقص الالتزامات)، الفلوس الحرة (اللي معاك بعد ميزانيات الشهر المتبقية)، وكارت شهر واحد بيجمع دخل ومصاريف الشهر الحالي (دوس على أي رقم يعرض التفاصيل) ونسبة الادخار الشهر ده مقارنة بالشهر اللي فات. تحت الكروت: زر «+ معاملة جديدة» و«إضافة سريعة»، وجدول أرصدة الحسابات، وقسم «مواعيد قريبة» (أقساط ومواعيد جاية)، وآخر المعاملات. وفيه زر مطابقة مع الأرصدة الفعلية لكل الحسابات مرة واحدة.</p><div class="g-section-title">🧭 التنقل وشريط الأدوات</div><p class="g-p">على الموبايل: شريط الصفح اللي تحت فيه ١٠ صفح: 🏠 الداشبورد، 💸 المعاملات، 🤝 الالتزامات، 📊 التقارير، 🏦 الحسابات، 💎 الثروة، 🎯 الميزانيات، 🚗 المركبات، 🗂️ الفئات، 📖 الدليل. الشريط بيتسحب يمين وشمال عشان باقي الصفح تظهر، وفيه أسهم صغيرة على الجنب بتقول إن لسه فيه صفح مستخبية وبتختفي لما توصل للآخر، والدوس عليها بيزق الشريط. على اللابتوب الصفح كلها باينة في القائمة الجانبية. على الموبايل اللوجو فوق في النص لوحده في سطر، وتحتة على طول سطر الأيقونات كلها متوسّطة في النص، في العربي والإنجليزي: 🔔 جرس التنبيهات، 🌐 تغيير اللغة، ☀️/🌙 الوضع الليلي/النهاري، ☁️ حالة Drive، وزرار الإعدادات ⚙️ اللي جواه ربط Drive وتصدير نسخة احتياطية واستيراد نسخة احتياطية وتصفير النظام. ترتيب الأيقونات بيتماشى مع اتجاه اللغة. والأرقام الكبيرة في الكروت (ملايين فأكثر) بتتختصر زي 1.23M عشان تفضل جوه الكارت، والقيمة الكاملة بتظهر لما تقف على الرقم. وفي زرار سهم ↑ عائم بيظهر بعد ما تنزل لتحت في أي صفحة، ودوسة واحدة ترجعك لأول الصفحة.</p><div class="g-section-title">🔔 التنبيهات وتثبيت التطبيق</div><p class="g-p">جرس التنبيهات فوق عليه رقم أحمر بعدد التنبيهات الجديدة، وبيجمع: فلوس ليك أو عليك قرب ميعادها (٧ أيام) أو متأخرة، أقساط جاية (١٠ أيام) وموعد استلام الجمعية (٣٠ يوم)، تجديد رخصة أو تأمين أو مستندات المركبة (٣٠ يوم)، تغيير الزيت والوقود والقطع المتابَعة لما تقرب، وميزانية وصلت ٩٠٪ أو عدّت حدها. دوسة على أي تنبيه بتوديك لصفحته، وفتح الجرس بيعلّم اللي شفته كمقروء. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق في كل زيارة لحد ما تثبته، وبعد التثبيت مش هيظهر تاني. على آيفون التثبيت من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». النظام بيشتغل من غير نت، وأي تحديث جديد بيوصلك لوحده أول ما تفتح وانت متصل، من غير ما بياناتك تتأثر.</p><div class="g-section-title">🌐 اللغة والثيم والقوائم</div><p class="g-p">زر الكرة الأرضية فوق بيبدل بين العربي والإنجليزي فورًا (الاتجاه بيقلب مع اللغة واختيارك بيتحفظ)، وزر الشمس/القمر بيبدل الوضع النهاري والليلي. أي قائمة اختيار في النظام بتفتح كلوحة أزرار كبيرة سهلة الدوس، وفيها بحث لو البنود كتير، والأكثر استخدامًا بيظهروا الأول في اختيار الفئات.</p><div class="g-section-title">± كتابة مبلغ بالسالب</div><p class="g-p">خانات المبالغ والأرصدة (الرصيد الافتتاحي، المطابقة، المعاملات، اللي ليك وعليك، الأصول والالتزامات، أسعار شراء الدهب والفضة والألماس، وغيرها) جنبها زر ± صغير: اكتب الرقم عادي ودوس ± فيقلب سالب، ودوسة تانية ترجعه موجب. وتقدر كمان تكتب علامة السالب بنفسك في أول الرقم لو لوحة مفاتيحك فيها، لأن لوحات أرقام موبايلات كتير مفيهاش علامة سالب أصلًا. الأرقام العربية (٥٠٠) والفواصل (1,234.56) بتتفهم وبتتحول تلقائيًا وانت بتكتب.</p>'
+        'guide-ov-rest': '<div class="g-section-title">هيكل النظام</div><div class="g-table-wrap"><table><thead><tr><th>القسم</th><th>وظيفته</th><th>الأهمية</th></tr></thead><tbody><tr><td><strong>الحسابات</strong></td><td>محافظك وحساباتك البنكية</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>المعاملات</strong></td><td>تسجيل دخل ومصروف وتحويل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الفئات</strong></td><td>تصنيف المصاريف والدخل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الالتزامات</strong></td><td>أقساط وجمعيات</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>المركبات</strong></td><td>تتبع مصاريف العربية والسكوتر</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>الميزانيات</strong></td><td>تحديد حد شهري لكل فئة</td><td><span class="g-badge">اختياري</span></td></tr><tr><td><strong>التقارير</strong></td><td>تحليل مصاريفك بالتفصيل</td><td><span class="g-badge">اختياري</span></td></tr></tbody></table></div><div class="g-section-title">الترتيب الموصى به للبداية</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">أضف حساباتك</div><div class="g-step-desc">روح صفحة <strong>الحسابات</strong> واضغط <strong>حساب جديد</strong>. أضف كل وعاء مالي عندك مع الرصيد الافتتاحي الصحيح.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">راجع الفئات</div><div class="g-step-desc">روح صفحة <strong>الفئات</strong> وعدّل التصنيفات اللي تناسبك.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">أضف مركباتك (لو عندك)</div><div class="g-step-desc">روح صفحة <strong>المركبات</strong> وأضف عربيتك أو سكوترك مع بيانات الزيت والوقود.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">ابدأ تسجيل المعاملات</div><div class="g-step-desc">اضغط <strong>+ معاملة جديدة</strong> من أي صفحة وسجّل مصاريفك ودخلك يومياً.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من زرار الإعدادات ⚙️ فوق اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div></div><div class="g-section-title">🧭 معالج إعداد البداية</div><p class="g-p">أول مرة تفتح MoneyMap هيقابلك معالج إعداد من ٤ خطوات: ١) حساباتك الأساسية وأرصدتها الافتتاحية (كاش، بنك، محفظة، أخرى — تقدر تضيف وتحذف وتسمي براحتك) ٢) ليك إيه وعليك إيه ولمين، مع تاريخ استحقاق وملحوظة اختيارية ٣) بنود الدخل والمصاريف وفروعها ٤) ملخص البداية: إجمالي أرصدتك، اللي ليك واللي عليك، وصافي مركزك الافتتاحي، وزر ربط Google Drive. كل خطوة فيها زر تخطي وزر رجوع، وفيه زر تغيير اللغة فوق في المعالج نفسه. تقدر تعيد فتح المعالج في أي وقت من زر «🧭 إعداد البداية» في أول صفحة الدليل.</p><div class="g-section-title">🏠 الداشبورد (الصفحة الرئيسية)</div><p class="g-p">الداشبورد بيبدأ بكارت كبير للفلوس الحرة (أهم رقم)، وتحته شريط فيه الرصيد الحالي (كاش + بنك + محافظ بكل العملات محوّلة لجنيه)، الالتزامات المتبقية (أقساط وجمعيات لسه عليك)، صافي المركز (الرصيد ناقص الالتزامات)، الفلوس الحرة (اللي معاك بعد ميزانيات الشهر المتبقية)، وكارت شهر واحد بيجمع دخل ومصاريف الشهر الحالي (دوس على أي رقم يعرض التفاصيل) ونسبة الادخار الشهر ده مقارنة بالشهر اللي فات. تحت الكروت: زر «+ معاملة جديدة» و«إضافة سريعة»، وجدول أرصدة الحسابات، وقسم «مواعيد قريبة» (أقساط ومواعيد جاية)، وآخر المعاملات. وفيه زر مطابقة مع الأرصدة الفعلية لكل الحسابات مرة واحدة.</p><div class="g-section-title">🧭 التنقل وشريط الأدوات</div><p class="g-p">على الموبايل: شريط الصفح اللي تحت فيه ١٠ صفح: 🏠 الداشبورد، 💸 المعاملات، 🤝 الالتزامات، 📊 التقارير، 🏦 الحسابات، 💎 الثروة، 🎯 الميزانيات، 🚗 المركبات، 🗂️ الفئات، 📖 الدليل. الشريط بيتسحب يمين وشمال عشان باقي الصفح تظهر، وفيه أسهم صغيرة على الجنب بتقول إن لسه فيه صفح مستخبية وبتختفي لما توصل للآخر، والدوس عليها بيزق الشريط. على اللابتوب الصفح كلها باينة في القائمة الجانبية. على الموبايل اللوجو فوق في النص لوحده في سطر، وتحتة على طول سطر الأيقونات كلها متوسّطة في النص، في العربي والإنجليزي: 🔔 جرس التنبيهات، 🌐 تغيير اللغة، ☀️/🌙 الوضع الليلي/النهاري، ☁️ حالة Drive، وزرار الإعدادات ⚙️ اللي جواه ربط Drive وتصدير نسخة احتياطية واستيراد نسخة احتياطية وتصفير النظام. ترتيب الأيقونات بيتماشى مع اتجاه اللغة. وكل الصفح بنفس مبادئ الداشبورد: أزرار كبيرة للمس، خط واضح، أرقام الملايين مختصرة في الكروت والقيمة الكاملة عند الوقوف عليها، والحالات الفاضية فيها زرار للبدء. كارت كل التزام بيبين المتبقي بالجنيه وقيمة القسط الشهرية ونسبة المدفوع، وصافي الثروة هو الكارت البطل في صفحة الثروة. والأرقام الكبيرة في الكروت (ملايين فأكثر) بتتختصر زي 1.23M عشان تفضل جوه الكارت، والقيمة الكاملة بتظهر لما تقف على الرقم. وفي زرار سهم ↑ عائم بيظهر بعد ما تنزل لتحت في أي صفحة، ودوسة واحدة ترجعك لأول الصفحة.</p><div class="g-section-title">🔔 التنبيهات وتثبيت التطبيق</div><p class="g-p">جرس التنبيهات فوق عليه رقم أحمر بعدد التنبيهات الجديدة، وبيجمع: فلوس ليك أو عليك قرب ميعادها (٧ أيام) أو متأخرة، أقساط جاية (١٠ أيام) وموعد استلام الجمعية (٣٠ يوم)، تجديد رخصة أو تأمين أو مستندات المركبة (٣٠ يوم)، تغيير الزيت والوقود والقطع المتابَعة لما تقرب، وميزانية وصلت ٩٠٪ أو عدّت حدها. دوسة على أي تنبيه بتوديك لصفحته، وفتح الجرس بيعلّم اللي شفته كمقروء. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق في كل زيارة لحد ما تثبته، وبعد التثبيت مش هيظهر تاني. على آيفون التثبيت من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». النظام بيشتغل من غير نت، وأي تحديث جديد بيوصلك لوحده أول ما تفتح وانت متصل، من غير ما بياناتك تتأثر.</p><div class="g-section-title">🌐 اللغة والثيم والقوائم</div><p class="g-p">زر الكرة الأرضية فوق بيبدل بين العربي والإنجليزي فورًا (الاتجاه بيقلب مع اللغة واختيارك بيتحفظ)، وزر الشمس/القمر بيبدل الوضع النهاري والليلي. أي قائمة اختيار في النظام بتفتح كلوحة أزرار كبيرة سهلة الدوس، وفيها بحث لو البنود كتير، والأكثر استخدامًا بيظهروا الأول في اختيار الفئات.</p><div class="g-section-title">± كتابة مبلغ بالسالب</div><p class="g-p">خانات المبالغ والأرصدة (الرصيد الافتتاحي، المطابقة، المعاملات، اللي ليك وعليك، الأصول والالتزامات، أسعار شراء الدهب والفضة والألماس، وغيرها) جنبها زر ± صغير: اكتب الرقم عادي ودوس ± فيقلب سالب، ودوسة تانية ترجعه موجب. وتقدر كمان تكتب علامة السالب بنفسك في أول الرقم لو لوحة مفاتيحك فيها، لأن لوحات أرقام موبايلات كتير مفيهاش علامة سالب أصلًا. الأرقام العربية (٥٠٠) والفواصل (1,234.56) بتتفهم وبتتحول تلقائيًا وانت بتكتب.</p>'
       },
       en: {
         'guide-ov-hero-sub': 'Your money, mapped — personal finance by Hossam Al-Zomor',
         'guide-ov-desc': 'MoneyMap is a complete personal finance system that runs right in your browser — no external servers, no subscriptions. Your data stays with you.',
         'guide-ov-pills': '<span class="g-pill">💾 Works fully offline</span><span class="g-pill">🌐 Optional Google Drive sync</span><span class="g-pill">🔒 Your data stays with you</span><span class="g-pill">📱 Works on mobile and desktop</span>',
-        'guide-ov-rest': '<div class="g-section-title">System Layout</div><div class="g-table-wrap"><table><thead><tr><th>Section</th><th>What it does</th><th>Importance</th></tr></thead><tbody><tr><td><strong>Accounts</strong></td><td>Your wallets and bank accounts</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Transactions</strong></td><td>Record income, expenses and transfers</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Categories</strong></td><td>Classify your expenses and income</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Commitments</strong></td><td>Installments and rotating savings (جمعية)</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Vehicles</strong></td><td>Track car / scooter expenses</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Budgets</strong></td><td>Set a monthly limit per category</td><td><span class="g-badge">Optional</span></td></tr><tr><td><strong>Reports</strong></td><td>Detailed breakdown of your spending</td><td><span class="g-badge">Optional</span></td></tr></tbody></table></div><div class="g-section-title">Recommended Order to Get Started</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Add your accounts</div><div class="g-step-desc">Go to the <strong>Accounts</strong> page and click <strong>Add Account</strong>. Add every financial "bucket" you have, with the correct opening balance.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Review the categories</div><div class="g-step-desc">Go to the <strong>Categories</strong> page and adjust the classifications to fit you.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Add your vehicles (if any)</div><div class="g-step-desc">Go to the <strong>Vehicles</strong> page and add your car or scooter, with oil and fuel details.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">Start logging transactions</div><div class="g-step-desc">Click <strong>+ New Transaction</strong> from any page and log your income/expenses daily.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">Connect Google Drive (optional)</div><div class="g-step-desc">From the sidebar, click <strong>🔗 Connect Google Drive</strong> — this keeps your data saved and synced automatically.</div></div></div></div><div class="g-section-title">🧭 First-run setup wizard</div><p class="g-p">The first time you open MoneyMap, a 4-step setup wizard walks you through: 1) your accounts and opening balances (Cash, Bank, Wallet, Other — add, remove and rename freely) 2) who owes you and who you owe, with optional due date and note 3) income and expense categories and their subcategories 4) an opening summary: total balances, owed to you, you owe, your opening net position, and a Connect Google Drive button. Every step has Skip and Back, and there is a language button at the top of the wizard itself. Re-open it any time from the First-run setup button at the top of this guide.</p><div class="g-section-title">🏠 Dashboard (home page)</div><p class="g-p">The dashboard opens with one big Free Money card (the number that matters most), then a strip with Current Balance (cash + bank + wallets, all currencies converted to EGP), Outstanding Commitments (installments and rotating savings you still owe), Net Position (balance minus commitments), Free Money (what you hold after this month remaining budgets), and one Month card combining this month Income and Expenses (tap either number for details) and Savings Rate versus last month. Below the cards: a New Transaction button and a Quick Add row of one-tap shortcuts: record a commitment installment after confirming, or open a fuel transaction form pre-filled with its category, an account balances table, a Due Soon section, and Recent Transactions. There is also a reconcile-with-real-balances action for all accounts at once.</p><div class="g-section-title">🧭 Navigation and toolbar</div><p class="g-p">On mobile, the bottom bar holds 10 pages: 🏠 Dashboard, 💸 Transactions, 🤝 Commitments, 📊 Reports, 🏦 Accounts, 💎 Wealth, 🎯 Budgets, 🚗 Vehicles, 🗂️ Categories, 📖 Guide. Swipe it sideways to reveal the rest; small side arrows show that more pages are hidden, disappear at the end, and scroll the bar when tapped. On a laptop all pages sit in the sidebar. On mobile the logo sits centered on its own row at the top, with all the icons centered in one row right under it, in both languages: 🔔 notifications bell, 🌐 language, ☀️/🌙 light/dark theme, ☁️ Drive status, and a Settings ⚙️ button holding connect Drive, export backup, import backup, and reset system. Icon order follows the language direction. Large card numbers (millions and up) are abbreviated like 1.23M so they stay inside the card; the full value shows on hover/long-press. A floating ↑ button appears after scrolling down on any page; one tap returns you to the top.</p><div class="g-section-title">🔔 Notifications and installing the app</div><p class="g-p">The bell at the top carries a red count of new alerts: money owed to you or by you due within 7 days or overdue, installments due within 10 days and rotating-savings payouts within 30 days, vehicle licence/insurance/document renewals within 30 days, oil, fuel and tracked parts coming due, and budgets at 90% or over their limit. Tapping an alert opens its page; opening the bell marks what you saw as read. On mobile, an install banner invites you to install MoneyMap as an app on every visit until you install it, then it never shows again. On iPhone, install via Share then Add to Home Screen. The app works offline, and updates reach you automatically when you open it online, without touching your data.</p><div class="g-section-title">🌐 Language, theme and pickers</div><p class="g-p">The globe button switches Arabic and English instantly (direction flips with the language and your choice is saved); the sun/moon button toggles light and dark mode. Every dropdown opens as a sheet of big tap-friendly buttons, with search when there are many items, and most-used categories appear first in the category picker.</p><div class="g-section-title">± Entering a negative amount</div><p class="g-p">Amount and balance fields (opening balance, reconcile, transactions, debts owed to/by you, assets and liabilities, gold/silver/diamond purchase prices, and more) have a small ± button beside them: type the number normally and tap ± to make it negative; tap again to make it positive. You can also type the minus sign yourself at the start if your keyboard has one, since many phone numeric keyboards have no minus key at all. Arabic-Indic digits and comma grouping (1,234.56) are understood and converted automatically as you type.</p>'
+        'guide-ov-rest': '<div class="g-section-title">System Layout</div><div class="g-table-wrap"><table><thead><tr><th>Section</th><th>What it does</th><th>Importance</th></tr></thead><tbody><tr><td><strong>Accounts</strong></td><td>Your wallets and bank accounts</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Transactions</strong></td><td>Record income, expenses and transfers</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Categories</strong></td><td>Classify your expenses and income</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Commitments</strong></td><td>Installments and rotating savings (جمعية)</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Vehicles</strong></td><td>Track car / scooter expenses</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Budgets</strong></td><td>Set a monthly limit per category</td><td><span class="g-badge">Optional</span></td></tr><tr><td><strong>Reports</strong></td><td>Detailed breakdown of your spending</td><td><span class="g-badge">Optional</span></td></tr></tbody></table></div><div class="g-section-title">Recommended Order to Get Started</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Add your accounts</div><div class="g-step-desc">Go to the <strong>Accounts</strong> page and click <strong>Add Account</strong>. Add every financial "bucket" you have, with the correct opening balance.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Review the categories</div><div class="g-step-desc">Go to the <strong>Categories</strong> page and adjust the classifications to fit you.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Add your vehicles (if any)</div><div class="g-step-desc">Go to the <strong>Vehicles</strong> page and add your car or scooter, with oil and fuel details.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">Start logging transactions</div><div class="g-step-desc">Click <strong>+ New Transaction</strong> from any page and log your income/expenses daily.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">Connect Google Drive (optional)</div><div class="g-step-desc">From the sidebar, click <strong>🔗 Connect Google Drive</strong> — this keeps your data saved and synced automatically.</div></div></div></div><div class="g-section-title">🧭 First-run setup wizard</div><p class="g-p">The first time you open MoneyMap, a 4-step setup wizard walks you through: 1) your accounts and opening balances (Cash, Bank, Wallet, Other — add, remove and rename freely) 2) who owes you and who you owe, with optional due date and note 3) income and expense categories and their subcategories 4) an opening summary: total balances, owed to you, you owe, your opening net position, and a Connect Google Drive button. Every step has Skip and Back, and there is a language button at the top of the wizard itself. Re-open it any time from the First-run setup button at the top of this guide.</p><div class="g-section-title">🏠 Dashboard (home page)</div><p class="g-p">The dashboard opens with one big Free Money card (the number that matters most), then a strip with Current Balance (cash + bank + wallets, all currencies converted to EGP), Outstanding Commitments (installments and rotating savings you still owe), Net Position (balance minus commitments), Free Money (what you hold after this month remaining budgets), and one Month card combining this month Income and Expenses (tap either number for details) and Savings Rate versus last month. Below the cards: a New Transaction button and a Quick Add row of one-tap shortcuts: record a commitment installment after confirming, or open a fuel transaction form pre-filled with its category, an account balances table, a Due Soon section, and Recent Transactions. There is also a reconcile-with-real-balances action for all accounts at once.</p><div class="g-section-title">🧭 Navigation and toolbar</div><p class="g-p">On mobile, the bottom bar holds 10 pages: 🏠 Dashboard, 💸 Transactions, 🤝 Commitments, 📊 Reports, 🏦 Accounts, 💎 Wealth, 🎯 Budgets, 🚗 Vehicles, 🗂️ Categories, 📖 Guide. Swipe it sideways to reveal the rest; small side arrows show that more pages are hidden, disappear at the end, and scroll the bar when tapped. On a laptop all pages sit in the sidebar. On mobile the logo sits centered on its own row at the top, with all the icons centered in one row right under it, in both languages: 🔔 notifications bell, 🌐 language, ☀️/🌙 light/dark theme, ☁️ Drive status, and a Settings ⚙️ button holding connect Drive, export backup, import backup, and reset system. Icon order follows the language direction. Every page follows the same principles as the dashboard: large touch targets, readable type, millions abbreviated in cards with the full value on hover, and empty states with a start button. Each commitment card shows the remaining amount, the monthly installment, and the paid percentage; net worth is the hero card on the Wealth page. Large card numbers (millions and up) are abbreviated like 1.23M so they stay inside the card; the full value shows on hover/long-press. A floating ↑ button appears after scrolling down on any page; one tap returns you to the top.</p><div class="g-section-title">🔔 Notifications and installing the app</div><p class="g-p">The bell at the top carries a red count of new alerts: money owed to you or by you due within 7 days or overdue, installments due within 10 days and rotating-savings payouts within 30 days, vehicle licence/insurance/document renewals within 30 days, oil, fuel and tracked parts coming due, and budgets at 90% or over their limit. Tapping an alert opens its page; opening the bell marks what you saw as read. On mobile, an install banner invites you to install MoneyMap as an app on every visit until you install it, then it never shows again. On iPhone, install via Share then Add to Home Screen. The app works offline, and updates reach you automatically when you open it online, without touching your data.</p><div class="g-section-title">🌐 Language, theme and pickers</div><p class="g-p">The globe button switches Arabic and English instantly (direction flips with the language and your choice is saved); the sun/moon button toggles light and dark mode. Every dropdown opens as a sheet of big tap-friendly buttons, with search when there are many items, and most-used categories appear first in the category picker.</p><div class="g-section-title">± Entering a negative amount</div><p class="g-p">Amount and balance fields (opening balance, reconcile, transactions, debts owed to/by you, assets and liabilities, gold/silver/diamond purchase prices, and more) have a small ± button beside them: type the number normally and tap ± to make it negative; tap again to make it positive. You can also type the minus sign yourself at the start if your keyboard has one, since many phone numeric keyboards have no minus key at all. Arabic-Indic digits and comma grouping (1,234.56) are understood and converted automatically as you type.</p>'
       }
     },
     accounts: {
@@ -2119,6 +2228,12 @@ function fmtCompact(n){
   if(a >= 1e9) return (v/1e9).toFixed(2).replace(/\.?0+$/,'') + 'B';
   if(a >= 1e6) return (v/1e6).toFixed(2).replace(/\.?0+$/,'') + 'M';
   return fmtMoney(v);
+}
+function fmtCard(n){
+  const v = Number(n)||0, a = Math.abs(v);
+  if(a >= 1e5 && a < 999950) return (v/1e3).toFixed(1).replace(/\.0$/,'') + 'K';
+  if(a >= 999950 && a < 1e6) return (v<0?'-':'') + '1M';
+  return fmtCompact(v);
 }
 function fmtDate(d){
   if(!d) return '—';
@@ -3375,7 +3490,7 @@ function renderDashboard(){
     const bal = accountBalance(a);
     return `<tr>
       <td class="td-date" data-label="">${a.name}</td>
-      <td data-label="${t('th_type')}"><span class="tag">${a.type}</span></td>
+      <td data-label="${t('th_type')}"><span class="tag">${({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type}</span></td>
       <td class="amt ${bal<0?'neg':''}" data-label="${t('th_balance')}">${a.currency} ${fmtMoney(bal)}</td>
     </tr>`;
   }).join('') || `<tr><td colspan="3" class="empty">${t('empty_no_accounts')}<div><button type="button" class="btn sm" data-open-modal="account">+ ${tt('أضف حساب','Add account')}</button></div></td></tr>`;
@@ -3508,7 +3623,7 @@ function accountRowHTML(a, archivedView){
   const bal = accountBalance(a);
   return `<tr>
       <td class="td-date" data-label="">${a.name}${a.excludeFromNetWorth?` <span class="tag">${t('archived_tag')}</span>`:''}${a.hiddenFromAccountsList?` <span class="tag">${tt('مخفي','Hidden')}</span>`:''}</td>
-      <td data-label="${t('th_type')}"><span class="tag">${a.type}</span></td>
+      <td data-label="${t('th_type')}"><span class="tag">${({cash:tt('كاش','Cash'),bank:tt('بنك','Bank'),wallet:tt('محفظة','Wallet')})[a.type]||a.type}</span></td>
       <td data-label="${t('th_currency')}">${a.currency}</td>
       <td class="amt" data-label="${t('th_opening')}">${fmtMoney(a.openingBalance)}</td>
       <td class="amt ${bal<0?'neg':''}" data-label="${t('th_current_balance')}">${fmtMoney(bal)}</td>
@@ -3538,12 +3653,13 @@ function renderAccounts(){
       <td class="td-date" data-label="">${r.currency}${r.currency==='EGP' ? ' <span class="tag">base</span>' : ''}</td>
       <td class="amt" data-label="${t('th_rate_egp')}">
         <input type="number" step="0.0001" value="${r.rateToEGP}" data-fx="${r.currency}"
-          style="width:110px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 8px;text-align:right;font-family:var(--font-mono);">
+          style="width:120px;min-height:40px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:9px 8px;text-align:right;font-family:var(--font-mono);">
       </td>
     </tr>`).join('');
 
   const reconWrap = document.getElementById('recon-history-wrap');
   if(reconWrap){
+    reconWrap.style.display = (DB.reconciliations||[]).length ? 'block' : 'none';
     const recent = [...(DB.reconciliations||[])].sort((a,b)=> (b.date||'').localeCompare(a.date||'')).slice(0,15);
     const reconBody = document.getElementById('recon-history-body');
     if(reconBody){
@@ -3552,8 +3668,8 @@ function renderAccounts(){
         return `<tr>
           <td class="td-date" data-label="">${fmtDate(r.date)}</td>
           <td data-label="${t('th_account')}">${acc?acc.name:'—'}</td>
-          <td class="amt" data-label="">${fmtMoney(r.systemBalance)}</td>
-          <td class="amt" data-label="">${fmtMoney(r.actualBalance)}</td>
+          <td class="amt" data-label="${tt('النظام','System')}">${fmtMoney(r.systemBalance)}</td>
+          <td class="amt" data-label="${tt('الفعلي','Actual')}">${fmtMoney(r.actualBalance)}</td>
           <td class="amt ${r.difference<0?'neg':'pos'}" data-label="">${r.difference>0?'+':''}${fmtMoney(r.difference)}</td>
           <td data-label="">${r.source==='all' ? tt('مطابقة الكل','Reconcile All') : tt('فردي','Single')}</td>
         </tr>`;
@@ -3568,6 +3684,7 @@ function renderAccounts(){
   const pendingWrap = document.getElementById('pending-adj-wrap');
   if(pendingWrap){
     const pending = pendingAdjustments();
+    pendingWrap.style.display = pending.length ? 'block' : 'none';
     const pendingBody = document.getElementById('pending-adj-body');
     if(pendingBody){
       pendingBody.innerHTML = pending.map(padj=>{
@@ -3577,7 +3694,7 @@ function renderAccounts(){
         return `<tr>
           <td class="td-date" data-label="">${fmtDate(padj.date)}</td>
           <td data-label="${t('th_account')}">${acc?acc.name:'—'}</td>
-          <td class="amt ${cls}" data-label="">${sign}${padj.currency} ${fmtMoney(padj.amount)}</td>
+          <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${padj.currency} ${fmtMoney(padj.amount)}</td>
           <td class="td-actions"><button class="btn ghost sm" data-close-adj="${padj.id}">${tt('تصنيف / إقفال','Categorize / Close')}</button></td>
         </tr>`;
       }).join('') || `<tr><td colspan="4" class="empty">${tt('مفيش فروق معلّقة دلوقتي','No pending differences right now')}</td></tr>`;
@@ -3592,7 +3709,7 @@ document.getElementById('view-accounts').addEventListener('change', e=>{
   const cur = e.target.dataset.fx;
   if(!cur) return;
   const r = DB.fxRates.find(x=>x.currency===cur);
-  if(r){ r.rateToEGP = Number(e.target.value)||r.rateToEGP; saveDB(); renderAll(); toast(`Updated ${cur} rate`); }
+  if(r){ r.rateToEGP = Number(e.target.value)||r.rateToEGP; saveDB(); renderAll(); toast(tt(`اتحدث سعر ${cur}`,`Updated ${cur} rate`)); }
 });
 document.getElementById('view-accounts').addEventListener('click', e=>{
   const editId = e.target.dataset.editAccount;
@@ -3632,7 +3749,7 @@ function renderWealth(){
     <div class="card">
       <h3>${tt('صافي الثروة','Net Worth')}</h3>
       <div class="big" style="color:${netWorth>=0?'var(--positive)':'var(--negative)'}" title="EGP ${fmtMoney(netWorth)}">EGP ${fmtCompact(netWorth)}</div>
-      <div class="delta">${tt('أرصدة + أصول + مركبات − التزامات (يدوية + أقساط)','Balances + Assets + Vehicles − Liabilities (manual + commitments)')}</div>
+      <div class="delta">${tt('أرصدة + أصول + مركبات + دهب وفضة وألماس + ليا عند الناس − التزامات وأقساط وعليا للناس','Balances + assets + vehicles + gold, silver and diamonds + owed to you − liabilities, installments and what you owe')}</div>
     </div>
     <div class="card">
       <h3>${tt('أرصدة الحسابات','Account Balances')}</h3>
@@ -3661,7 +3778,7 @@ function renderWealth(){
     <div class="card">
       <h3>${tt('إجمالي الالتزامات','Total Liabilities')}</h3>
       <div class="big" style="color:var(--warning)" title="EGP ${fmtMoney(liabilitiesEGP)}">EGP ${fmtCompact(liabilitiesEGP)}</div>
-      <div class="delta">${tt('يدوية','Manual')}: EGP ${fmtMoney(manualLiabilitiesEGP)} · ${tt('أقساط متبقية','Commitments left')}: EGP ${fmtMoney(commitmentLiabilitiesEGP)}</div>
+      <div class="delta">${tt('يدوية','Manual')}: EGP ${fmtCompact(manualLiabilitiesEGP)} · ${tt('أقساط متبقية','Commitments left')}: EGP ${fmtCompact(commitmentLiabilitiesEGP)}</div>
     </div>
   `;
 
@@ -3669,8 +3786,8 @@ function renderWealth(){
     <tr>
       <td class="td-date" data-label="">${a.name}</td>
       <td data-label="${t('th_currency')}">${a.currency}</td>
-      <td class="amt" data-label="">${fmtMoney(a.value)}</td>
-      <td class="amt" data-label="">${fmtMoney(toEGP(a.value, a.currency))}</td>
+      <td class="amt" data-label="${tt('القيمة','Value')}">${fmtMoney(a.value)}</td>
+      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${fmtMoney(toEGP(a.value, a.currency))}</td>
       <td class="td-note" dir="auto" data-label="${t('th_note')}">${a.note||''}</td>
       <td class="td-actions">
         <button class="btn ghost sm" data-edit-asset="${a.id}">${t('btn_edit')}</button>
@@ -3685,8 +3802,8 @@ function renderWealth(){
     <tr>
       <td class="td-date" data-label="">${l.name}</td>
       <td data-label="${t('th_currency')}">${l.currency}</td>
-      <td class="amt" data-label="">${fmtMoney(l.value)}</td>
-      <td class="amt" data-label="">${fmtMoney(toEGP(l.value, l.currency))}</td>
+      <td class="amt" data-label="${tt('المتبقي','Remaining')}">${fmtMoney(l.value)}</td>
+      <td class="amt" data-label="${tt('بالجنيه','Value (EGP)')}">${fmtMoney(toEGP(l.value, l.currency))}</td>
       <td class="td-note" dir="auto" data-label="${t('th_note')}">${l.note||''}</td>
       <td class="td-actions">
         <button class="btn ghost sm" data-edit-liability="${l.id}">${t('btn_edit')}</button>
@@ -3701,13 +3818,13 @@ function renderWealth(){
   document.getElementById('wealth-commitments-body').innerHTML = activeCommitments.map(c=>`
     <tr>
       <td data-label="${tt('الالتزام','Commitment')}">${c.name}</td>
-      <td class="amt" data-label="">${fmtMoney(commitmentRemaining(c) * (Number(c.installmentAmount)||0))}</td>
-    </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد التزامات نشطة','No active commitments')}</td></tr>`;
+      <td class="amt" data-label="${tt('المتبقي','Remaining')}">${fmtMoney(commitmentRemaining(c) * (Number(c.installmentAmount)||0))}</td>
+    </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد التزامات نشطة','No active commitments')}<div><button type="button" class="btn sm" data-open-modal="commitment">+ ${tt('أضف التزام','Add commitment')}</button></div></td></tr>`;
 
   document.getElementById('wealth-vehicles-body').innerHTML = (DB.vehicles||[]).map(v=>`
     <tr>
       <td data-label="${t('th_vehicle')}">${v.name}</td>
-      <td class="amt" data-label="">${v.currentValue!=null ? fmtMoney(v.currentValue) : tt('غير محدد','Not set')}</td>
+      <td class="amt" data-label="${tt('القيمة الحالية','Current value')}">${v.currentValue!=null ? fmtMoney(v.currentValue) : tt('غير محدد','Not set')}</td>
     </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد مركبات بعد','No vehicles yet')}<div><button type="button" class="btn sm" data-open-modal="vehicle">+ ${tt('أضف مركبة','Add vehicle')}</button></div></td></tr>`;
 }
 document.getElementById('view-wealth').addEventListener('click', e=>{
@@ -3860,7 +3977,7 @@ function renderTransactions(){
     const trailingCols = 1 + (balanceMap ? 1 : 0); // amount + optional balance-after + actions already counted below
     totalRowHtml = `<tr style="background:var(--surface-2);">
       <td colspan="4" style="font-weight:700;">${tt('الإجمالي','Total')}</td>
-      <td class="amt ${totalCls}" colspan="${trailingCols+1}" data-label="${tt('بالجنيه المصري','in EGP')}" style="font-weight:700;">${totalSign}EGP ${fmtMoney(Math.abs(totalEGP))}</td>
+      <td class="amt ${totalCls}" colspan="${trailingCols+1}" data-label="${tt('بالجنيه المصري','in EGP')}" style="font-weight:700;">${totalSign}EGP ${fmtCompact(Math.abs(totalEGP))}</td>
     </tr>`;
   }
 
@@ -3880,7 +3997,7 @@ function renderTransactions(){
         ${tx.deletedAt ? `<button class="btn ghost sm" data-restore-txn="${tx.id}">${tt('استرجاع','Restore')}</button>` : `${tx.type==='income'||tx.type==='expense' ? `<button class="btn ghost sm" data-repeat-txn="${tx.id}">🔁 ${tt('كرر','Repeat')}</button>` : ''}<button class="btn ghost sm" data-edit-txn="${tx.id}">${t('btn_edit')}</button><button class="btn ghost sm" data-del-txn="${tx.id}">${t('btn_delete')}</button>`}
       </td>
     </tr>`;
-  }).join('' ) + ( pageSlice.length ? totalRowHtml : '' ) || `<tr><td colspan="7" class="empty">${t('empty_no_txn_filter')}</td></tr>`;
+  }).join('' ) + ( pageSlice.length ? totalRowHtml : '' ) || `<tr><td colspan="7" class="empty">${t('empty_no_txn_filter')}<div><button type="button" class="btn sm" onclick="document.getElementById('txn-reset').click()">${tt('مسح الفلاتر','Clear filters')}</button> <button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
 
   const pgEl = document.getElementById('txn-pagination');
   if(pgEl){
@@ -3986,21 +4103,21 @@ document.getElementById('view-transactions').addEventListener('click', e=>{
 function renderCategories(){
   function listFor(type){
     const parents = DB.categories.filter(c=>c.type===type && !c.parentId && !isAdjustmentCategory(c.id));
-    if(!parents.length) return `<div class="empty" style="border:1px solid var(--border);border-radius:10px;">${t('empty_no_categories',type)}</div>`;
+    if(!parents.length) return `<div class="empty" style="border:1px solid var(--border);border-radius:10px;">${t('empty_no_categories',type)}<div><button type="button" class="btn sm" data-open-modal="category">+ ${tt('أضف فئة','Add category')}</button></div></div>`;
     return parents.map(p=>{
       const children = DB.categories.filter(c=>c.parentId===p.id);
       return `<div class="card" style="margin-bottom:10px;padding:12px 14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="font-weight:600;font-size:13.5px;">${p.name}${type==='expense'&&isFixedCategory(p.id)?` <span style="font-size:9px;color:var(--warning);font-weight:700;">FIXED</span>`:''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-weight:600;font-size:13.5px;min-width:0;overflow-wrap:anywhere;">${p.name}${type==='expense'&&isFixedCategory(p.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}</div>
           <div style="display:flex;gap:6px;">
             <button class="btn ghost sm" data-edit-cat="${p.id}">${t('btn_edit')}</button>
             <button class="btn ghost sm" data-del-cat="${p.id}">${t('btn_delete')}</button>
           </div>
         </div>
         ${children.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-          ${children.map(c=>`<span class="tag" style="display:flex;align-items:center;gap:6px;">${c.name}${type==='expense'&&isFixedCategory(c.id)?` <span style="font-size:9px;color:var(--warning);font-weight:700;">FIXED</span>`:''}
-            <span data-edit-cat="${c.id}" style="cursor:pointer;opacity:.7;font-size:10px;" title="${tt('تعديل','Edit')}">✎</span>
-            <span data-del-cat="${c.id}" style="cursor:pointer;opacity:.6;">✕</span></span>`).join('')}
+          ${children.map(c=>`<span class="tag" style="display:flex;align-items:center;gap:6px;">${c.name}${type==='expense'&&isFixedCategory(c.id)?` <span class="tag warning">${tt('ثابت','Fixed')}</span>`:''}
+            <button type="button" data-edit-cat="${c.id}" aria-label="${tt('تعديل','Edit')}" title="${tt('تعديل','Edit')}" style="min-width:40px;min-height:40px;background:none;border:none;color:inherit;cursor:pointer;font-size:14px;">✎</button>
+            <button type="button" data-del-cat="${c.id}" aria-label="${tt('حذف','Delete')}" title="${tt('حذف','Delete')}" style="min-width:40px;min-height:40px;background:none;border:none;color:var(--negative);cursor:pointer;font-size:14px;">✕</button></span>`).join('')}
         </div>` : ''}
       </div>`;
     }).join('');
@@ -4030,6 +4147,7 @@ function renderCommitments(){
       <div class="empty" style="grid-column:1/-1;border:1px solid var(--border);border-radius:10px;">
         <div class="big-ic">◷</div>
         ${LANG==='ar'?'لا يوجد التزامات بعد. أضف أقساط أو جمعية لتتبع ما دُفع وما تبقى.':'No commitments yet. Add installments or a جمعية to track what\'s paid and what\'s left.'}
+        <div><button type="button" class="btn sm" data-open-modal="commitment">+ ${tt('أضف التزام','Add commitment')}</button></div>
       </div>`;
     return;
   }
@@ -4043,7 +4161,7 @@ function renderCommitments(){
     let extra = '';
     if(c.type==='rotating_saving'){
       extra = `<div class="commit-card-payout" style="margin-top:8px;font-size:12px;color:var(--text-muted);">
-        ${LANG==='ar'?'استلام الجمعية':'Payout'}: <span class="num" style="color:var(--text);">${fmtMoney(c.totalAmount)}</span>
+        ${LANG==='ar'?'استلام الجمعية':'Payout'}: <span class="num" title="EGP ${fmtMoney(c.totalAmount)}" style="color:var(--text);">${fmtCompact(c.totalAmount)}</span>
         ${c.payoutReceived ? `<span class="tag income" style="margin-left:6px;">${LANG==='ar'?'تم الاستلام':'Received'}</span>` : `${LANG==='ar'?'متوقع':'expected'} ${fmtDate(c.payoutDate)}`}
       </div>`;
     }
@@ -4055,7 +4173,7 @@ function renderCommitments(){
       const isDup = dupCount[p.date+'|'+Number(p.amount)]>1;
       return `<div class="commit-pay-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:12px;">
         <div style="min-width:0;">
-          <span class="num">${fmtDate(p.date)}</span> · <span class="num">${fmtMoney(p.amount)}</span>
+          <span class="num">${fmtDate(p.date)}</span> · <span class="num" title="${fmtMoney(p.amount)}">${fmtCompact(p.amount)}</span>
           <span style="color:var(--text-faint);"> · ${acc ? acc.name : tt('كاش (بدون معاملة)','Cash (no transaction)')}</span>
           ${isDup ? `<span class="tag" style="margin-inline-start:6px;" title="${tt('نفس التاريخ والمبلغ اتسجلوا أكتر من مرة','Same date and amount recorded more than once')}">⚠ ${tt('تكرار محتمل','Possible duplicate')}</span>` : ''}
         </div>
@@ -4075,17 +4193,18 @@ function renderCommitments(){
         </div>
         <span class="tag ${isDone?'income':''}">${isDone?(LANG==='ar'?'مكتمل':'Completed'):(LANG==='ar'?'نشط':'Active')}</span>
       </div>
+      <div class="money-line" title="EGP ${fmtMoney(remaining*(Number(c.installmentAmount)||0))}">EGP ${fmtCompact(remaining*(Number(c.installmentAmount)||0))} <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">${LANG==='ar'?'متبقي':'left'} · ${fmtCompact(c.installmentAmount)}${LANG==='ar'?'/شهر':'/mo'}</span></div>
       <div class="progress-bar"><div class="fill" style="width:${pct}%;"></div></div>
       <div class="stats">
-        <span>${paid}/${c.totalInstallments} ${LANG==='ar'?'مدفوع':'paid'}</span>
+        <span>${paid}/${c.totalInstallments} ${LANG==='ar'?'مدفوع':'paid'} · ${pct}%</span>
         <span class="num">${remaining} ${LANG==='ar'?'متبقي':'left'}</span>
       </div>
       ${nextDue ? `<div class="meta" style="margin-top:6px;">${LANG==='ar'?'الموعد القادم':'Next due'}: ${fmtDate(nextDue)}</div>` : ''}
       ${extra}
       ${hist}
       <div class="actions">
-        ${remaining>0 ? `<button class="btn secondary sm" data-record-payment="${c.id}">${LANG==='ar'?'تسجيل دفعة':'Record Payment'}</button>` : ''}
-        ${c.type==='rotating_saving' && !c.payoutReceived ? `<button class="btn sm" data-record-payout="${c.id}">${LANG==='ar'?'تسجيل استلام الجمعية':'Mark Payout Received'}</button>` : ''}
+        ${remaining>0 ? `<button class="btn sm" data-record-payment="${c.id}">${LANG==='ar'?'تسجيل دفعة':'Record Payment'}</button>` : ''}
+        ${c.type==='rotating_saving' && !c.payoutReceived ? `<button class="btn secondary sm" data-record-payout="${c.id}">${LANG==='ar'?'تسجيل استلام الجمعية':'Mark Payout Received'}</button>` : ''}
         <button class="btn ghost sm" data-edit-commit="${c.id}">${t('btn_edit')}</button>
         <button class="btn ghost sm" data-del-commit="${c.id}">${t('btn_delete')}</button>
       </div>
@@ -4458,7 +4577,7 @@ function _drawVehicleLogsChart(mode, labels, values, opts){
 }
 
 function _chartInk(){ try{ return getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#EAEFF5'; }catch(e){ return '#EAEFF5'; } }
-function _fmtK(v){ return v>=1000 ? (v/1000).toFixed(v>=10000?0:1)+'k' : String(Math.round(v)); }
+function _fmtK(v){ if(Math.abs(v)>=1e9) return (v/1e9).toFixed(1).replace(/\.0$/,'')+'B'; if(Math.abs(v)>=1e6) return (v/1e6).toFixed(1).replace(/\.0$/,'')+'M'; return v>=1000 ? (v/1000).toFixed(v>=10000?0:1)+'k' : String(Math.round(v)); }
 function _monthShort(mk){ return mk.slice(5,7)+'/'+mk.slice(2,4); }
 function _drawChart(months, amounts, chartType){
   const canvas=document.getElementById('rep-chart');
@@ -4710,7 +4829,7 @@ function renderRepInsights(){
   const variable = total-fixed;
   const pct = v=>Math.round(v/total*100);
   const bar = (v,color)=>`<div class="progress-bar" style="flex:1;margin:0;min-width:36px;"><div class="fill" style="width:${Math.min(100,pct(v))}%;background:${color};"></div></div>`;
-  const amt = v=>`<span class="num" style="flex:none;white-space:nowrap;text-align:end;font-size:12.5px;">EGP ${fmtMoney(v)} · ${pct(v)}%</span>`;
+  const amt = v=>`<span class="num" title="EGP ${fmtMoney(v)}" style="flex:none;white-space:nowrap;text-align:end;font-size:12.5px;">EGP ${fmtCompact(v)} · ${pct(v)}%</span>`;
   let html = '';
   for(const [rootId,g] of sorted){
     const rootCat = categoryById(rootId);
@@ -4770,8 +4889,8 @@ function _renderReportsInner(){
     {l:LANG==='ar'?'إجمالي المصاريف':'Total Expenses',v:totExp, c:'var(--negative)', sign:'-'},
     {l:LANG==='ar'?'الصافي':'Net',         v:net,    c:net>=0?'var(--positive)':'var(--negative)', sign:net>=0?'+':'-'}
   ].map(s=>`<div class="card" style="padding:10px 14px;">
-    <div style="font-size:10px;color:var(--text-faint);font-weight:600;margin-bottom:3px;">${s.l}</div>
-    <div class="num" title="EGP ${fmtMoney(Math.abs(s.v))}" style="font-size:15px;font-weight:700;color:${s.c};">${s.sign}EGP ${fmtCompact(Math.abs(s.v))}</div>
+    <div style="font-size:11.5px;color:var(--text-faint);font-weight:600;margin-bottom:3px;">${s.l}</div>
+    <div class="num" title="EGP ${fmtMoney(Math.abs(s.v))}" style="font-size:15px;font-weight:700;color:${s.c};">${s.sign}EGP ${fmtCard(Math.abs(s.v))}</div>
   </div>`).join('');
 
   // Category tree table
@@ -4784,14 +4903,14 @@ function _renderReportsInner(){
     const pTot=_expInRange(from,to,filtSet);
     const pMon=_expInRange(mKey,mKey,filtSet);
     if(pTot===0&&pMon===0) return '';
-    return `<tr data-drill-cat="${c.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="font-weight:600;">${c.name}</td><td class="amt" data-label="${t('rep_this_month_th')}">${fmtMoney(pMon)}</td><td class="amt" data-label="${t('rep_total_col')}">${fmtMoney(pTot)}</td></tr>`
+    return `<tr data-drill-cat="${c.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="font-weight:600;">${c.name}</td><td class="amt" title="${fmtMoney(pMon)}" data-label="${t('rep_this_month_th')}">${fmtCompact(pMon)}</td><td class="amt" title="${fmtMoney(pTot)}" data-label="${t('rep_total_col')}">${fmtCompact(pTot)}</td></tr>`
       +ch.filter(x=>!useCat||selIds.has(x.id)).map(x=>{
         const ct=_expInRange(from,to,new Set([x.id]));
         const cm=_expInRange(mKey,mKey,new Set([x.id]));
         if(ct===0&&cm===0) return '';
-        return `<tr data-drill-cat="${x.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="padding-left:22px;color:var(--text-muted);font-size:12.5px;">└ ${x.name}</td><td class="amt" data-label="${t('rep_this_month_th')}" style="color:var(--text-muted);">${fmtMoney(cm)}</td><td class="amt" data-label="${t('rep_total_col')}" style="color:var(--text-muted);">${fmtMoney(ct)}</td></tr>`;
+        return `<tr data-drill-cat="${x.id}" style="cursor:pointer;" title="${tt('اضغط لعرض المعاملات','Tap to see the transactions')}"><td class="td-date" data-label="" style="padding-inline-start:22px;color:var(--text-muted);font-size:12.5px;">└ ${x.name}</td><td class="amt" data-label="${t('rep_this_month_th')}" style="color:var(--text-muted);">${fmtMoney(cm)}</td><td class="amt" data-label="${t('rep_total_col')}" style="color:var(--text-muted);">${fmtMoney(ct)}</td></tr>`;
       }).join('');
-  }).join('')||`<tr><td colspan="3" class="empty">${t('rep_no_data')}</td></tr>`;
+  }).join('')||`<tr><td colspan="3" class="empty">${t('rep_no_data')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
 
   // Monthly breakdown + chart
   let months=allMonthsWithActivity();
@@ -4812,12 +4931,12 @@ function _renderReportsInner(){
     const amt=amounts[months.indexOf(mk)];
     if(useCat){
       if(!amt)return '';
-      return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt" data-label="${t('rep_amount_th')}">${fmtMoney(amt)}</td></tr>`;
+      return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt" title="${fmtMoney(amt)}" data-label="${t('rep_amount_th')}">${fmtCompact(amt)}</td></tr>`;
     }
     const inc=_incInRange(mk,mk,null), netM=inc-amt;
     if(!amt && !inc) return '';
-    return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt pos" data-label="${tt('الدخل','Income')}">${fmtMoney(inc)}</td><td class="amt neg" data-label="${tt('المصاريف','Expenses')}">${fmtMoney(amt)}</td><td class="amt ${netM>=0?'pos':'neg'}" data-label="${tt('الصافي','Net')}">${netM>=0?'+':'-'}${fmtMoney(Math.abs(netM))}</td></tr>`;
-  }).filter(Boolean).join('')||`<tr><td colspan="${useCat?2:4}" class="empty">${t('rep_no_data')}</td></tr>`;
+    return `<tr data-drill-month="${mk}" style="cursor:pointer;"><td class="td-date" data-label="">${mk}</td><td class="amt pos" title="${fmtMoney(inc)}" data-label="${tt('الدخل','Income')}">${fmtCompact(inc)}</td><td class="amt neg" title="${fmtMoney(amt)}" data-label="${tt('المصاريف','Expenses')}">${fmtCompact(amt)}</td><td class="amt ${netM>=0?'pos':'neg'}" title="${fmtMoney(Math.abs(netM))}" data-label="${tt('الصافي','Net')}">${netM>=0?'+':'-'}${fmtCompact(Math.abs(netM))}</td></tr>`;
+  }).filter(Boolean).join('')||`<tr><td colspan="${useCat?2:4}" class="empty">${t('rep_no_data')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
   renderRepInsights();
 }
 
@@ -4851,6 +4970,7 @@ function renderVehicles(){
       <div class="empty" style="grid-column:1/-1;border:1px solid var(--border);border-radius:10px;">
         <div class="big-ic">🚗</div>
         ${LANG==='ar'?'لا يوجد مركبات بعد. أضف عربيتك أو سكوترك لتتبع الوقود والصيانة والعداد.':'No vehicles yet. Add your car or scooter to start logging fuel, maintenance and mileage.'}
+        <div><button type="button" class="btn sm" data-open-modal="vehicle">+ ${tt('أضف مركبة','Add vehicle')}</button></div>
       </div>`;
     renderVehicleLogsPanel();
     return;
@@ -4874,7 +4994,7 @@ function renderVehicles(){
         <span class="tag">${tt(`${logsCount} سجل`, `${logsCount} log${logsCount===1?'':'s'}`)}</span>
       </div>
       <div class="stats" style="margin-top:8px;">
-        <span>${LANG==='ar'?'العداد':'Odometer'}</span><span class="num">${odo!=null? fmtMoney(odo)+' km' : '—'}${v.manualOdometerKm!=null?` <span class="tag" title="${tt('قراءة يدوية — مش من آخر معاملة','Manual reading — not from the last transaction')}" style="font-size:9px;">${tt('يدوي','manual')}</span>`:''}</span>
+        <span>${LANG==='ar'?'العداد':'Odometer'}</span><span class="num">${odo!=null? fmtMoney(odo)+' km' : '—'}${v.manualOdometerKm!=null?` <span class="tag" title="${tt('قراءة يدوية — مش من آخر معاملة','Manual reading — not from the last transaction')}" style="font-size:11.5px;">${tt('يدوي','manual')}</span>`:''}</span>
       </div>
       ${fuelStatus ? `<div class="stats" style="margin-top:4px;">
         <span>${LANG==='ar'?'⛽ مدى الوقود':'⛽ Fuel range'}</span><span class="num" style="color:${fuelStatus.overdue?'var(--negative)':(fuelStatus.remaining<=100?'var(--warning)':'var(--positive)')}">${fuelStatus.overdue?(LANG==='ar'?'الوقود قد نفد':'Likely empty'):(fmtMoney(fuelStatus.remaining)+(LANG==='ar'?' كم متبقية':' km left'))}</span>
@@ -4886,10 +5006,10 @@ function renderVehicles(){
         <span>${LANG==='ar'?'تغيير الزيت':'Oil change'}</span><span class="num" style="color:${oilStatus.overdue?'var(--negative)':(oilStatus.remaining<=500?'var(--warning)':'var(--positive)')}">${oilStatus.overdue?(LANG==='ar'?'متأخر '+fmtMoney(Math.abs(oilStatus.remaining))+' كم':'Overdue '+fmtMoney(Math.abs(oilStatus.remaining))+' km'):(fmtMoney(oilStatus.remaining)+(LANG==='ar'?' كم متبقية':' km left'))}</span>
       </div>` : ''}
       <div class="stats" style="margin-top:4px;">
-        <span>${LANG==='ar'?'تكلفة الشهر':'This month cost'}</span><span class="num">EGP ${fmtMoney(monthCost)}</span>
+        <span>${LANG==='ar'?'تكلفة الشهر':'This month cost'}</span><span class="num" title="EGP ${fmtMoney(monthCost)}">EGP ${fmtCompact(monthCost)}</span>
       </div>
       ${v.currentValue!=null ? `<div class="stats" style="margin-top:4px;">
-        <span>${tt('القيمة السوقية','Market value')}</span><span class="num">EGP ${fmtMoney(v.currentValue)}</span>
+        <span>${tt('القيمة السوقية','Market value')}</span><span class="num" title="EGP ${fmtMoney(v.currentValue)}">EGP ${fmtCompact(v.currentValue)}</span>
       </div>` : ''}
       ${docsCount? `<div class="meta" style="margin-top:8px;">${tt(`${docsCount} مستند متابَع`, `${docsCount} document${docsCount===1?'':'s'} tracked`)}</div>` : ''}
       <div class="actions">
@@ -5084,7 +5204,7 @@ function renderVehicleLogsPanel(){
         <td></td>
         <td class="amt" colspan="4" data-label="${t('th_dist')}" style="font-weight:700;">${fmtMoney(totalDistance)}</td>
       </tr>`;
-    })() : '') || `<tr><td colspan="8" class="empty">${LANG==='ar'?'لا توجد سجلات تطابق الفلتر':'No log entries match these filters'}</td></tr>`;
+    })() : '') || `<tr><td colspan="8" class="empty">${LANG==='ar'?'لا توجد سجلات تطابق الفلتر':'No log entries match these filters'}<div><button type="button" class="btn sm" onclick="document.getElementById('vlogs-filter-reset')?.click()">${tt('مسح الفلاتر','Clear filters')}</button></div></td></tr>`;
 
   // Summary strip
   const totalSpend = logs.reduce((s,l)=>s+l.amount,0);
@@ -5092,7 +5212,7 @@ function renderVehicleLogsPanel(){
   const avgKmL = fuelLogsWithEff.length ? fuelLogsWithEff.reduce((s,l)=>s+l.kmPerLiter,0)/fuelLogsWithEff.length : null;
   const summaryCards = [
     {l:LANG==='ar'?'السجلات':'Entries', v: logs.length},
-    {l:LANG==='ar'?'إجمالي الإنفاق':'Total Spend', v: 'EGP '+fmtMoney(totalSpend)},
+    {l:LANG==='ar'?'إجمالي الإنفاق':'Total Spend', v: 'EGP '+fmtCompact(totalSpend)},
     {l:LANG==='ar'?'متوسط كم/لتر':'Avg km/L', v: avgKmL!=null ? avgKmL.toFixed(2) : '—'}
   ];
   // Last known odometer reading for the vehicle selected in the filter — read from ALL of that
@@ -5123,7 +5243,7 @@ function renderVehicleLogsPanel(){
   }
   document.getElementById('vlogs-summary-strip').innerHTML = summaryCards.map(s=>`
     <div class="card" style="padding:10px 14px;flex:1;min-width:120px;">
-      <div style="font-size:10px;color:var(--text-faint);font-weight:600;margin-bottom:3px;">${s.l}</div>
+      <div style="font-size:11.5px;color:var(--text-faint);font-weight:600;margin-bottom:3px;">${s.l}</div>
       <div class="num" style="font-size:15px;font-weight:700;">${s.v}</div>
     </div>`).join('');
 
@@ -5155,7 +5275,7 @@ function renderVehicleLogsPanel(){
     chartHeader.innerHTML = `<div style="font-weight:700;font-size:14px;">${LANG==='ar'?'إجمالي الإنفاق لكل مركبة':'Total Spend by Vehicle'}</div>
       <div class="help-text" style="margin:2px 0 0 0;">${tt('اختار مركبة واحدة فوق عشان تشوف ترند كفاءة الوقود بدل كده','pick a single vehicle above to see its fuel-efficiency trend instead')}</div>`;
     _drawVehicleLogsChart('bar', byVehicle.map(x=>x.name), byVehicle.map(x=>x.total), {
-      color:'#4C9A8E', formatValue: v=>fmtMoney(v), emptyText: LANG==='ar'?'لا يوجد إنفاق في هذا النطاق الزمني بعد':'No spend in this date range yet'
+      color:'#4C9A8E', formatValue: v=>fmtCompact(v), emptyText: LANG==='ar'?'لا يوجد إنفاق في هذا النطاق الزمني بعد':'No spend in this date range yet'
     });
   }
 }
@@ -5215,7 +5335,7 @@ function budgetForecastLine(c, mKey, nested, limit, spent){
   const projected = largest > limit*0.5 ? largest + (spent-largest)/frac : spent/frac;
   if(projected <= limit*1.02) return '';
   const projPct = Math.round(projected/limit*100);
-  return `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warning-soft);color:var(--warning);font-size:12px;font-weight:600;">⚠ ${tt(`بالمعدل المعتاد هتعدي الحد — المتوقع آخر الشهر ~EGP ${fmtMoney(projected)} (${projPct}%)`, `At the usual pace you'll exceed the limit — projected ~EGP ${fmtMoney(projected)} (${projPct}%)`)}</div>`;
+  return `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--warning-soft);color:var(--warning);font-size:12px;font-weight:600;">⚠ ${tt(`بالمعدل المعتاد هتعدي الحد — المتوقع آخر الشهر ~EGP ${fmtCompact(projected)} (${projPct}%)`, `At the usual pace you'll exceed the limit — projected ~EGP ${fmtCompact(projected)} (${projPct}%)`)}</div>`;
 }
 function budgetCardHTML(c, mKey, nested){
   const budget = budgetFor(c.id);
@@ -5229,7 +5349,7 @@ function budgetCardHTML(c, mKey, nested){
   const expanded = expandedBudgetCats.has(c.id);
   return `<div class="${nested?'card':'commit-card'}" style="${nested?'padding:12px 14px;':''}">
     <div class="top">
-      <div><div class="name" style="${nested?'font-size:13px;':''}">${c.name}</div><div class="meta">${LANG==='ar'?'هذا الشهر حتى الآن':'this month so far'}: EGP ${fmtMoney(spent)}${limit>0 ? ` ${LANG==='ar'?'من':'of'} EGP ${fmtMoney(limit)}` : ''}</div></div>
+      <div><div class="name" style="${nested?'font-size:13px;':''}">${c.name}</div><div class="meta">${LANG==='ar'?'هذا الشهر حتى الآن':'this month so far'}: EGP ${fmtCompact(spent)}${limit>0 ? ` ${LANG==='ar'?'من':'of'} EGP ${fmtCompact(limit)}` : ''}</div></div>
       <div style="display:flex;align-items:center;gap:8px;">
         ${limit>0 ? `<span style="font-weight:800;font-size:${nested?'13px':'16px'};color:${pctRaw>90?'var(--negative)':pctRaw>=70?'var(--warning)':'var(--positive)'};">${pctRaw}%</span>` : ''}
         ${over ? (LANG==='ar'?'<span class="tag expense">تجاوز</span>':'<span class="tag expense">Over</span>') : (limit>0?(LANG==='ar'?'<span class="tag income">ضمن الحد</span>':'<span class="tag income">On track</span>'):'')}
@@ -5237,13 +5357,13 @@ function budgetCardHTML(c, mKey, nested){
       </div>
     </div>
     ${limit>0 ? `<div class="progress-bar"><div class="fill ${over?'over':''}" style="width:${pct}%;"></div></div>
-    <div class="stats"><span>${pctRaw}% ${LANG==='ar'?'مستخدم':'used'}</span><span class="num">${fmtMoney(Math.max(0,limit-spent))} ${LANG==='ar'?'متبقي':'left'}</span></div>` : ''}
+    <div class="stats"><span>${pctRaw}% ${LANG==='ar'?'مستخدم':'used'}</span><span class="num" title="EGP ${fmtMoney(Math.max(0,limit-spent))}">${fmtCompact(Math.max(0,limit-spent))} ${LANG==='ar'?'متبقي':'left'}</span></div>` : ''}
     ${budgetForecastLine(c, mKey, nested, limit, spent)}
     <div class="field" style="margin-top:12px;margin-bottom:6px;">
       <label>${LANG==='ar'?'الحد الشهري (جنيه)':'Monthly Limit (EGP)'}</label>
-      <input type="number" step="10" data-budget-input="${c.id}" value="${limit||''}" placeholder="${LANG==='ar'?'بدون حد محدد':'no limit set'}">
+      <input type="number" step="10" min="0" inputmode="decimal" data-budget-input="${c.id}" value="${limit||''}" placeholder="${LANG==='ar'?'بدون حد محدد':'no limit set'}">
     </div>
-    <div class="meta" style="margin-bottom:8px;">${LANG==='ar'?'متوسط آخر 3 شهور':'Avg. last 3 months'}: EGP ${fmtMoney(avg3)}</div>
+    <div class="meta" style="margin-bottom:8px;">${LANG==='ar'?'متوسط آخر 3 شهور':'Avg. last 3 months'}: EGP ${fmtCompact(avg3)}</div>
     <button class="btn ghost sm" data-suggest-budget="${c.id}" data-suggest-value="${Math.round(avg3)}">${LANG==='ar'?'استخدم المتوسط كحد':'Use average as limit'}</button>
     ${!nested && children.length && expanded ? `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
       ${children.map(child=>budgetCardHTML(child, mKey, true)).join('')}
@@ -5286,13 +5406,13 @@ function renderBudgetsSummaryStrip(mKey){
     alertEl.innerHTML = `<div class="budget-alert-ico">⚠</div><div>
       <div class="budget-alert-title">${tt('المتبقي من ميزانياتك أكبر من اللي تملكه فعلاً','What is left in your budgets is more than you actually own')}</div>
       <div class="budget-alert-sub">
-        <span>${tt('المتبقي','Left')} <bdi dir="ltr" class="num">EGP ${fmtMoney(st.remaining)}</bdi></span>
-        <span>${tt('فلوسك','You have')} <bdi dir="ltr" class="num">EGP ${fmtMoney(owned)}</bdi></span>
-        <span>${tt('العجز','Short by')} <bdi dir="ltr" class="num">EGP ${fmtMoney(st.remaining-owned)}</bdi></span>
+        <span>${tt('المتبقي','Left')} <bdi dir="ltr" class="num">EGP ${fmtCompact(st.remaining)}</bdi></span>
+        <span>${tt('فلوسك','You have')} <bdi dir="ltr" class="num">EGP ${fmtCompact(owned)}</bdi></span>
+        <span>${tt('العجز','Short by')} <bdi dir="ltr" class="num">EGP ${fmtCompact(st.remaining-owned)}</bdi></span>
       </div>
     </div>`;
   } else { alertEl.className = ''; alertEl.innerHTML = ''; alertEl.removeAttribute('role'); }
-  const f = (v)=> fmtMoney(v);
+  const f = (v)=> fmtCompact(v);
   const cards = [
     // ── row 1: your money vs what the budgets still need ──
     {l: tt('إجمالي فلوسك','Total money you have'), v: owned, c: owned<0 ? 'var(--negative)' : 'var(--text)',
@@ -5316,7 +5436,7 @@ function renderBudgetsSummaryStrip(mKey){
   ];
   strip.innerHTML = cards.map(s=>`<div class="card bsum-card${s.result ? ' bsum-result '+s.result : ''}${s.warn ? ' warn' : ''}"${s.tip ? ` title="${s.tip}"` : ''}>
     <div class="bsum-l">${s.l}</div>
-    <div class="num bsum-v" style="color:${s.c};">EGP ${f(s.v)}</div>
+    <div class="num bsum-v" title="EGP ${fmtMoney(s.v)}" style="color:${s.c};">EGP ${f(s.v)}</div>
     <div class="bsum-f">${s.f}</div>
     ${s.n ? `<div class="num bsum-n"><bdi dir="ltr">${s.n}</bdi></div>` : ''}
     ${s.sub ? `<div class="num bsum-n">${s.sub}</div>` : ''}
@@ -5327,7 +5447,7 @@ function renderBudgets(){
   const mKey = thisMonthKey();
   renderBudgetsSummaryStrip(mKey);
   if(!topExpenseCats.length){
-    document.getElementById('budgets-grid').innerHTML = `<div class="empty" style="grid-column:1/-1;border:1px solid var(--border);border-radius:10px;">${LANG==='ar'?'لا يوجد فئات مصاريف بعد':'No expense categories yet'}</div>`;
+    document.getElementById('budgets-grid').innerHTML = `<div class="empty" style="grid-column:1/-1;border:1px solid var(--border);border-radius:10px;">${LANG==='ar'?'لا يوجد فئات مصاريف بعد':'No expense categories yet'}<div><button type="button" class="btn sm" data-open-modal="category">+ ${tt('أضف فئة','Add category')}</button></div></div>`;
     return;
   }
   document.getElementById('budgets-grid').innerHTML = topExpenseCats.map(c=>budgetCardHTML(c, mKey, false)).join('');
@@ -7350,7 +7470,7 @@ function renderDebts(){
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border);${d.settled?'opacity:.55;':''}">
       <strong style="min-width:110px;">${d.person}</strong>
       <span class="tag ${d.direction==='by_me'?'':'income'}">${d.direction==='by_me'?tt('عليا ليه','I owe'):tt('ليا عنده','Owed to me')}</span>
-      <span class="num">EGP ${fmtMoney(d.amount)}</span>
+      <span class="num" title="EGP ${fmtMoney(d.amount)}">EGP ${fmtCompact(d.amount)}</span>
       ${d.dueDate?`<span class="help-text">${tt('الاستحقاق','Due')}: ${fmtDate(d.dueDate)}</span>`:''}
       ${d.note?`<span class="help-text">${d.note}</span>`:''}
       ${d.settled?`<span class="tag income">${tt('اتسدد ✓','Settled ✓')}</span>`:''}
@@ -7369,7 +7489,7 @@ function renderDebts(){
     ${rows || `<div class="empty" style="border:1px solid var(--border);border-radius:10px;padding:22px;">${tt('مفيش بنود ليا/عليا لسه.','No owed/owing entries yet.')}<div><button type="button" class="btn sm" onclick="document.getElementById('debt-person').focus()">+ ${tt('ضيف أول بند','Add your first entry')}</button></div></div>`}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
       <input id="debt-person" placeholder="${tt('اسم الشخص','Person name')}" style="flex:2;min-width:120px;">
-      <input id="debt-amount" type="number" step="any" min="0" placeholder="${tt('المبلغ','Amount')}" style="flex:1;min-width:90px;">
+      <input id="debt-amount" type="number" step="any" min="0" inputmode="decimal" placeholder="${tt('المبلغ','Amount')}" style="flex:1;min-width:90px;">
       <select id="debt-direction" style="flex:1;min-width:110px;">
         <option value="to_me">${tt('ليا عنده','Owed to me')}</option>
         <option value="by_me">${tt('عليا ليه','I owe')}</option>
@@ -7393,6 +7513,7 @@ function renderDebts(){
     if(d){ d.settled = !d.settled; saveDB(); renderAll(); }
   }));
   host.querySelectorAll('[data-debt-del]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!confirm(tt('حذف البند ده؟ الإجراء ده مش قابل للتراجع.','Delete this entry? This can\'t be undone.'))) return;
     DB.debts = DB.debts.filter(x=>x.id!==b.dataset.debtDel); saveDB(); renderAll();
   }));
 }
@@ -8603,6 +8724,7 @@ document.getElementById('guide-tabs')?.addEventListener('click', e => {
   btn.classList.add('active');
   const panel = document.getElementById('guide-tab-' + tab);
   if (panel) panel.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 
 
@@ -9193,6 +9315,13 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   b.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
 })();
+</script>
+<script>
+document.addEventListener('focusin', function(e){
+  var el = e.target;
+  if(el && el.tagName === 'INPUT' && el.type === 'number' && !el.hasAttribute('inputmode'))
+    el.setAttribute('inputmode','decimal');
+});
 </script>
 
 <script>
