@@ -127,11 +127,11 @@
 
   /* Global small icon toolbar, shown at the top of every page */
   .global-toolbar{
-    display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    display:flex;align-items:center;justify-content:flex-start;gap:6px;
     margin-bottom:14px;flex-wrap:nowrap;
   }
   .gt-btn{flex:0 0 auto;padding:0;}
-  .gt-btn svg{width:17px;height:17px;display:block;}
+  .gt-btn svg{width:17px;height:17px;display:block;transform:none;}
   #gt-sync-label{font-size:11px;align-self:center;white-space:nowrap;
     flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
   @media (max-width:640px){
@@ -154,13 +154,12 @@
   .gt-btn.syncing{border-color:var(--warning);color:var(--warning);}
   .gt-btn.error{border-color:var(--negative);color:var(--negative);}
   .gt-btn .gt-dot{
-    position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;
+    position:absolute;top:-2px;inset-inline-end:-2px;width:9px;height:9px;border-radius:50%;
     background:var(--text-muted);border:1.5px solid var(--bg);
   }
   .gt-btn.connected .gt-dot{background:var(--positive);}
   .gt-btn.syncing .gt-dot{background:var(--warning);animation:pulse 1s infinite;}
   .gt-btn.error .gt-dot{background:var(--negative);}
-  html[lang="ar"] .gt-btn .gt-dot{right:auto;left:-2px;}
   .gt-btn::after{
     content:attr(data-tip);
     position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);
