@@ -160,6 +160,28 @@
   }
   .gt-btn:hover::after{opacity:1;}
   @media (max-width:640px){ .gt-btn::after{display:none;} }
+  .notify-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:17px;height:17px;padding:0 4px;
+    border-radius:9px;background:var(--negative);color:#fff;font-size:10.5px;font-weight:700;
+    display:none;align-items:center;justify-content:center;border:1.5px solid var(--bg);z-index:2;}
+  .notify-panel{position:fixed;top:64px;inset-inline-end:16px;width:min(360px,calc(100vw - 32px));
+    max-height:min(70vh,560px);overflow:auto;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:9000;padding:8px;display:none;}
+  .notify-head{font-weight:700;font-size:14px;padding:8px 10px 6px;}
+  .notify-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:none;
+    border:none;border-top:1px solid var(--border);padding:10px;cursor:pointer;color:var(--text);}
+  .notify-item:hover{background:var(--surface-2);}
+  .notify-item.overdue .notify-title{color:var(--negative);}
+  .notify-ic{font-size:17px;line-height:1.3;}
+  .notify-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .notify-title{font-size:13px;font-weight:600;}
+  .notify-sub{font-size:11.5px;color:var(--text-muted);}
+  .notify-empty{padding:18px 10px;text-align:center;color:var(--text-muted);font-size:13px;}
+  .install-banner{display:none;align-items:center;gap:10px;margin-bottom:16px;padding:12px 14px;
+    background:var(--surface);border:1px solid var(--accent);border-radius:14px;}
+  .install-ic{font-size:24px;}
+  .install-txt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0;}
+  .install-txt span{font-size:12px;color:var(--text-muted);}
+  .install-x{background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer;padding:2px 6px;}
   .topbar h1{font-family:var(--font-display);font-size:22px;margin:0;font-weight:600;letter-spacing:-0.01em;}
   .topbar .today{font-size:12px;color:var(--text-faint);margin-top:3px;}
 
@@ -903,8 +925,8 @@
       en: {'guide-content-categories': '<div class="g-section-title">🏷️ Categories</div><p class="g-p">Categories are how you classify your expenses and income. The system ships with many ready-made categories, and you can add, edit, or delete freely.</p><div class="g-section-title">Category Structure — Two Levels</div><div class="g-card"><div class="g-card-body">🗂️ <strong>Parent Category:</strong> like "Home Expenses" or "Vehicle Expenses"<br><br>📂 <strong>Sub-Category:</strong> like "Fuel" or "Maintenance" nested under a parent category<br><br><em>Reports and budgets work on both levels — totals automatically roll up to the parent.</em></div></div><div class="g-section-title">Adding a New Category</div><div class="g-table-wrap"><table><thead><tr><th>Field</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>Type</strong></td><td>Expense or Income</td></tr><tr><td><strong>Name</strong></td><td>The category name — you can write it in Arabic and English together</td></tr><tr><td><strong>Parent</strong></td><td>Pick a parent if it should be a sub-category. Leave as None to make it a parent.</td></tr></tbody></table></div><div class="g-section-title">Editing &amp; Deleting</div><p class="g-p">Click <strong>Edit</strong> next to any parent category, or the <strong>✎</strong> icon next to any sub-category, to change its name or parent.</p><div class="g-callout warning">⚠️ You can\'t delete a parent category while it still has sub-categories — delete those first. You also can\'t delete a category that has transactions logged against it.</div><div class="g-callout tip">🚗 <strong>Vehicle categories:</strong> any sub-category added under "Car Expenses" or "Scooter Expenses" automatically becomes vehicle-tracked &mdash; however many you create, however they are named. When you pick Car or Scooter Expenses as the parent, an extra <strong>"Vehicle log type"</strong> field appears where you set the behavior for that category yourself: Fuel, Maintenance, Full oil change (resets the next oil-change reminder), Partial oil top-up (does not reset it), Asset, or Other. Picking this category on the transaction form then reveals the vehicle/odometer fields automatically based on that choice, and creates a vehicle log.</div><div class="g-callout tip">🎯 <strong>Why this is better:</strong> instead of the system guessing a category type from its name (e.g. seeing the word "oil"), you set the right choice explicitly &mdash; so you can name a category anything you like (e.g. "Quick Service") and still tell the system exactly what it should do, with no risk of it being misread.</div>'}
     },
     commitments: {
-      ar: {'guide-content-commitments': '<div class="g-section-title">🔄 الالتزامات والأقساط (Commitments)</div><p class="g-p">الـ Commitments قسم مخصص لتتبع الأقساط والجمعيات — اللي ليها جدول دفعات منتظم.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment — قسط</div><div class="g-card-body">لو اشتريت حاجة بالأقساط (تابلت، موبايل، ديب فريزر..) النظام بيتابع كام قسط اتدفع وكام باقي.</div></div><div class="g-card"><div class="g-card-title">🤝 جمعية</div><div class="g-card-body">النظام بيتابع الدفعات الشهرية وتاريخ استلام الدور (Payout) تلقائياً.</div></div></div><div class="g-section-title">تسجيل التزام جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">اضغط التزام جديد</div><div class="g-step-desc">من صفحة الالتزامات اضغط الزر واختار النوع (Installment أو جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">ادخل التفاصيل</div><div class="g-step-desc">المبلغ الكلي، قيمة القسط الشهري، تاريخ البداية، عدد الأقساط.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">سجّل الدفعات شهرياً</div><div class="g-step-desc">كل شهر اضغط <strong>تسجيل دفعة</strong> (بيفتحلك فورم المعاملة جاهز) أو سجّلها مباشرة من صفحة المعاملات بفئة التزامات واختار الالتزام. في الحالتين بتتسجل مرة واحدة بس: معاملة في حسابك + قسط في الالتزام.</div></div></div></div><div class="g-callout tip">📍 <strong>تنبيه تلقائي:</strong> الداشبورد بيوضح أي التزامات قسطها جاي خلال أقل من 10 أيام — عشان متنساش.</div><div class="g-callout tip">💎 <strong>صافي الثروة:</strong> المبلغ المتبقي من أي التزام نشط بيتخصم تلقائياً من صافي ثروتك في صفحة الثروة — مش محتاج تسجله تاني كـ Liability يدوي.</div><div class="g-callout tip">💸 <strong>تسجيل من فورم المعاملة العادي:</strong> المعاملة هي المصدر الوحيد للدفعة: اختار فئة التزامات/أقساط في فورم المعاملة وحدد الالتزام، والدفعة بتظهر تلقائياً في صفحة الالتزامات. لو حذفت المعاملة القسط بيتشال لوحده، ولو حذفت الدفعة من "سجل الدفعات" في كارت الالتزام المعاملة بتتحذف معاها — فالأرصدة عمرها ما تتلخبط.</div>'},
-      en: {'guide-content-commitments': '<div class="g-section-title">🔄 Commitments</div><p class="g-p">Commitments is a dedicated section for tracking installments and rotating savings groups (جمعية) — anything with a regular payment schedule.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment</div><div class="g-card-body">If you bought something on installments (tablet, phone, freezer...) the system tracks how many payments are done and how many remain.</div></div><div class="g-card"><div class="g-card-title">🤝 Rotating Savings (جمعية)</div><div class="g-card-body">The system tracks the monthly payments and the payout date automatically.</div></div></div><div class="g-section-title">Logging a New Commitment</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Click Add Commitment</div><div class="g-step-desc">From the Commitments page, click the button and choose the type (Installment or جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Enter the details</div><div class="g-step-desc">Total amount, monthly installment value, start date, number of installments.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Log payments each month</div><div class="g-step-desc">Every month click <strong>Record Payment</strong> (it opens the transaction form pre-filled) or log it directly from the Transactions page with the Commitments category and pick the commitment. Either way it is recorded once: a transaction in your account + an installment on the commitment.</div></div></div></div><div class="g-callout tip">📍 <strong>Automatic reminder:</strong> The dashboard shows any commitments due within less than 10 days — so you don\'t forget.</div><div class="g-callout tip">💎 <strong>Net Worth:</strong> the remaining balance of any active Commitment is automatically subtracted from your net worth on the Wealth page &mdash; no need to also log it as a manual Liability.</div><div class="g-callout tip">💸 <strong>Recording from the regular transaction form:</strong> the transaction is the single source of the payment: pick the Commitments category on the transaction form and choose the commitment &mdash; the payment shows up on the Commitments page automatically. Deleting the transaction removes the installment by itself, and deleting a payment from the card&rsquo;s &quot;Payment history&quot; also deletes its transaction &mdash; so balances can never drift apart.</div>'}
+      ar: {'guide-content-commitments': '<div class="g-section-title">🔄 الالتزامات والأقساط (Commitments)</div><p class="g-p">الـ Commitments قسم مخصص لتتبع الأقساط والجمعيات — اللي ليها جدول دفعات منتظم.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment — قسط</div><div class="g-card-body">لو اشتريت حاجة بالأقساط (تابلت، موبايل، ديب فريزر..) النظام بيتابع كام قسط اتدفع وكام باقي.</div></div><div class="g-card"><div class="g-card-title">🤝 جمعية</div><div class="g-card-body">النظام بيتابع الدفعات الشهرية وتاريخ استلام الدور (Payout) تلقائياً.</div></div></div><div class="g-section-title">تسجيل التزام جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">اضغط التزام جديد</div><div class="g-step-desc">من صفحة الالتزامات اضغط الزر واختار النوع (Installment أو جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">ادخل التفاصيل</div><div class="g-step-desc">المبلغ الكلي، قيمة القسط الشهري، تاريخ البداية، عدد الأقساط.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">سجّل الدفعات شهرياً</div><div class="g-step-desc">كل شهر اضغط <strong>تسجيل دفعة</strong> (بيفتحلك فورم المعاملة جاهز) أو سجّلها مباشرة من صفحة المعاملات بفئة التزامات واختار الالتزام. في الحالتين بتتسجل مرة واحدة بس: معاملة في حسابك + قسط في الالتزام.</div></div></div></div><div class="g-callout tip">📍 <strong>تنبيه تلقائي:</strong> الداشبورد بيوضح أي التزامات قسطها جاي خلال أقل من 10 أيام — عشان متنساش.</div><div class="g-callout tip">💎 <strong>صافي الثروة:</strong> المبلغ المتبقي من أي التزام نشط بيتخصم تلقائياً من صافي ثروتك في صفحة الثروة — مش محتاج تسجله تاني كـ Liability يدوي.</div><div class="g-callout tip">💸 <strong>تسجيل من فورم المعاملة العادي:</strong> المعاملة هي المصدر الوحيد للدفعة: اختار فئة التزامات/أقساط في فورم المعاملة وحدد الالتزام، والدفعة بتظهر تلقائياً في صفحة الالتزامات. لو حذفت المعاملة القسط بيتشال لوحده، ولو حذفت الدفعة من "سجل الدفعات" في كارت الالتزام المعاملة بتتحذف معاها — فالأرصدة عمرها ما تتلخبط.</div><div class="g-section-title">🔔 جرس التنبيهات وتثبيت التطبيق</div><p class="g-p">الجرس اللي فوق بيجمع تنبيهاتك: فلوس ليك أو عليك قرب ميعادها، أقساط وجمعيات جاية، تجديد رخصة أو تأمين، وميزانية قربت تخلص. الرقم الأحمر هو عدد التنبيهات الجديدة، ودوسة على أي تنبيه بتوديك لصفحته. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق على الشاشة الرئيسية لحد ما تثبته، وبعدها مش هيظهر تاني.</p>'},
+      en: {'guide-content-commitments': '<div class="g-section-title">🔄 Commitments</div><p class="g-p">Commitments is a dedicated section for tracking installments and rotating savings groups (جمعية) — anything with a regular payment schedule.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Installment</div><div class="g-card-body">If you bought something on installments (tablet, phone, freezer...) the system tracks how many payments are done and how many remain.</div></div><div class="g-card"><div class="g-card-title">🤝 Rotating Savings (جمعية)</div><div class="g-card-body">The system tracks the monthly payments and the payout date automatically.</div></div></div><div class="g-section-title">Logging a New Commitment</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Click Add Commitment</div><div class="g-step-desc">From the Commitments page, click the button and choose the type (Installment or جمعية).</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Enter the details</div><div class="g-step-desc">Total amount, monthly installment value, start date, number of installments.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Log payments each month</div><div class="g-step-desc">Every month click <strong>Record Payment</strong> (it opens the transaction form pre-filled) or log it directly from the Transactions page with the Commitments category and pick the commitment. Either way it is recorded once: a transaction in your account + an installment on the commitment.</div></div></div></div><div class="g-callout tip">📍 <strong>Automatic reminder:</strong> The dashboard shows any commitments due within less than 10 days — so you don\'t forget.</div><div class="g-callout tip">💎 <strong>Net Worth:</strong> the remaining balance of any active Commitment is automatically subtracted from your net worth on the Wealth page &mdash; no need to also log it as a manual Liability.</div><div class="g-callout tip">💸 <strong>Recording from the regular transaction form:</strong> the transaction is the single source of the payment: pick the Commitments category on the transaction form and choose the commitment &mdash; the payment shows up on the Commitments page automatically. Deleting the transaction removes the installment by itself, and deleting a payment from the card&rsquo;s &quot;Payment history&quot; also deletes its transaction &mdash; so balances can never drift apart.</div><div class="g-section-title">🔔 Notifications bell &amp; installing the app</div><p class="g-p">The bell at the top collects your alerts: money owed to you or by you coming due, upcoming installments and payouts, licence/insurance renewals, and budgets near their limit. The red number is new alerts; tapping one opens its page. On mobile, an install banner invites you to add MoneyMap to your home screen until you install it, then it never shows again.</p>'}
     },
     vehicles: {
       ar: {'guide-content-vehicles': '<div class="g-section-title">🚗 المركبات (Vehicles)</div><p class="g-p">قسم المركبات بيتتبع كل تفاصيل مصاريف عربيتك أو سكوترك: الوقود، الصيانة، تغيير الزيت، المستندات، والقطع القابلة للاستهلاك.</p><div class="g-section-title">إضافة مركبة</div><div class="g-table-wrap"><table><thead><tr><th>الحقل</th><th>الشرح</th></tr></thead><tbody><tr><td><strong>الاسم</strong></td><td>اسم تعرفه (العربية، السكوتر..)</td></tr><tr><td><strong>النوع</strong></td><td>🚗 Car أو 🛵 Scooter</td></tr><tr><td><strong>رقم اللوحة</strong></td><td>اختياري — للمرجع فقط</td></tr><tr><td><strong>فترة تغيير الزيت</strong></td><td>مثلاً 5000 كم — النظام يحذّرك لما تقرب</td></tr><tr><td><strong>مدى الخزان</strong></td><td>كم كيلو بالتانك الكامل</td></tr></tbody></table></div><div class="g-section-title">أنواع اللوجات</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⛽ Fuel — وقود</div><div class="g-card-body">أدخل المبلغ والعداد — النظام يحسب كفاءة الوقود (km/L) تلقائياً.</div></div><div class="g-card"><div class="g-card-title">🔧 Maintenance — صيانة</div><div class="g-card-body">أي صيانة عامة مرتبطة بقطعة محددة لتتبع عمرها.</div></div><div class="g-card"><div class="g-card-title">🛢️ Oil Change — زيت</div><div class="g-card-body">تغيير الزيت — بيصفّر عداد الـ Oil Interval تلقائياً.</div></div><div class="g-card"><div class="g-card-title">💰 Asset — مقتنيات</div><div class="g-card-body">أي شراء مرتبط بالمركبة (إكسسوار، إطارات، بطارية..).</div></div></div><div class="g-section-title">تعديل مركبة</div><p class="g-p">اضغط زر <strong>تعديل</strong> بجانب المركبة عشان تغيّر اسمها، نوعها، فترة الزيت، أو مدى الخزان في أي وقت.</p><div class="g-callout tip">📍 <strong>آخر قراءة عداد يدوية:</strong> لو حطيت رقم في خانة "آخر قراءة عداد يدوية" وقت التعديل، كل حسابات المركبة (باقي كام على تغيير الزيت، مدى الوقود المتبقي، عمر القطع) هتتبني على الرقم ده بدل آخر قراءة عداد من المعاملات — مفيد لو فاتك تسجل معاملات بعداد، أو عايز تظبط الرقم يدوياً. الرقم بيظهر عليه علامة "يدوي" في كارت المركبة. امسح الخانة عشان ترجع تاخد القيمة تلقائياً من آخر معاملة.</div><div class="g-callout tip">🔗 <strong>تكامل مع المعاملات:</strong> لو سجّلت مصروف وقود من صفحة المعاملات واخترت فئة "وقود" مع تحديد العربية والعداد — النظام بيضيف لوج للمركبة تلقائياً.</div><div class="g-section-title">كل السجلات — الفلترة والمسافة</div><p class="g-p">من تبويب <strong>كل السجلات</strong> تقدر تشوف كل سجلات المركبة في جدول واحد، مع كروت ملخّص للعدد وإجمالي الإنفاق ومتوسط كم/لتر — ولو حددت مركبة معينة، هيظهر كمان آخر قراءة عداد معروفة والمسافة المقطوعة حسب الفلتر الحالي.</p><div class="g-callout tip">🔍 <strong>فلتر النوع متعدد الاختيار:</strong> القائمة بتعرض الفئات الفعلية المستخدمة في سجلات المركبة دي مش قايمة ثابتة — يعني فئة مخصصة زي تزويد زيت هتظهر كخيار مستقل، منفصل عن تغيير زيت.</div><div class="g-callout tip">📏 <strong>المسافة لكل فئة:</strong> عمود المسافة بيتحسب من آخر سجل من نفس الفئة، بنفس فكرة حساب كفاءة الوقود من آخر تعبئة — يعني تغيير زيت الفتيس بيتقاس من آخر مرة غيّرت فيها زيت الفتيس، مش من أي سجل تاني حصل قبله.</div><div class="g-callout tip">🛢️ <strong>تغيير الزيت مقابل التزويد:</strong> تنبيه باقي كام كيلو على تغيير الزيت بيتصفّر بس مع فئة اسمها فيه كلمة تغيير — فئة تزويد جزئي زي تزويد زيت بتتسجل وتظهر في السجل، لكن مبتصفرش العداد.</div><div class="g-callout tip">🧮 <strong>صف الإجمالي:</strong> تحت جدول "كل السجلات" بيظهر صف بيجمع عمود المبلغ وعمود المسافة (بس هما الاتنين، لإن العداد وكم/لتر أرقام لحظية أو متوسطات مش منطقي نجمعها) لكل السجلات المطابقة للفلتر الحالي.</div>'},
@@ -964,6 +986,7 @@
 
     <!-- Global icon toolbar: appears above every page -->
     <div class="global-toolbar">
+      <button class="gt-btn" id="btn-notify" data-tip="التنبيهات"><span>🔔</span><span class="notify-badge" id="notify-badge"></span></button>
       <button class="gt-btn" id="btn-lang-toggle" data-tip="English"><span>🌐</span></button>
       <button class="gt-btn" id="btn-theme-toggle" data-tip="Light Mode"><span>☀</span></button>
       <button class="gt-btn" id="gt-drive-status" data-tip="Google Drive: not connected"><span>☁</span><span class="gt-dot" id="gt-drive-dot"></span></button>
@@ -973,6 +996,9 @@
       <button class="gt-btn" id="btn-import" data-tip="Import backup"><span>⬆</span></button>
       <button class="gt-btn" id="btn-reset-system" data-tip="Reset entire system (wipe all data)"><span>🗑️</span></button>
     </div>
+
+    <div class="install-banner" id="install-banner"></div>
+    <div class="notify-panel" id="notify-panel"></div>
 
     <!-- DASHBOARD -->
     <section class="view active" id="view-dashboard">
@@ -7651,12 +7677,284 @@ function renderDiamonds(){
   }));
 }
 
+/* ---------------- INSTALL PROMPT + NOTIFICATIONS BELL ----------------
+   Install: on mobile, a banner asks the user to install MoneyMap as an app
+   on every visit until it IS installed (standalone display-mode or the
+   appinstalled event). Dismissing hides it only for that browser session;
+   it returns next visit. iOS Safari has no beforeinstallprompt, so it gets
+   Share -> Add to Home Screen instructions instead.
+   Bell: computed alerts (debts due, installments/payouts, vehicle document
+   renewals, oil/fuel/parts, budgets >=90%) with an unread badge. Opening
+   the panel marks current alerts seen (DB.settings.seenAlerts); a new or
+   changed alert id re-badges. Same due thresholds as the dashboard list. */
+function notifyEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function notifyDaysUntil(dateStr, now){
+  if(!dateStr) return null;
+  const d = new Date(String(dateStr).slice(0,10) + 'T12:00:00');
+  if(isNaN(d)) return null;
+  const t = now ? new Date(now) : new Date();
+  t.setHours(12,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+function notifyWhen(days){
+  if(days == null) return '';
+  if(days < 0) return tt('متأخر ' + Math.abs(days) + ' يوم', Math.abs(days) + 'd overdue');
+  if(days === 0) return tt('النهاردة', 'today');
+  if(days === 1) return tt('بكرة', 'tomorrow');
+  return tt('بعد ' + days + ' يوم', 'in ' + days + ' days');
+}
+function computeAlerts(now){
+  const alerts = [];
+  const push = a => alerts.push(a);
+  // Debts: ليه / عليه, unsettled, due within 7 days or overdue
+  (DB.debts || []).forEach(d => {
+    if(d.settled || !d.dueDate) return;
+    const days = notifyDaysUntil(d.dueDate, now);
+    if(days == null || days > 7) return;
+    const mine = d.direction !== 'by_me';
+    push({
+      id: 'debt:' + d.id + ':' + d.dueDate + ':' + d.amount,
+      icon: mine ? '💰' : '🧾', days, view: 'commitments',
+      title: mine
+        ? tt('ليك عند ' + (d.person || ''), 'Owed to you by ' + (d.person || ''))
+        : tt('عليك لـ ' + (d.person || ''), 'You owe ' + (d.person || '')),
+      sub: (d.currency || 'EGP') + ' ' + fmtMoney(d.amount) + ' · ' + fmtDate(d.dueDate) + ' · ' + notifyWhen(days)
+    });
+  });
+  // Commitments: installment due <=10d (same as dashboard), payout <=30d
+  (DB.commitments || []).forEach(c => {
+    if(c.status === 'completed') return;
+    const paid = commitmentPayments(c.id).length;
+    if(c.type === 'rotating_saving' && !c.payoutReceived && c.payoutDate){
+      const days = notifyDaysUntil(c.payoutDate, now);
+      if(days != null && days <= 30) push({
+        id: 'payout:' + c.id + ':' + c.payoutDate, icon: '🤝', days, view: 'commitments',
+        title: tt(c.name + ' — موعد استلام الجمعية', c.name + ' — payout expected'),
+        sub: 'EGP ' + fmtMoney(c.totalAmount) + ' · ' + fmtDate(c.payoutDate) + ' · ' + notifyWhen(days)
+      });
+    }
+    if(paid >= c.totalInstallments) return;
+    const nextDue = addMonths(c.startDate, paid);
+    const days = notifyDaysUntil(nextDue, now);
+    if(days != null && days <= 10) push({
+      id: 'commit:' + c.id + ':' + nextDue, icon: '◷', days, view: 'commitments',
+      title: tt(c.name + ' — قسط ' + (paid+1) + '/' + c.totalInstallments,
+                c.name + ' — installment ' + (paid+1) + '/' + c.totalInstallments),
+      sub: 'EGP ' + fmtMoney(c.installmentAmount) + ' · ' + fmtDate(nextDue) + ' · ' + notifyWhen(days)
+    });
+  });
+  // Vehicle documents (licence/insurance/inspection): renewal <=30d or overdue
+  (DB.vehicleDocs || []).forEach(d => {
+    if(!d.renewalDate) return;
+    const days = notifyDaysUntil(d.renewalDate, now);
+    if(days == null || days > 30) return;
+    const veh = vehicleById(d.vehicleId);
+    push({
+      id: 'doc:' + d.id + ':' + d.renewalDate, icon: '🪪', days, view: 'vehicles',
+      title: tt((veh ? veh.name : 'مركبة') + ' — تجديد ' + d.docType,
+                (veh ? veh.name : 'Vehicle') + ' — ' + d.docType + ' renewal'),
+      sub: fmtDate(d.renewalDate) + ' · ' + notifyWhen(days)
+    });
+  });
+  // Vehicle oil / fuel / parts (same thresholds as the dashboard due list)
+  (DB.vehicles || []).forEach(v => {
+    const oil = vehicleOilDueStatus(v.id);
+    if(oil && oil.remaining <= 500) push({
+      id: 'oil:' + v.id + ':' + (oil.overdue ? 'over' : 'soon'), icon: '🛢️',
+      days: oil.overdue ? -1 : 5, view: 'vehicles',
+      title: tt(v.name + ' — تغيير زيت', v.name + ' — oil change'),
+      sub: oil.overdue
+        ? tt('متأخر ' + fmtMoney(Math.abs(oil.remaining)) + ' كم', 'overdue by ' + fmtMoney(Math.abs(oil.remaining)) + ' km')
+        : tt('بعد ' + fmtMoney(oil.remaining) + ' كم', 'in ' + fmtMoney(oil.remaining) + ' km')
+    });
+    const fuel = vehicleFuelDueStatus(v.id);
+    if(fuel && fuel.remaining <= 100) push({
+      id: 'fuel:' + v.id + ':' + (fuel.overdue ? 'over' : 'soon'), icon: '⛽',
+      days: fuel.overdue ? -1 : 3, view: 'vehicles',
+      title: tt(v.name + ' — الوقود', v.name + ' — fuel'),
+      sub: fuel.overdue ? tt('الوقود قد ينفد', 'likely out of fuel')
+        : tt('الوقود منخفض، ~' + fmtMoney(fuel.remaining) + ' كم متبقية', 'fuel low, ~' + fmtMoney(fuel.remaining) + ' km left')
+    });
+  });
+  (DB.vehicleParts || []).forEach(p => {
+    const st = vehiclePartDueStatus(p);
+    if(!st) return;
+    const threshold = st.unit === 'km' ? 500 : 30;
+    if(st.remaining > threshold) return;
+    const veh = vehicleById(p.vehicleId);
+    push({
+      id: 'part:' + p.id + ':' + (st.overdue ? 'over' : 'soon'), icon: '🔧',
+      days: st.overdue ? -1 : 5, view: 'vehicles',
+      title: tt((veh ? veh.name : 'مركبة') + ' — ' + p.name, (veh ? veh.name : 'Vehicle') + ' — ' + p.name),
+      sub: (st.overdue ? tt('متأخر ', 'overdue by ') : tt('بعد ', 'in ')) +
+           fmtMoney(Math.abs(st.remaining)) + ' ' + (st.unit === 'km' ? tt('كم', 'km') : tt('يوم', 'days'))
+    });
+  });
+  // Budgets: current month at >=90% of limit (100% bucket re-badges)
+  const mKey = thisMonthKey();
+  (DB.budgets || []).forEach(b => {
+    const limit = Number(b.monthlyLimit) || 0;
+    if(!(limit > 0)) return;
+    const cat = categoryById(b.categoryId);
+    if(!cat) return;
+    const spent = cat.parentId ? categorySelfTotal(cat.id, mKey) : categorySpendInMonth(cat.id, mKey);
+    const pct = spent / limit * 100;
+    if(pct < 90) return;
+    push({
+      id: 'budget:' + b.categoryId + ':' + mKey + ':' + (pct >= 100 ? 'over' : 'near'),
+      icon: '🎯', days: pct >= 100 ? 0 : 7, view: 'budgets',
+      title: tt('ميزانية ' + cat.name + ' وصلت ' + Math.round(pct) + '%',
+                cat.name + ' budget at ' + Math.round(pct) + '%'),
+      sub: 'EGP ' + fmtMoney(spent) + ' / ' + fmtMoney(limit)
+    });
+  });
+  alerts.sort((a, b) => a.days - b.days);
+  return alerts;
+}
+function seenAlertIds(){ DB.settings = DB.settings || {}; return DB.settings.seenAlerts || {}; }
+function unreadAlertCount(alerts){
+  const seen = seenAlertIds();
+  return alerts.filter(a => !seen[a.id]).length;
+}
+let _notifyPanelOpen = false;
+function renderNotifications(){
+  const badge = document.getElementById('notify-badge');
+  const panel = document.getElementById('notify-panel');
+  if(!badge || !panel) return;
+  const alerts = computeAlerts();
+  const unread = unreadAlertCount(alerts);
+  badge.textContent = unread > 9 ? '9+' : String(unread);
+  badge.style.display = unread ? 'flex' : 'none';
+  const bell = document.getElementById('btn-notify');
+  if(bell) bell.setAttribute('data-tip', tt('التنبيهات', 'Notifications') + (unread ? ' (' + unread + ')' : ''));
+  panel.innerHTML =
+    '<div class="notify-head">🔔 ' + tt('التنبيهات', 'Notifications') + '</div>' +
+    (alerts.length ? alerts.map(a =>
+      '<button type="button" class="notify-item' + (a.days < 0 ? ' overdue' : '') + '" data-notify-view="' + a.view + '">' +
+        '<span class="notify-ic">' + a.icon + '</span>' +
+        '<span class="notify-txt"><span class="notify-title">' + notifyEsc(a.title) + '</span>' +
+        '<span class="notify-sub">' + notifyEsc(a.sub) + '</span></span>' +
+      '</button>').join('')
+    : '<div class="notify-empty">' + tt('مفيش تنبيهات 🎉', 'No notifications 🎉') + '</div>');
+  panel.style.display = _notifyPanelOpen ? 'block' : 'none';
+  panel.querySelectorAll('[data-notify-view]').forEach(el =>
+    el.addEventListener('click', () => { _notifyPanelOpen = false; showView(el.dataset.notifyView); }));
+}
+function toggleNotifyPanel(){
+  _notifyPanelOpen = !_notifyPanelOpen;
+  if(_notifyPanelOpen){
+    // Opening marks everything currently shown as seen; badge clears.
+    DB.settings = DB.settings || {};
+    const seen = {};
+    computeAlerts().forEach(a => { seen[a.id] = Date.now(); });
+    DB.settings.seenAlerts = seen;
+    saveDB();
+  }
+  renderNotifications();
+}
+
+/* ---- Install banner ---- */
+let _deferredInstallPrompt = null;
+function isStandaloneApp(){
+  try{
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+           window.navigator.standalone === true;
+  }catch(e){ return false; }
+}
+function isMobileDevice(){
+  try{
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+           (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 900);
+  }catch(e){ return false; }
+}
+function isIOSDevice(){
+  try{ return /iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }catch(e){ return false; }
+}
+function shouldShowInstallBanner(state){
+  // Pure decision, unit-tested: mobile + not installed + not dismissed
+  // this session. Dismissal never suppresses beyond the session.
+  return !!(state.mobile && !state.standalone && !state.installedFlag && !state.dismissedThisSession);
+}
+function installBannerState(){
+  let installedFlag = false, dismissed = false;
+  try{ installedFlag = localStorage.getItem('moneymap_installed') === '1'; }catch(e){}
+  try{ dismissed = sessionStorage.getItem('moneymap_install_dismissed') === '1'; }catch(e){}
+  return { mobile: isMobileDevice(), standalone: isStandaloneApp(),
+           installedFlag, dismissedThisSession: dismissed };
+}
+function renderInstallBanner(){
+  const host = document.getElementById('install-banner');
+  if(!host) return;
+  if(isStandaloneApp()){
+    try{ localStorage.setItem('moneymap_installed', '1'); }catch(e){}
+  }
+  if(!shouldShowInstallBanner(installBannerState())){ host.style.display = 'none'; host.innerHTML = ''; return; }
+  const ios = isIOSDevice();
+  host.style.display = 'flex';
+  host.innerHTML =
+    '<span class="install-ic">📲</span>' +
+    '<span class="install-txt"><strong>' + tt('ثبّت MoneyMap كتطبيق على موبايلك', 'Install MoneyMap as an app') + '</strong>' +
+    '<span>' + (ios
+      ? tt('دوس «مشاركة» ⬆ وبعدين «إضافة إلى الشاشة الرئيسية»', 'Tap Share ⬆ then “Add to Home Screen”')
+      : tt('يفتح بسرعة من الشاشة الرئيسية ويشتغل من غير نت', 'Opens fast from your home screen and works offline')) +
+    '</span></span>' +
+    (ios ? '' : '<button type="button" class="btn sm" id="btn-install-app">' + tt('ثبّت', 'Install') + '</button>') +
+    '<button type="button" class="install-x" id="btn-install-dismiss" aria-label="' + tt('إغلاق', 'Dismiss') + '">×</button>';
+  const dismiss = document.getElementById('btn-install-dismiss');
+  if(dismiss) dismiss.addEventListener('click', () => {
+    try{ sessionStorage.setItem('moneymap_install_dismissed', '1'); }catch(e){}
+    renderInstallBanner();
+  });
+  const installBtn = document.getElementById('btn-install-app');
+  if(installBtn) installBtn.addEventListener('click', async () => {
+    if(_deferredInstallPrompt){
+      _deferredInstallPrompt.prompt();
+      try{
+        const choice = await _deferredInstallPrompt.userChoice;
+        if(choice && choice.outcome === 'accepted'){
+          try{ localStorage.setItem('moneymap_installed', '1'); }catch(e){}
+        }
+      }catch(e){}
+      _deferredInstallPrompt = null;
+      renderInstallBanner();
+    }else{
+      // No native prompt available (e.g. browser menu install): guide the user.
+      toast(tt('من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',
+               'From the browser menu ⋮ choose “Install app” or “Add to Home screen”'));
+    }
+  });
+}
+if(typeof window !== 'undefined' && window.addEventListener){
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    _deferredInstallPrompt = e;
+    renderInstallBanner();
+  });
+  window.addEventListener('appinstalled', () => {
+    try{ localStorage.setItem('moneymap_installed', '1'); }catch(e){}
+    _deferredInstallPrompt = null;
+    renderInstallBanner();
+  });
+  document.addEventListener('click', e => {
+    if(!_notifyPanelOpen) return;
+    if(e.target.closest('#notify-panel') || e.target.closest('#btn-notify')) return;
+    _notifyPanelOpen = false;
+    renderNotifications();
+  });
+}
+if(typeof document !== 'undefined'){
+  const _bellBtn = document.getElementById('btn-notify');
+  if(_bellBtn) _bellBtn.addEventListener('click', e => { e.stopPropagation(); toggleNotifyPanel(); });
+}
+
 function renderAll(){
   renderDashboard();
   renderDebts();
   renderGold();
   renderSilver();
   renderDiamonds();
+  renderNotifications();
+  renderInstallBanner();
   renderAccounts();
   renderWealth();
   renderTransactions();
