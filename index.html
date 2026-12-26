@@ -117,6 +117,7 @@
   .nav button .ic{display:flex;align-items:center;justify-content:center;flex:none;opacity:.9;}
   .nav button .ic{font-size:17px;line-height:1;}
   .nav button.active .ic{opacity:1;}
+  .nav-chev{display:none;}
   .nav button.active::before{content:'';position:absolute;inset-inline-start:0;top:8px;bottom:8px;
     width:3px;border-radius:2px;background:var(--accent-bright);}
 
@@ -473,6 +474,16 @@
       mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);
     }
     .nav::-webkit-scrollbar{display:none;}
+    .nav-chev{
+      position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:72;
+      width:22px;height:34px;padding:0;border:none;border-radius:999px;
+      background:var(--accent-soft);color:var(--accent-bright);
+      font-size:20px;line-height:1;align-items:center;justify-content:center;
+      box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;
+    }
+    .nav-chev.show{display:flex;}
+    .nav-chev-left{left:2px;}
+    .nav-chev-right{right:2px;}
     .nav button{
       flex-direction:column;gap:3px;align-items:center;justify-content:center;
       flex:0 0 68px;width:68px;min-height:52px;padding:6px 2px;font-size:10px;text-align:center;
@@ -1003,6 +1014,8 @@
       <button data-view="categories"><span class="ic">🗂️</span><span class="lbl">Categories</span></button>
       <button data-view="guide"><span class="ic">📖</span><span class="lbl">دليل الاستخدام</span></button>
     </nav>
+    <button class="nav-chev nav-chev-left" id="nav-chev-left" aria-label="Scroll navigation left">‹</button>
+    <button class="nav-chev nav-chev-right" id="nav-chev-right" aria-label="Scroll navigation right">›</button>
     <input type="file" id="file-import" accept="application/json" style="display:none;">
   </aside>
 
@@ -8906,6 +8919,30 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var L=document.getElementById('nav-chev-left'), R=document.getElementById('nav-chev-right');
+  if(!nav||!L||!R) return;
+  function upd(){
+    var max=nav.scrollWidth-nav.clientWidth;
+    if(max<=4){ L.classList.remove('show'); R.classList.remove('show'); return; }
+    var pos=Math.abs(nav.scrollLeft);
+    var atStart=pos<4, atEnd=pos>=max-4;
+    var rtl=(document.documentElement.dir==='rtl'||document.documentElement.lang==='ar');
+    var showLeft = rtl ? !atEnd : !atStart;
+    var showRight = rtl ? !atStart : !atEnd;
+    L.classList.toggle('show',showLeft);
+    R.classList.toggle('show',showRight);
+  }
+  nav.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  L.addEventListener('click',function(){ nav.scrollBy({left:-nav.clientWidth*0.8,behavior:'smooth'}); });
+  R.addEventListener('click',function(){ nav.scrollBy({left:nav.clientWidth*0.8,behavior:'smooth'}); });
+  setTimeout(upd,300); setTimeout(upd,1200);
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
+})();
 </script>
 </body>
 </html>
