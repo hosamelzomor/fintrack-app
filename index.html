@@ -33,8 +33,8 @@
     --surface-3:#212739;
     --border:#232838;
     --text:#E8EAF0;
-    --text-muted:#8890A6;
-    --text-faint:#7E88AE;
+    --text-muted:#9AA3B8;
+    --text-faint:#939DBB;
     --accent:#4C9A8E;
     --accent-bright:#63BFB0;
     --accent-soft:rgba(76,154,142,0.14);
@@ -54,8 +54,8 @@
     --surface-3:#E6E8ED;
     --border:#DDE0E7;
     --text:#1A1D26;
-    --text-muted:#5B6178;
-    --text-faint:#666C8A;
+    --text-muted:#4C5268;
+    --text-faint:#565E7C;
     --accent:#3D8377;
     --accent-bright:#2E6B60;
     --accent-soft:rgba(61,131,119,0.12);
@@ -177,6 +177,91 @@
   }
   .gt-btn:hover::after{opacity:1;}
   @media (max-width:640px){ .gt-btn::after{display:none;} }
+
+  /* ===== UX pass 2026-12-26 (9 suggestions) ===== */
+  /* 4. Desktop content max-width, centered */
+  .content{max-width:1200px;margin-inline:auto;width:100%;}
+  /* 5. Minimum readable sizes */
+  .card h3{font-size:12px;}
+  .brand .sub{font-size:11.5px;}
+  .tag{font-size:11.5px;}
+  .bsum-l{font-size:11.5px;} .bsum-f,.bsum-n{font-size:11.5px;}
+  .catpick-h{font-size:11.5px;} .catpick-chip small{font-size:11.5px;}
+  .section-title .hint{font-size:12px;}
+  .notify-badge{font-size:11px;}
+  /* 6. Touch targets ~40px */
+  .gt-btn{width:40px;height:40px;}
+  .btn.sm{min-height:40px;}
+  .filter-pill{min-height:40px;display:inline-flex;align-items:center;}
+  .radio-opt{min-height:44px;display:flex;align-items:center;justify-content:center;}
+  /* 3. Settings menu */
+  .settings-panel{position:fixed;top:64px;inset-inline-end:16px;width:min(300px,calc(100vw - 32px));
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:9000;padding:8px;display:none;}
+  .settings-panel.open{display:block;}
+  .settings-head{font-weight:700;font-size:14px;padding:8px 10px 6px;}
+  .settings-panel .gt-btn{width:100%;height:auto;min-height:46px;border-radius:10px;border:none;
+    background:none;justify-content:flex-start;gap:12px;padding:10px 12px;
+    font-size:13.5px;color:var(--text);transform:none;}
+  .settings-panel .gt-btn:hover{background:var(--surface-2);transform:none;}
+  .settings-panel .gt-btn::after{display:none;}
+  .settings-panel .gt-btn .set-lbl{flex:1;text-align:start;}
+  .settings-panel .gt-btn.danger-item{color:var(--negative);}
+  /* 1. Dashboard hero + strip + month */
+  #dash-cards{display:block;}
+  .dash-hero{padding:20px 22px;margin-bottom:12px;}
+  .dash-hero h3{font-size:12.5px;}
+  .dash-hero .big{font-size:38px;line-height:1.15;}
+  .dash-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .dash-strip .card{padding:13px 14px;min-width:0;}
+  .dash-strip .big{font-size:19px;white-space:nowrap;}
+  #dash-month-cards{display:block;}
+  .dash-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 18px;}
+  .dash-month .mstat{min-width:0;}
+  .dash-month .mstat h3{font-size:12px;color:var(--text-faint);text-transform:uppercase;
+    letter-spacing:.05em;font-weight:600;margin:0 0 4px 0;}
+  .dash-month .big{font-size:21px;white-space:nowrap;}
+  /* 8. Empty-state action */
+  .empty .btn{margin-top:12px;}
+  @media (max-width:760px){
+    /* 2. One top row: icons split around centered logo; no dash title/date */
+    .brand{left:50%;right:auto;transform:translateX(-50%);width:auto;z-index:71;
+      background:transparent;border-bottom:none;padding:8px 0;pointer-events:none;}
+    .brand .mark{font-size:0;gap:0;}
+    .brand .mark img{width:34px;height:34px;}
+    .global-toolbar{position:fixed;top:0;left:0;right:0;z-index:70;height:52px;
+      margin:0;padding:6px 8px;background:var(--surface);border-bottom:1px solid var(--border);
+      justify-content:space-between;gap:4px;}
+    .gt-btn{width:40px;height:40px;}
+    #gt-sync-label{display:none !important;}
+    .content{padding-top:62px;}
+    #view-dashboard .topbar > div{display:none;}
+    #view-dashboard .topbar{margin-bottom:12px;}
+    /* 5. Inputs 16px: no iOS auto-zoom */
+    input,select,textarea,.field input,.field select,.field textarea{font-size:16px;}
+    .card h3{font-size:11.5px;}
+    .topbar .today{font-size:11.5px;}
+    .section-title .hint{font-size:11.5px;}
+    .nav button{font-size:11.5px;}
+    /* 1. Dashboard compact */
+    .dash-hero{padding:16px;}
+    .dash-hero .big{font-size:31px;}
+    .dash-strip{gap:8px;}
+    .dash-strip .card{padding:10px;}
+    .dash-strip .big{font-size:14.5px;}
+    .dash-strip .delta{font-size:11.5px;line-height:1.4;}
+    .dash-strip .btn{width:100%;white-space:normal;padding:8px 6px;}
+    .dash-month{gap:8px;padding:13px 12px;}
+    .dash-month .big{font-size:15.5px;}
+    .dash-month .delta{font-size:11.5px;line-height:1.4;}
+    /* 6. Table action targets */
+    .table-wrap tbody td.td-actions .btn{min-height:40px;padding:9px 12px;font-size:12px;}
+    /* 7. Sticky form actions */
+    .modal-actions{position:sticky;bottom:-20px;background:var(--surface);
+      padding:12px 0 4px 0;margin-top:14px;z-index:2;}
+    .settings-panel{top:58px;}
+  }
+
   .notify-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:17px;height:17px;padding:0 4px;
     border-radius:9px;background:var(--negative);color:#fff;font-size:10.5px;font-weight:700;
     display:none;align-items:center;justify-content:center;border:1.5px solid var(--bg);z-index:2;}
@@ -934,17 +1019,17 @@
         'guide-ov-hero-sub': 'خريطة فلوسك — نظام إدارة مالية شخصي بواسطة Hossam Al-Zomor',
         'guide-ov-desc': 'MoneyMap نظام مالي شخصي متكامل يعمل في المتصفح مباشرةً — بدون سيرفرات خارجية أو اشتراكات. بياناتك عندك أنت فقط.',
         'guide-ov-pills': '<span class="g-pill">💾 يعمل بدون إنترنت بالكامل</span><span class="g-pill">🌐 مزامنة Google Drive اختيارية</span><span class="g-pill">🔒 بياناتك عندك أنت فقط</span><span class="g-pill">📱 يعمل على الموبايل والكمبيوتر</span>',
-        'guide-ov-rest': '<div class="g-section-title">هيكل النظام</div><div class="g-table-wrap"><table><thead><tr><th>القسم</th><th>وظيفته</th><th>الأهمية</th></tr></thead><tbody><tr><td><strong>الحسابات</strong></td><td>محافظك وحساباتك البنكية</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>المعاملات</strong></td><td>تسجيل دخل ومصروف وتحويل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الفئات</strong></td><td>تصنيف المصاريف والدخل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الالتزامات</strong></td><td>أقساط وجمعيات</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>المركبات</strong></td><td>تتبع مصاريف العربية والسكوتر</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>الميزانيات</strong></td><td>تحديد حد شهري لكل فئة</td><td><span class="g-badge">اختياري</span></td></tr><tr><td><strong>التقارير</strong></td><td>تحليل مصاريفك بالتفصيل</td><td><span class="g-badge">اختياري</span></td></tr></tbody></table></div><div class="g-section-title">الترتيب الموصى به للبداية</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">أضف حساباتك</div><div class="g-step-desc">روح صفحة <strong>الحسابات</strong> واضغط <strong>حساب جديد</strong>. أضف كل وعاء مالي عندك مع الرصيد الافتتاحي الصحيح.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">راجع الفئات</div><div class="g-step-desc">روح صفحة <strong>الفئات</strong> وعدّل التصنيفات اللي تناسبك.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">أضف مركباتك (لو عندك)</div><div class="g-step-desc">روح صفحة <strong>المركبات</strong> وأضف عربيتك أو سكوترك مع بيانات الزيت والوقود.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">ابدأ تسجيل المعاملات</div><div class="g-step-desc">اضغط <strong>+ معاملة جديدة</strong> من أي صفحة وسجّل مصاريفك ودخلك يومياً.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من القائمة الجانبية اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div></div><div class="g-section-title">🧭 معالج إعداد البداية</div><p class="g-p">أول مرة تفتح MoneyMap هيقابلك معالج إعداد من ٤ خطوات: ١) حساباتك الأساسية وأرصدتها الافتتاحية (كاش، بنك، محفظة، أخرى — تقدر تضيف وتحذف وتسمي براحتك) ٢) ليك إيه وعليك إيه ولمين، مع تاريخ استحقاق وملحوظة اختيارية ٣) بنود الدخل والمصاريف وفروعها ٤) ملخص البداية: إجمالي أرصدتك، اللي ليك واللي عليك، وصافي مركزك الافتتاحي، وزر ربط Google Drive. كل خطوة فيها زر تخطي وزر رجوع، وفيه زر تغيير اللغة فوق في المعالج نفسه. تقدر تعيد فتح المعالج في أي وقت من زر «🧭 إعداد البداية» في أول صفحة الدليل.</p><div class="g-section-title">🏠 الداشبورد (الصفحة الرئيسية)</div><p class="g-p">الداشبورد بيجمع حالتك في كروت: الرصيد الحالي (كاش + بنك + محافظ بكل العملات محوّلة لجنيه)، الالتزامات المتبقية (أقساط وجمعيات لسه عليك)، صافي المركز (الرصيد ناقص الالتزامات)، الفلوس الحرة (اللي معاك بعد ميزانيات الشهر المتبقية)، دخل ومصاريف الشهر الحالي (دوس على الكارت يعرض التفاصيل)، ونسبة الادخار الشهر ده مقارنة بالشهر اللي فات. تحت الكروت: زر «+ معاملة جديدة» و«إضافة سريعة»، وجدول أرصدة الحسابات، وقسم «مواعيد قريبة» (أقساط ومواعيد جاية)، وآخر المعاملات. وفيه زر مطابقة مع الأرصدة الفعلية لكل الحسابات مرة واحدة.</p><div class="g-section-title">🧭 التنقل وشريط الأدوات</div><p class="g-p">على الموبايل: شريط الصفح اللي تحت فيه ١٠ صفح: 🏠 الداشبورد، 💸 المعاملات، 🤝 الالتزامات، 📊 التقارير، 🏦 الحسابات، 💎 الثروة، 🚗 المركبات، 🎯 الميزانيات، 🗂️ الفئات، 📖 الدليل. الشريط بيتسحب يمين وشمال عشان باقي الصفح تظهر، وفيه أسهم صغيرة على الجنب بتقول إن لسه فيه صفح مستخبية وبتختفي لما توصل للآخر، والدوس عليها بيزق الشريط. على اللابتوب الصفح كلها باينة في القائمة الجانبية. اللوجو فوق في النص في العربي والإنجليزي، وتحتة شريط أيقونات في سطر واحد (متوسّط على الموبايل): جرس التنبيهات، تغيير اللغة، الوضع الليلي/النهاري، حالة Drive، ربط Drive، تصدير نسخة احتياطية، استيراد نسخة احتياطية، وتصفير النظام. ترتيب الأيقونات بيتماشى مع اتجاه اللغة.</p><div class="g-section-title">🔔 التنبيهات وتثبيت التطبيق</div><p class="g-p">جرس التنبيهات فوق عليه رقم أحمر بعدد التنبيهات الجديدة، وبيجمع: فلوس ليك أو عليك قرب ميعادها (٧ أيام) أو متأخرة، أقساط جاية (١٠ أيام) وموعد استلام الجمعية (٣٠ يوم)، تجديد رخصة أو تأمين أو مستندات المركبة (٣٠ يوم)، تغيير الزيت والوقود والقطع المتابَعة لما تقرب، وميزانية وصلت ٩٠٪ أو عدّت حدها. دوسة على أي تنبيه بتوديك لصفحته، وفتح الجرس بيعلّم اللي شفته كمقروء. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق في كل زيارة لحد ما تثبته، وبعد التثبيت مش هيظهر تاني. على آيفون التثبيت من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». النظام بيشتغل من غير نت، وأي تحديث جديد بيوصلك لوحده أول ما تفتح وانت متصل، من غير ما بياناتك تتأثر.</p><div class="g-section-title">🌐 اللغة والثيم والقوائم</div><p class="g-p">زر الكرة الأرضية فوق بيبدل بين العربي والإنجليزي فورًا (الاتجاه بيقلب مع اللغة واختيارك بيتحفظ)، وزر الشمس/القمر بيبدل الوضع النهاري والليلي. أي قائمة اختيار في النظام بتفتح كلوحة أزرار كبيرة سهلة الدوس، وفيها بحث لو البنود كتير، والأكثر استخدامًا بيظهروا الأول في اختيار الفئات.</p>'
+        'guide-ov-rest': '<div class="g-section-title">هيكل النظام</div><div class="g-table-wrap"><table><thead><tr><th>القسم</th><th>وظيفته</th><th>الأهمية</th></tr></thead><tbody><tr><td><strong>الحسابات</strong></td><td>محافظك وحساباتك البنكية</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>المعاملات</strong></td><td>تسجيل دخل ومصروف وتحويل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الفئات</strong></td><td>تصنيف المصاريف والدخل</td><td><span class="g-badge green">أساسي</span></td></tr><tr><td><strong>الالتزامات</strong></td><td>أقساط وجمعيات</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>المركبات</strong></td><td>تتبع مصاريف العربية والسكوتر</td><td><span class="g-badge blue">مهم</span></td></tr><tr><td><strong>الميزانيات</strong></td><td>تحديد حد شهري لكل فئة</td><td><span class="g-badge">اختياري</span></td></tr><tr><td><strong>التقارير</strong></td><td>تحليل مصاريفك بالتفصيل</td><td><span class="g-badge">اختياري</span></td></tr></tbody></table></div><div class="g-section-title">الترتيب الموصى به للبداية</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">أضف حساباتك</div><div class="g-step-desc">روح صفحة <strong>الحسابات</strong> واضغط <strong>حساب جديد</strong>. أضف كل وعاء مالي عندك مع الرصيد الافتتاحي الصحيح.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">راجع الفئات</div><div class="g-step-desc">روح صفحة <strong>الفئات</strong> وعدّل التصنيفات اللي تناسبك.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">أضف مركباتك (لو عندك)</div><div class="g-step-desc">روح صفحة <strong>المركبات</strong> وأضف عربيتك أو سكوترك مع بيانات الزيت والوقود.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">ابدأ تسجيل المعاملات</div><div class="g-step-desc">اضغط <strong>+ معاملة جديدة</strong> من أي صفحة وسجّل مصاريفك ودخلك يومياً.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من زرار الإعدادات ⚙️ فوق اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div></div><div class="g-section-title">🧭 معالج إعداد البداية</div><p class="g-p">أول مرة تفتح MoneyMap هيقابلك معالج إعداد من ٤ خطوات: ١) حساباتك الأساسية وأرصدتها الافتتاحية (كاش، بنك، محفظة، أخرى — تقدر تضيف وتحذف وتسمي براحتك) ٢) ليك إيه وعليك إيه ولمين، مع تاريخ استحقاق وملحوظة اختيارية ٣) بنود الدخل والمصاريف وفروعها ٤) ملخص البداية: إجمالي أرصدتك، اللي ليك واللي عليك، وصافي مركزك الافتتاحي، وزر ربط Google Drive. كل خطوة فيها زر تخطي وزر رجوع، وفيه زر تغيير اللغة فوق في المعالج نفسه. تقدر تعيد فتح المعالج في أي وقت من زر «🧭 إعداد البداية» في أول صفحة الدليل.</p><div class="g-section-title">🏠 الداشبورد (الصفحة الرئيسية)</div><p class="g-p">الداشبورد بيبدأ بكارت كبير للفلوس الحرة (أهم رقم)، وتحته شريط فيه الرصيد الحالي (كاش + بنك + محافظ بكل العملات محوّلة لجنيه)، الالتزامات المتبقية (أقساط وجمعيات لسه عليك)، صافي المركز (الرصيد ناقص الالتزامات)، الفلوس الحرة (اللي معاك بعد ميزانيات الشهر المتبقية)، وكارت شهر واحد بيجمع دخل ومصاريف الشهر الحالي (دوس على أي رقم يعرض التفاصيل) ونسبة الادخار الشهر ده مقارنة بالشهر اللي فات. تحت الكروت: زر «+ معاملة جديدة» و«إضافة سريعة»، وجدول أرصدة الحسابات، وقسم «مواعيد قريبة» (أقساط ومواعيد جاية)، وآخر المعاملات. وفيه زر مطابقة مع الأرصدة الفعلية لكل الحسابات مرة واحدة.</p><div class="g-section-title">🧭 التنقل وشريط الأدوات</div><p class="g-p">على الموبايل: شريط الصفح اللي تحت فيه ١٠ صفح: 🏠 الداشبورد، 💸 المعاملات، 🤝 الالتزامات، 📊 التقارير، 🏦 الحسابات، 💎 الثروة، 🎯 الميزانيات، 🚗 المركبات، 🗂️ الفئات، 📖 الدليل. الشريط بيتسحب يمين وشمال عشان باقي الصفح تظهر، وفيه أسهم صغيرة على الجنب بتقول إن لسه فيه صفح مستخبية وبتختفي لما توصل للآخر، والدوس عليها بيزق الشريط. على اللابتوب الصفح كلها باينة في القائمة الجانبية. اللوجو فوق في النص في العربي والإنجليزي، وعلى نفس السطر فوق أيقونات: جرس التنبيهات، تغيير اللغة، الوضع الليلي/النهاري، حالة Drive، وزرار الإعدادات ⚙️ اللي جواه ربط Drive وتصدير نسخة احتياطية واستيراد نسخة احتياطية وتصفير النظام. ترتيب الأيقونات بيتماشى مع اتجاه اللغة.</p><div class="g-section-title">🔔 التنبيهات وتثبيت التطبيق</div><p class="g-p">جرس التنبيهات فوق عليه رقم أحمر بعدد التنبيهات الجديدة، وبيجمع: فلوس ليك أو عليك قرب ميعادها (٧ أيام) أو متأخرة، أقساط جاية (١٠ أيام) وموعد استلام الجمعية (٣٠ يوم)، تجديد رخصة أو تأمين أو مستندات المركبة (٣٠ يوم)، تغيير الزيت والوقود والقطع المتابَعة لما تقرب، وميزانية وصلت ٩٠٪ أو عدّت حدها. دوسة على أي تنبيه بتوديك لصفحته، وفتح الجرس بيعلّم اللي شفته كمقروء. ولو فاتح من الموبايل هيظهر لك إشعار تثبيت MoneyMap كتطبيق في كل زيارة لحد ما تثبته، وبعد التثبيت مش هيظهر تاني. على آيفون التثبيت من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». النظام بيشتغل من غير نت، وأي تحديث جديد بيوصلك لوحده أول ما تفتح وانت متصل، من غير ما بياناتك تتأثر.</p><div class="g-section-title">🌐 اللغة والثيم والقوائم</div><p class="g-p">زر الكرة الأرضية فوق بيبدل بين العربي والإنجليزي فورًا (الاتجاه بيقلب مع اللغة واختيارك بيتحفظ)، وزر الشمس/القمر بيبدل الوضع النهاري والليلي. أي قائمة اختيار في النظام بتفتح كلوحة أزرار كبيرة سهلة الدوس، وفيها بحث لو البنود كتير، والأكثر استخدامًا بيظهروا الأول في اختيار الفئات.</p>'
       },
       en: {
         'guide-ov-hero-sub': 'Your money, mapped — personal finance by Hossam Al-Zomor',
         'guide-ov-desc': 'MoneyMap is a complete personal finance system that runs right in your browser — no external servers, no subscriptions. Your data stays with you.',
         'guide-ov-pills': '<span class="g-pill">💾 Works fully offline</span><span class="g-pill">🌐 Optional Google Drive sync</span><span class="g-pill">🔒 Your data stays with you</span><span class="g-pill">📱 Works on mobile and desktop</span>',
-        'guide-ov-rest': '<div class="g-section-title">System Layout</div><div class="g-table-wrap"><table><thead><tr><th>Section</th><th>What it does</th><th>Importance</th></tr></thead><tbody><tr><td><strong>Accounts</strong></td><td>Your wallets and bank accounts</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Transactions</strong></td><td>Record income, expenses and transfers</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Categories</strong></td><td>Classify your expenses and income</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Commitments</strong></td><td>Installments and rotating savings (جمعية)</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Vehicles</strong></td><td>Track car / scooter expenses</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Budgets</strong></td><td>Set a monthly limit per category</td><td><span class="g-badge">Optional</span></td></tr><tr><td><strong>Reports</strong></td><td>Detailed breakdown of your spending</td><td><span class="g-badge">Optional</span></td></tr></tbody></table></div><div class="g-section-title">Recommended Order to Get Started</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Add your accounts</div><div class="g-step-desc">Go to the <strong>Accounts</strong> page and click <strong>Add Account</strong>. Add every financial "bucket" you have, with the correct opening balance.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Review the categories</div><div class="g-step-desc">Go to the <strong>Categories</strong> page and adjust the classifications to fit you.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Add your vehicles (if any)</div><div class="g-step-desc">Go to the <strong>Vehicles</strong> page and add your car or scooter, with oil and fuel details.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">Start logging transactions</div><div class="g-step-desc">Click <strong>+ New Transaction</strong> from any page and log your income/expenses daily.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">Connect Google Drive (optional)</div><div class="g-step-desc">From the sidebar, click <strong>🔗 Connect Google Drive</strong> — this keeps your data saved and synced automatically.</div></div></div></div><div class="g-section-title">🧭 First-run setup wizard</div><p class="g-p">The first time you open MoneyMap, a 4-step setup wizard walks you through: 1) your accounts and opening balances (Cash, Bank, Wallet, Other — add, remove and rename freely) 2) who owes you and who you owe, with optional due date and note 3) income and expense categories and their subcategories 4) an opening summary: total balances, owed to you, you owe, your opening net position, and a Connect Google Drive button. Every step has Skip and Back, and there is a language button at the top of the wizard itself. Re-open it any time from the First-run setup button at the top of this guide.</p><div class="g-section-title">🏠 Dashboard (home page)</div><p class="g-p">The dashboard sums up your position in cards: Current Balance (cash + bank + wallets, all currencies converted to EGP), Outstanding Commitments (installments and rotating savings you still owe), Net Position (balance minus commitments), Free Money (what you hold after this month remaining budgets), this month Income and Expenses (tap a card for details), and Savings Rate this month versus last month. Below the cards: a New Transaction button and a Quick Add row of one-tap shortcuts: record a commitment installment after confirming, or open a fuel transaction form pre-filled with its category, an account balances table, a Due Soon section, and Recent Transactions. There is also a reconcile-with-real-balances action for all accounts at once.</p><div class="g-section-title">🧭 Navigation and toolbar</div><p class="g-p">On mobile, the bottom bar holds 10 pages: 🏠 Dashboard, 💸 Transactions, 🤝 Commitments, 📊 Reports, 🏦 Accounts, 💎 Wealth, 🚗 Vehicles, 🎯 Budgets, 🗂️ Categories, 📖 Guide. Swipe it sideways to reveal the rest; small side arrows show that more pages are hidden, disappear at the end, and scroll the bar when tapped. On a laptop all pages sit in the sidebar. The logo is centered at the top in both languages, with a one-row icon toolbar under it (centered on mobile): notifications bell, language, light/dark theme, Drive status, connect Drive, export backup, import backup, and reset system. Icon order follows the language direction.</p><div class="g-section-title">🔔 Notifications and installing the app</div><p class="g-p">The bell at the top carries a red count of new alerts: money owed to you or by you due within 7 days or overdue, installments due within 10 days and rotating-savings payouts within 30 days, vehicle licence/insurance/document renewals within 30 days, oil, fuel and tracked parts coming due, and budgets at 90% or over their limit. Tapping an alert opens its page; opening the bell marks what you saw as read. On mobile, an install banner invites you to install MoneyMap as an app on every visit until you install it, then it never shows again. On iPhone, install via Share then Add to Home Screen. The app works offline, and updates reach you automatically when you open it online, without touching your data.</p><div class="g-section-title">🌐 Language, theme and pickers</div><p class="g-p">The globe button switches Arabic and English instantly (direction flips with the language and your choice is saved); the sun/moon button toggles light and dark mode. Every dropdown opens as a sheet of big tap-friendly buttons, with search when there are many items, and most-used categories appear first in the category picker.</p>'
+        'guide-ov-rest': '<div class="g-section-title">System Layout</div><div class="g-table-wrap"><table><thead><tr><th>Section</th><th>What it does</th><th>Importance</th></tr></thead><tbody><tr><td><strong>Accounts</strong></td><td>Your wallets and bank accounts</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Transactions</strong></td><td>Record income, expenses and transfers</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Categories</strong></td><td>Classify your expenses and income</td><td><span class="g-badge green">Essential</span></td></tr><tr><td><strong>Commitments</strong></td><td>Installments and rotating savings (جمعية)</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Vehicles</strong></td><td>Track car / scooter expenses</td><td><span class="g-badge blue">Important</span></td></tr><tr><td><strong>Budgets</strong></td><td>Set a monthly limit per category</td><td><span class="g-badge">Optional</span></td></tr><tr><td><strong>Reports</strong></td><td>Detailed breakdown of your spending</td><td><span class="g-badge">Optional</span></td></tr></tbody></table></div><div class="g-section-title">Recommended Order to Get Started</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Add your accounts</div><div class="g-step-desc">Go to the <strong>Accounts</strong> page and click <strong>Add Account</strong>. Add every financial "bucket" you have, with the correct opening balance.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Review the categories</div><div class="g-step-desc">Go to the <strong>Categories</strong> page and adjust the classifications to fit you.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Add your vehicles (if any)</div><div class="g-step-desc">Go to the <strong>Vehicles</strong> page and add your car or scooter, with oil and fuel details.</div></div></div><div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">Start logging transactions</div><div class="g-step-desc">Click <strong>+ New Transaction</strong> from any page and log your income/expenses daily.</div></div></div><div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">Connect Google Drive (optional)</div><div class="g-step-desc">From the sidebar, click <strong>🔗 Connect Google Drive</strong> — this keeps your data saved and synced automatically.</div></div></div></div><div class="g-section-title">🧭 First-run setup wizard</div><p class="g-p">The first time you open MoneyMap, a 4-step setup wizard walks you through: 1) your accounts and opening balances (Cash, Bank, Wallet, Other — add, remove and rename freely) 2) who owes you and who you owe, with optional due date and note 3) income and expense categories and their subcategories 4) an opening summary: total balances, owed to you, you owe, your opening net position, and a Connect Google Drive button. Every step has Skip and Back, and there is a language button at the top of the wizard itself. Re-open it any time from the First-run setup button at the top of this guide.</p><div class="g-section-title">🏠 Dashboard (home page)</div><p class="g-p">The dashboard opens with one big Free Money card (the number that matters most), then a strip with Current Balance (cash + bank + wallets, all currencies converted to EGP), Outstanding Commitments (installments and rotating savings you still owe), Net Position (balance minus commitments), Free Money (what you hold after this month remaining budgets), and one Month card combining this month Income and Expenses (tap either number for details) and Savings Rate versus last month. Below the cards: a New Transaction button and a Quick Add row of one-tap shortcuts: record a commitment installment after confirming, or open a fuel transaction form pre-filled with its category, an account balances table, a Due Soon section, and Recent Transactions. There is also a reconcile-with-real-balances action for all accounts at once.</p><div class="g-section-title">🧭 Navigation and toolbar</div><p class="g-p">On mobile, the bottom bar holds 10 pages: 🏠 Dashboard, 💸 Transactions, 🤝 Commitments, 📊 Reports, 🏦 Accounts, 💎 Wealth, 🎯 Budgets, 🚗 Vehicles, 🗂️ Categories, 📖 Guide. Swipe it sideways to reveal the rest; small side arrows show that more pages are hidden, disappear at the end, and scroll the bar when tapped. On a laptop all pages sit in the sidebar. The logo is centered at the top in both languages, with one row of icons at the top: notifications bell, language, light/dark theme, Drive status, and a Settings ⚙️ button holding connect Drive, export backup, import backup, and reset system. Icon order follows the language direction.</p><div class="g-section-title">🔔 Notifications and installing the app</div><p class="g-p">The bell at the top carries a red count of new alerts: money owed to you or by you due within 7 days or overdue, installments due within 10 days and rotating-savings payouts within 30 days, vehicle licence/insurance/document renewals within 30 days, oil, fuel and tracked parts coming due, and budgets at 90% or over their limit. Tapping an alert opens its page; opening the bell marks what you saw as read. On mobile, an install banner invites you to install MoneyMap as an app on every visit until you install it, then it never shows again. On iPhone, install via Share then Add to Home Screen. The app works offline, and updates reach you automatically when you open it online, without touching your data.</p><div class="g-section-title">🌐 Language, theme and pickers</div><p class="g-p">The globe button switches Arabic and English instantly (direction flips with the language and your choice is saved); the sun/moon button toggles light and dark mode. Every dropdown opens as a sheet of big tap-friendly buttons, with search when there are many items, and most-used categories appear first in the category picker.</p>'
       }
     },
     accounts: {
-      ar: {'guide-content-accounts': '<div class="g-section-title">🏦 الحسابات (Accounts)</div><p class="g-p">الحسابات هي الأساس اللي بتقوم عليه كل حاجة. كل معاملة لازم تكون مربوطة بحساب معين.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">💵 Cash — كاش</div><div class="g-card-body">الفلوس اللي معاك في إيدك أو في الدرج. مثال: "محفظتي"، "كاش البيت".</div></div><div class="g-card"><div class="g-card-title">🏛️ Bank — بنك</div><div class="g-card-body">حساباتك البنكية. تقدر تضيف أكثر من حساب لو عندك أكثر من بنك.</div></div><div class="g-card"><div class="g-card-title">📱 Mobile Wallet</div><div class="g-card-body">محافظ إلكترونية زي فودافون كاش، اورنج موني، إنستاباي.</div></div></div><div class="g-section-title">إضافة حساب جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">افتح صفحة Accounts</div><div class="g-step-desc">من القائمة الجانبية اضغط على <strong>Accounts</strong>.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">اضغط Add Account</div><div class="g-step-desc">هيفتح نموذج — اكتب اسم الحساب وحدد نوعه وعملته.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">حدد الرصيد الافتتاحي</div><div class="g-step-desc">أدخل الرصيد الفعلي الموجود دلوقتي في الحساب. ده المبلغ اللي بيبدأ منه النظام الحساب.</div></div></div></div><div class="g-callout warning">⚠️ <strong>مهم جداً:</strong> الرصيد الافتتاحي لازم يكون دقيق. لو غلطت فيه، كل أرصدتك هتبقى غلط. استخدم زر <strong>Reconcile</strong> بعد كده عشان تصحح أي فرق.</div><div class="g-section-title">Reconcile — مطابقة الأرصدة</div><p class="g-p">لو لاحظت فرق بين رصيد النظام والرصيد الحقيقي، استخدم زر <strong>Reconcile</strong> بجانب كل حساب. النظام هيسألك عن الرصيد الحقيقي ويسجّل معاملة تعديل تلقائياً (تعديل المطابقة مبيتحسبش دخل أو مصروف في التقارير). كل عملية مطابقة بتتسجل في جدول <strong>سجل المطابقة</strong> تحت أسعار الصرف عشان تراجع تصحيحاتك القديمة.</p><div class="g-callout tip">🔒 <strong>حماية العملة:</strong> لو الحساب عليه معاملات مسجّلة، مش هتقدر تغيّر عملته من فورم التعديل — اعمل حساب جديد بالعملة اللي محتاجها بدل كده.</div><div class="g-callout tip">🗂️ <strong>إخفاء حساب:</strong> عايز تشيل حساب قديم من القائمة الرئيسية من غير ما تحذفه أو تفقد بياناته؟ فعّل خيار &quot;إخفاء من قائمة الحسابات&quot; من فورم التعديل — هيفضل متاح في قسم Hidden/Archived Accounts بنفس الصفحة، وترجّعه في أي وقت.</div><div class="g-callout warning">⚠️ <strong>الفرق بين "استثناء من صافي الثروة" و"إخفاء من قائمة الحسابات":</strong> الخيار الأول بس بيأثر على حساب صافي الثروة والداشبورد — الحساب يفضل شغال عادي وتقدر تسجل عليه معاملات جديدة. الخيار التاني هو اللي بيمنع الحساب من الظهور كخيار في فورم المعاملة الجديدة (لإنه معناه "خلاص مش بستخدم الحساب ده"). لو عايز تسجل عليه معاملات لسه، سيبه غير مخفي حتى لو مستثنى من صافي الثروة.</div><div class="g-callout tip">🧩 <strong>فروق المطابقة المعلّقة:</strong> أي فرق تسجله عن طريق Reconcile بيفضل "معلّق" (مستبعد من تقارير الدخل/المصروف) لحد ما تحدد له فئة حقيقية من جدول "فروق مطابقة معلّقة" تحت سجل المطابقة — وبعدها بيتحسب كمعاملة عادية.</div><div class="g-callout tip">🙈 <strong>الفئة الداخلية "Balance Adjustments":</strong> الفئة اللي بيستخدمها Reconcile تلقائياً مقصود إنها مخفية — من صفحة الفئات، الميزانيات، التقارير، وقائمة الفئات في فورم المعاملة الجديدة. مفيش داعي تشوفها أو تختارها بنفسك، ومش قابلة للحذف من صفحة الفئات عشان النظام يفضل شغال صحيح. المكان الوحيد اللي تتعامل فيه مع فروقها هو جدول "فروق مطابقة معلّقة" فوق.</div><div class="g-section-title">النسخ الاحتياطي وتصفير النظام (شريط الأدوات فوق)</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⬇ تصدير نسخة احتياطية</div><div class="g-card-body">بيحمّل كل بياناتك في ملف JSON واحد على جهازك — احتفظ بيه في مكان آمن، وارجعله لو حصل أي مشكلة.</div></div><div class="g-card"><div class="g-card-title">⬆ استيراد نسخة احتياطية</div><div class="g-card-body">بيسمحلك ترجع لأي نسخة JSON اتصدرت قبل كده. هيسألك تأكيد قبل ما يستبدل بياناتك الحالية بالكامل.</div></div><div class="g-card"><div class="g-card-title">🗑️ تصفير النظام بالكامل</div><div class="g-card-body">بيمسح كل حاجة نهائياً (حسابات، معاملات، التزامات، مركبات) ويرجع النظام لوضعه الأصلي الفاضي.</div></div></div><div class="g-callout warning">⚠️ <strong>التصفير الكامل خطوة نهائية بعناية:</strong> بيطلب منك تأكيدين منفصلين — الأول رسالة تحذير، والتاني تكتب فيه كلمة "تصفير" بالظبط بإيدك — عشان يضمن إنك مش دوست غلط. اعمل تصدير نسخة احتياطية الأول لو مش متأكد.</div><div class="g-section-title">أسعار الصرف</div><p class="g-p">لو عندك حسابات بعملات مختلفة (دولار، ريال..)، ضبط أسعار الصرف من نفس الصفحة. النظام بيحوّل كل حاجة لـ EGP في التقارير والداشبورد.</p><div class="g-section-title">تفاصيل إضافية عن الحسابات</div><p class="g-p">أنواع الحسابات: كاش، بنك، محفظة إلكترونية، وأخرى من معالج البداية. لكل حساب: الاسم، النوع، العملة، الرصيد الافتتاحي وتاريخ الافتتاح. من صفحة الحسابات تقدر تعدّل أي حساب، وتعمل مطابقة لحساب واحد أو «مطابقة الكل» مرة واحدة، وتشوف جدول كل الحسابات بأرصدتها الافتتاحية والحالية، وقسم الحسابات المخفية/المؤرشفة، وأسعار الصرف للعملات المختلفة (النظام بيحوّل كل حاجة لجنيه في الداشبورد والتقارير والثروة). خيار «استثناء من صافي الثروة» مناسب لأرشيف تاريخي مش رصيد حقيقي.</p><div class="g-section-title">شريط الأدوات: نسخة احتياطية وتصفير</div><p class="g-p">من الأيقونات فوق: تصدير نسخة احتياطية بيحمّل كل بياناتك في ملف JSON واحد (اسمه بيبدأ بـ moneymap-backup)، واستيراد نسخة احتياطية بيرجع أي ملف اتصدر قبل كده بعد تأكيد، لأنه بيستبدل بياناتك الحالية بالكامل. أيقونة السلة هي تصفير النظام بالكامل: بيمسح كل حاجة ويرجع النظام فاضي، وبيطلب تأكيدين وكتابة كلمة «تصفير» بإيدك. اعمل نسخة احتياطية قبل التصفير أو الاستيراد دايمًا.</p>'},
+      ar: {'guide-content-accounts': '<div class="g-section-title">🏦 الحسابات (Accounts)</div><p class="g-p">الحسابات هي الأساس اللي بتقوم عليه كل حاجة. كل معاملة لازم تكون مربوطة بحساب معين.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">💵 Cash — كاش</div><div class="g-card-body">الفلوس اللي معاك في إيدك أو في الدرج. مثال: "محفظتي"، "كاش البيت".</div></div><div class="g-card"><div class="g-card-title">🏛️ Bank — بنك</div><div class="g-card-body">حساباتك البنكية. تقدر تضيف أكثر من حساب لو عندك أكثر من بنك.</div></div><div class="g-card"><div class="g-card-title">📱 Mobile Wallet</div><div class="g-card-body">محافظ إلكترونية زي فودافون كاش، اورنج موني، إنستاباي.</div></div></div><div class="g-section-title">إضافة حساب جديد</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">افتح صفحة Accounts</div><div class="g-step-desc">من القائمة الجانبية اضغط على <strong>Accounts</strong>.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">اضغط Add Account</div><div class="g-step-desc">هيفتح نموذج — اكتب اسم الحساب وحدد نوعه وعملته.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">حدد الرصيد الافتتاحي</div><div class="g-step-desc">أدخل الرصيد الفعلي الموجود دلوقتي في الحساب. ده المبلغ اللي بيبدأ منه النظام الحساب.</div></div></div></div><div class="g-callout warning">⚠️ <strong>مهم جداً:</strong> الرصيد الافتتاحي لازم يكون دقيق. لو غلطت فيه، كل أرصدتك هتبقى غلط. استخدم زر <strong>Reconcile</strong> بعد كده عشان تصحح أي فرق.</div><div class="g-section-title">Reconcile — مطابقة الأرصدة</div><p class="g-p">لو لاحظت فرق بين رصيد النظام والرصيد الحقيقي، استخدم زر <strong>Reconcile</strong> بجانب كل حساب. النظام هيسألك عن الرصيد الحقيقي ويسجّل معاملة تعديل تلقائياً (تعديل المطابقة مبيتحسبش دخل أو مصروف في التقارير). كل عملية مطابقة بتتسجل في جدول <strong>سجل المطابقة</strong> تحت أسعار الصرف عشان تراجع تصحيحاتك القديمة.</p><div class="g-callout tip">🔒 <strong>حماية العملة:</strong> لو الحساب عليه معاملات مسجّلة، مش هتقدر تغيّر عملته من فورم التعديل — اعمل حساب جديد بالعملة اللي محتاجها بدل كده.</div><div class="g-callout tip">🗂️ <strong>إخفاء حساب:</strong> عايز تشيل حساب قديم من القائمة الرئيسية من غير ما تحذفه أو تفقد بياناته؟ فعّل خيار &quot;إخفاء من قائمة الحسابات&quot; من فورم التعديل — هيفضل متاح في قسم Hidden/Archived Accounts بنفس الصفحة، وترجّعه في أي وقت.</div><div class="g-callout warning">⚠️ <strong>الفرق بين "استثناء من صافي الثروة" و"إخفاء من قائمة الحسابات":</strong> الخيار الأول بس بيأثر على حساب صافي الثروة والداشبورد — الحساب يفضل شغال عادي وتقدر تسجل عليه معاملات جديدة. الخيار التاني هو اللي بيمنع الحساب من الظهور كخيار في فورم المعاملة الجديدة (لإنه معناه "خلاص مش بستخدم الحساب ده"). لو عايز تسجل عليه معاملات لسه، سيبه غير مخفي حتى لو مستثنى من صافي الثروة.</div><div class="g-callout tip">🧩 <strong>فروق المطابقة المعلّقة:</strong> أي فرق تسجله عن طريق Reconcile بيفضل "معلّق" (مستبعد من تقارير الدخل/المصروف) لحد ما تحدد له فئة حقيقية من جدول "فروق مطابقة معلّقة" تحت سجل المطابقة — وبعدها بيتحسب كمعاملة عادية.</div><div class="g-callout tip">🙈 <strong>الفئة الداخلية "Balance Adjustments":</strong> الفئة اللي بيستخدمها Reconcile تلقائياً مقصود إنها مخفية — من صفحة الفئات، الميزانيات، التقارير، وقائمة الفئات في فورم المعاملة الجديدة. مفيش داعي تشوفها أو تختارها بنفسك، ومش قابلة للحذف من صفحة الفئات عشان النظام يفضل شغال صحيح. المكان الوحيد اللي تتعامل فيه مع فروقها هو جدول "فروق مطابقة معلّقة" فوق.</div><div class="g-section-title">النسخ الاحتياطي وتصفير النظام (شريط الأدوات فوق)</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⬇ تصدير نسخة احتياطية</div><div class="g-card-body">بيحمّل كل بياناتك في ملف JSON واحد على جهازك — احتفظ بيه في مكان آمن، وارجعله لو حصل أي مشكلة.</div></div><div class="g-card"><div class="g-card-title">⬆ استيراد نسخة احتياطية</div><div class="g-card-body">بيسمحلك ترجع لأي نسخة JSON اتصدرت قبل كده. هيسألك تأكيد قبل ما يستبدل بياناتك الحالية بالكامل.</div></div><div class="g-card"><div class="g-card-title">🗑️ تصفير النظام بالكامل</div><div class="g-card-body">بيمسح كل حاجة نهائياً (حسابات، معاملات، التزامات، مركبات) ويرجع النظام لوضعه الأصلي الفاضي.</div></div></div><div class="g-callout warning">⚠️ <strong>التصفير الكامل خطوة نهائية بعناية:</strong> بيطلب منك تأكيدين منفصلين — الأول رسالة تحذير، والتاني تكتب فيه كلمة "تصفير" بالظبط بإيدك — عشان يضمن إنك مش دوست غلط. اعمل تصدير نسخة احتياطية الأول لو مش متأكد.</div><div class="g-section-title">أسعار الصرف</div><p class="g-p">لو عندك حسابات بعملات مختلفة (دولار، ريال..)، ضبط أسعار الصرف من نفس الصفحة. النظام بيحوّل كل حاجة لـ EGP في التقارير والداشبورد.</p><div class="g-section-title">تفاصيل إضافية عن الحسابات</div><p class="g-p">أنواع الحسابات: كاش، بنك، محفظة إلكترونية، وأخرى من معالج البداية. لكل حساب: الاسم، النوع، العملة، الرصيد الافتتاحي وتاريخ الافتتاح. من صفحة الحسابات تقدر تعدّل أي حساب، وتعمل مطابقة لحساب واحد أو «مطابقة الكل» مرة واحدة، وتشوف جدول كل الحسابات بأرصدتها الافتتاحية والحالية، وقسم الحسابات المخفية/المؤرشفة، وأسعار الصرف للعملات المختلفة (النظام بيحوّل كل حاجة لجنيه في الداشبورد والتقارير والثروة). خيار «استثناء من صافي الثروة» مناسب لأرشيف تاريخي مش رصيد حقيقي.</p><div class="g-section-title">شريط الأدوات: نسخة احتياطية وتصفير</div><p class="g-p">من زرار الإعدادات ⚙️ فوق: تصدير نسخة احتياطية بيحمّل كل بياناتك في ملف JSON واحد (اسمه بيبدأ بـ moneymap-backup)، واستيراد نسخة احتياطية بيرجع أي ملف اتصدر قبل كده بعد تأكيد، لأنه بيستبدل بياناتك الحالية بالكامل. وتصفير النظام بالكامل من نفس قائمة الإعدادات: بيمسح كل حاجة ويرجع النظام فاضي، وبيطلب تأكيدين وكتابة كلمة «تصفير» بإيدك. اعمل نسخة احتياطية قبل التصفير أو الاستيراد دايمًا.</p>'},
       en: {'guide-content-accounts': '<div class="g-section-title">🏦 Accounts</div><p class="g-p">Accounts are the foundation everything else builds on. Every transaction must be linked to a specific account.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">💵 Cash</div><div class="g-card-body">Money in your hand or at home. Example: "My wallet", "Cash at home".</div></div><div class="g-card"><div class="g-card-title">🏛️ Bank</div><div class="g-card-body">Your bank accounts. You can add more than one if you bank with several banks.</div></div><div class="g-card"><div class="g-card-title">📱 Mobile Wallet</div><div class="g-card-body">E-wallets like Vodafone Cash, Orange Money, InstaPay.</div></div></div><div class="g-section-title">Adding a New Account</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Open the Accounts page</div><div class="g-step-desc">From the sidebar, click <strong>Accounts</strong>.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Click Add Account</div><div class="g-step-desc">A form opens — enter the account name and choose its type and currency.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Set the opening balance</div><div class="g-step-desc">Enter the actual balance currently in the account. This is the starting point the system calculates from.</div></div></div></div><div class="g-callout warning">⚠️ <strong>Very important:</strong> The opening balance needs to be accurate. Get it wrong and every balance downstream will be wrong too. Use the <strong>Reconcile</strong> button afterward to fix any discrepancy.</div><div class="g-section-title">Reconcile — Matching Balances</div><p class="g-p">If you notice a difference between the system balance and the real one, use the <strong>Reconcile</strong> button next to that account. The system will ask for the real balance and automatically log an adjustment transaction (reconciliation adjustments are never counted as income or expense in reports). Every reconciliation is logged in the <strong>Reconciliation History</strong> table below the exchange rates, so past corrections can always be reviewed.</p><div class="g-callout tip">🔒 <strong>Currency protection:</strong> once an account has recorded transactions, its currency can no longer be changed from the edit form &mdash; create a new account with the desired currency instead.</div><div class="g-callout tip">🗂️ <strong>Hiding an account:</strong> want an old account off the main list without deleting it or losing its data? Turn on &quot;Hide from Accounts list&quot; in the edit form &mdash; it stays available in the Hidden/Archived Accounts section on the same page, and can be unhidden any time.</div><div class="g-callout warning">⚠️ <strong>The difference between "Exclude from Net Worth" and "Hide from Accounts list":</strong> the first only affects the net worth and dashboard calculations — the account keeps working normally and you can still record new transactions on it. The second is what removes an account from the New Transaction form (since it means "I am done using this account"). If you still want to transact on it, leave it un-hidden even if it is excluded from net worth.</div><div class="g-callout tip">🧩 <strong>Pending reconciliation adjustments:</strong> any difference recorded via Reconcile stays "pending" (excluded from income/expense reports) until you assign it a real category from the "Pending Reconciliation Adjustments" table below the Reconciliation History &mdash; after that it counts as a normal transaction.</div><div class="g-callout tip">🙈 <strong>The internal "Balance Adjustments" category:</strong> the category Reconcile assigns automatically is deliberately hidden — from the Categories page, Budgets, Reports, and the category picker on a normal New Transaction. You never need to see it or pick it yourself, and it can\'t be deleted from the Categories page so the system keeps working correctly. The only place you interact with its differences is the "Pending Reconciliation Adjustments" table above.</div><div class="g-section-title">Backup and Full Reset (top toolbar)</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⬇ Export backup</div><div class="g-card-body">Downloads all your data as a single JSON file to your device &mdash; keep it somewhere safe, and restore from it if anything goes wrong.</div></div><div class="g-card"><div class="g-card-title">⬆ Import backup</div><div class="g-card-body">Lets you restore any previously exported JSON file. It asks for confirmation before completely replacing your current data.</div></div><div class="g-card"><div class="g-card-title">🗑️ Full system reset</div><div class="g-card-body">Permanently erases everything (accounts, transactions, commitments, vehicles) and returns the app to its original, empty state.</div></div></div><div class="g-callout warning">⚠️ <strong>The full reset is deliberately careful:</strong> it asks for two separate confirmations &mdash; a warning message, then typing the exact word "RESET" by hand &mdash; to make sure it was not clicked by accident. Export a backup first if you are not sure.</div><div class="g-section-title">Exchange Rates</div><p class="g-p">If you have accounts in different currencies (USD, SAR...), set the exchange rates on the same page. The system converts everything to EGP in reports and the dashboard.</p><div class="g-section-title">More about accounts</div><p class="g-p">Account types: Cash, Bank, Mobile Wallet, and Other from the setup wizard. Each account has a name, type, currency, opening balance and opening date. From the Accounts page you can edit any account, reconcile one account or Reconcile All at once, see the full accounts table with opening and current balances, the Hidden/Archived Accounts section, and exchange rates for other currencies (everything converts to EGP on the dashboard, reports and wealth). Exclude from Net Worth suits a historical archive that is not a real balance.</p><div class="g-section-title">Toolbar: backup and reset</div><p class="g-p">From the top icons: Export backup downloads all your data as one JSON file (named moneymap-backup...), and Import backup restores any previously exported file after confirmation, replacing your current data entirely. The trash icon resets the whole system: it wipes everything back to empty and asks for two confirmations plus typing the reset word by hand. Always export a backup before resetting or importing.</p>'}
     },
     wealth: {
@@ -977,7 +1062,7 @@
     },
     drive: {
       ar: {'guide-content-drive': '<div class="g-section-title">☁️ ربط Google Drive بضغطة واحدة</div><p class="g-p">بياناتك بتتسجل على جهازك. ربط Drive اختياري، وفايدته المزامنة بين أجهزتك ونسخة احتياطية دايمًا موجودة.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">دوس زرار الربط 🔗</div><div class="g-step-desc">موجود فوق في شريط الأدوات.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">وافق في نافذة Google</div><div class="g-step-desc">اختار حسابك ووافق على صلاحية واحدة بس: رؤية وتعديل الملفات اللي أنشأها التطبيق نفسه.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">خلاص، اتربط ✓</div><div class="g-step-desc">بيتنشأ ملف <code>fintrack-data.json</code> في Drive بتاعك انت، وكل تغيير بعد كده بيتزامن تلقائيًا.</div></div></div></div><div class="g-callout tip">✓ النظام بيشوف ملف البيانات بتاعه بس، مش أي ملفات تانية في Drive بتاعك.</div><div class="g-section-title">مؤشرات حالة الـ Sync</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — كل حاجة متزامنة<br>🟡 <strong>Google Drive: syncing…</strong> — بيرفع دلوقتي<br>🔴 <strong>Google Drive: sync error</strong> — في مشكلة (تحقق من الانترنت)<br>⚪ <strong>Google Drive: not connected</strong> — مش مربوط بـ Drive</div></div><div class="g-section-title">أسئلة شائعة</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">بياناتي بتروح فين؟</div><div class="g-faq-a">على جهازك، ولو ربطت Drive ففي ملف واحد في Drive بتاعك انت. مفيش سيرفر بيستقبل بياناتك.</div></div><div class="g-faq-item"><div class="g-faq-q">صاحب النظام يقدر يشوف بياناتي؟</div><div class="g-faq-a">لا. ملف البيانات في حسابك انت، والنظام بيطلب صلاحية <code>drive.file</code> فقط، يعني الملف اللي أنشأه هو بس.</div></div><div class="g-faq-item"><div class="g-faq-q">إيه اللي بيحصل لو انقطع الانترنت؟</div><div class="g-faq-a">النظام بيكمل شغلك عادي وبياناتك بتتحفظ محليًا، والمزامنة بتتم تلقائيًا لما النت يرجع.</div></div><div class="g-faq-item"><div class="g-faq-q">النافذة مش بتظهر لما أضغط زرار الربط</div><div class="g-faq-a">المتصفح غالبًا بيمنع النوافذ المنبثقة. اسمح لـ MoneyMap بفتح النوافذ المنبثقة من إعدادات المتصفح وحاول تاني.</div></div></div><div class="g-section-title">🔒 الخصوصية</div><p class="g-p">MoneyMap بيشتغل بالكامل على جهازك. بياناتك المالية بتتسجل في متصفحك، ولو فعّلت مزامنة Drive بتتسجل كمان في ملف واحد داخل Google Drive الخاص بيك. لا يوجد سيرفر تابع لصاحب النظام يستقبل بياناتك أو يخزنها، وصاحب النظام لا يستطيع الوصول إليها. تقدر في أي وقت تقطع اتصال Drive من داخل النظام، أو تمسح بياناتك من جهازك وDrive بتاعك بنفسك. للتواصل: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">المزامنة والتعارض والتحكم اليدوي</div><p class="g-p">بعد الربط، كل تغيير بيتزامن تلقائيًا، ولما تفتح النظام ونسخة Drive أحدث وانت معندكش تغييرات محلية غير متزامنة، بيجلبها لوحده ويقولك «اتحدّثت بياناتك من Drive تلقائيًا». لو فيه تغييرات محلية لسه ما اتزامنتش ونسخة Drive أحدث، بيظهر تحذير تعارض بدل ما يمسح شغلك، وانت تختار. من نافذة المزامنة (أيقونة الربط فوق) تقدر تعمل «⬇ جلب من Drive» أو «⬆ رفع على Drive» يدويًا، وتقطع الاتصال في أي وقت. خلي بالك: أسهم شريط الأدوات ⬇ و⬆ دول تصدير واستيراد نسخة احتياطية كملف، مش Drive. وفيه إعداد متقدم اختياري لو عايز تستخدم OAuth Client ID خاص بيك بدل الافتراضي. مؤشر الحالة فوق بيوريك متزامن أو بيزامن أو فيه خطأ أو تعارض أو تغييرات غير متزامنة، مع وقت آخر مزامنة.</p>'},
-      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Press the Connect button 🔗</div><div class="g-step-desc">It is in the toolbar at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>fintrack-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (link icon at the top) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: the toolbar down and up arrows export and import a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p>'}
+      en: {'guide-content-drive': '<div class="g-section-title">☁️ Connect Google Drive in one tap</div><p class="g-p">Your data is saved on your device. Connecting Drive is optional; it adds sync across your devices and an always-on backup.</p><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Press the Connect button 🔗</div><div class="g-step-desc">It is in the toolbar at the top.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Approve in the Google window</div><div class="g-step-desc">Pick your account and approve a single permission: view and edit only the files this app created.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Done ✓</div><div class="g-step-desc">A <code>fintrack-data.json</code> file is created in YOUR Drive, and every change syncs automatically from then on.</div></div></div></div><div class="g-callout tip">✓ The app can only see its own data file — never any other files in your Drive.</div><div class="g-section-title">Sync status indicators</div><div class="g-card"><div class="g-card-body">🟢 <strong>Google Drive: synced</strong> — everything is in sync<br>🟡 <strong>Google Drive: syncing…</strong> — uploading now<br>🔴 <strong>Google Drive: sync error</strong> — something is wrong (check your connection)<br>⚪ <strong>Google Drive: not connected</strong> — Drive is not linked</div></div><div class="g-section-title">FAQ</div><div class="g-faq"><div class="g-faq-item"><div class="g-faq-q">Where does my data go?</div><div class="g-faq-a">On your device, and if you connect Drive, in a single file in your own Drive. No server receives your data.</div></div><div class="g-faq-item"><div class="g-faq-q">Can the system owner see my data?</div><div class="g-faq-a">No. The data file lives in your account, and the app only requests the <code>drive.file</code> permission — its own file only.</div></div><div class="g-faq-item"><div class="g-faq-q">What happens if the internet drops?</div><div class="g-faq-a">The app keeps working and saves locally; sync resumes automatically when you are back online.</div></div><div class="g-faq-item"><div class="g-faq-q">The Google window does not appear</div><div class="g-faq-a">Your browser is probably blocking popups. Allow popups for MoneyMap in your browser settings and try again.</div></div></div><div class="g-section-title">🔒 Privacy</div><p class="g-p">MoneyMap runs entirely on your device. Your financial data is stored in your browser, and if you enable Drive sync, also in a single file inside your own Google Drive. There is no server run by the system owner that receives or stores your data, and the owner cannot access it. You can disconnect Drive inside the app at any time, or delete your data from your device and your Drive yourself. Contact: <a href="mailto:hosam.elzomor@gmail.com">hosam.elzomor@gmail.com</a></p><div class="g-section-title">Sync, conflicts and manual control</div><p class="g-p">After connecting, every change syncs automatically, and when you open the app with a newer Drive copy and no unsynced local changes, it pulls it by itself and tells you your data was updated from Drive. If you have unsynced local changes and Drive is newer, a conflict warning appears instead of overwriting your work, and you choose. From the sync window (Settings ⚙️ at the top, then Connect Google Drive) you can Force Pull from Drive or Force Push to Drive manually, and disconnect at any time. Note: export and import in Settings handle a backup file, they are not Drive. An optional advanced setting lets you use your own OAuth Client ID instead of the built-in one. The status indicator at the top shows synced, syncing, error, conflict or unsynced changes, with the last sync time.</p>'}
     }
   };
 </script>
@@ -1009,8 +1094,8 @@
       <button data-view="reports"><span class="ic">📊</span><span class="lbl">Reports</span></button>
       <button data-view="accounts"><span class="ic">🏦</span><span class="lbl">Accounts</span></button>
       <button data-view="wealth"><span class="ic">💎</span><span class="lbl">Wealth</span></button>
-      <button data-view="vehicles"><span class="ic">🚗</span><span class="lbl">Vehicles</span></button>
       <button data-view="budgets"><span class="ic">🎯</span><span class="lbl">Budgets</span></button>
+      <button data-view="vehicles"><span class="ic">🚗</span><span class="lbl">Vehicles</span></button>
       <button data-view="categories"><span class="ic">🗂️</span><span class="lbl">Categories</span></button>
       <button data-view="guide"><span class="ic">📖</span><span class="lbl">دليل الاستخدام</span></button>
     </nav>
@@ -1472,7 +1557,7 @@
             <div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">راجع الفئات</div><div class="g-step-desc">روح صفحة <strong>الفئات</strong> وعدّل التصنيفات اللي تناسبك.</div></div></div>
             <div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">أضف مركباتك (لو عندك)</div><div class="g-step-desc">روح صفحة <strong>المركبات</strong> وأضف عربيتك أو سكوترك مع بيانات الزيت والوقود.</div></div></div>
             <div class="g-step"><div class="g-step-n">4</div><div class="g-step-b"><div class="g-step-title">ابدأ تسجيل المعاملات</div><div class="g-step-desc">اضغط <strong>+ معاملة جديدة</strong> من أي صفحة وسجّل مصاريفك ودخلك يومياً.</div></div></div>
-            <div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من القائمة الجانبية اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div>
+            <div class="g-step"><div class="g-step-n">5</div><div class="g-step-b"><div class="g-step-title">اربط Google Drive (اختياري)</div><div class="g-step-desc">من زرار الإعدادات ⚙️ فوق اضغط <strong>🔗 ربط Google Drive</strong> — هيخلي بياناتك محفوظة ومتزامنة تلقائياً.</div></div></div>
           </div>
           </div>
         </div>
@@ -3137,44 +3222,48 @@ function renderDashboard(){
   const nAccs = DB.accounts.filter(a=>!a.excludeFromNetWorth).length;
 
   document.getElementById('dash-cards').innerHTML = `
-    <div class="card">
-      <h3>${t('card_balance')}</h3>
-      <div class="big">EGP ${fmtMoney(nw)}</div>
-      <div class="delta">${t('card_balance_sub',nAccs)}</div>
-      <button class="btn ghost sm" style="margin-top:10px;" data-open-modal="reconcile-all">${t('btn_reconcile_all')}</button>
-    </div>
-    <div class="card">
-      <h3>${t('card_commitments')}</h3>
-      <div class="big" style="color:var(--warning)">EGP ${fmtMoney(liabilities)}</div>
-      <div class="delta">${t('card_commitments_sub')}</div>
-    </div>
-    <div class="card">
-      <h3>${t('card_net')}</h3>
-      <div class="big" style="color:${netPosition>=0?'var(--positive)':'var(--negative)'}">EGP ${fmtMoney(netPosition)}</div>
-      <div class="delta">${t('card_net_sub')}</div>
-    </div>
-    <div class="card">
+    <div class="card dash-hero">
       <h3>${tt('الفلوس الحرة','Free money')}</h3>
       <div class="big" style="color:${freeMoney>=0?'var(--positive)':'var(--negative)'}">EGP ${fmtMoney(freeMoney)}</div>
       <div class="delta">${tt('اللي معاك بعد الميزانيات المتبقية للشهر','What you hold after this month\'s remaining budgets')}</div>
     </div>
+    <div class="dash-strip">
+      <div class="card">
+        <h3>${t('card_balance')}</h3>
+        <div class="big">EGP ${fmtMoney(nw)}</div>
+        <div class="delta">${t('card_balance_sub',nAccs)}</div>
+        <button class="btn ghost sm" style="margin-top:10px;" data-open-modal="reconcile-all">${t('btn_reconcile_all')}</button>
+      </div>
+      <div class="card">
+        <h3>${t('card_commitments')}</h3>
+        <div class="big" style="color:var(--warning)">EGP ${fmtMoney(liabilities)}</div>
+        <div class="delta">${t('card_commitments_sub')}</div>
+      </div>
+      <div class="card">
+        <h3>${t('card_net')}</h3>
+        <div class="big" style="color:${netPosition>=0?'var(--positive)':'var(--negative)'}">EGP ${fmtMoney(netPosition)}</div>
+        <div class="delta">${t('card_net_sub')}</div>
+      </div>
+    </div>
   `;
 
   document.getElementById('dash-month-cards').innerHTML = `
-    <div class="card" data-open-modal="month-detail" data-month-detail-type="income" style="cursor:pointer;">
-      <h3>${t('card_month_income')}</h3>
-      <div class="big" style="color:var(--positive)">EGP ${fmtMoney(mt.income)}</div>
-      <div class="delta">${t('card_month_tap',thisMonthKey())}</div>
-    </div>
-    <div class="card" data-open-modal="month-detail" data-month-detail-type="expense" style="cursor:pointer;">
-      <h3>${t('card_month_expense')}</h3>
-      <div class="big" style="color:var(--negative)">EGP ${fmtMoney(mt.expense)}</div>
-      <div class="delta ${mt.net>=0?'up':'down'}">${t('card_month_net',mt.net)}</div>
-    </div>
-    <div class="card">
-      <h3>${tt('نسبة الادخار الشهر ده','Savings rate this month')}</h3>
-      <div class="big" style="color:${_savRate==null?'var(--text-muted)':(_savRate>=0?'var(--positive)':'var(--negative)')}">${_savRate==null?'—':_savRate+'%'}</div>
-      <div class="delta">${_expDeltaPct==null ? tt('مفيش مقارنة بالشهر اللي فات','No last-month comparison') : tt(`المصاريف ${_expDeltaPct>=0?'أعلى':'أقل'} من نفس اليوم الشهر اللي فات بـ ${Math.abs(_expDeltaPct)}%`, `Spending ${_expDeltaPct>=0?'higher':'lower'} than the same day last month by ${Math.abs(_expDeltaPct)}%`)}</div>
+    <div class="card dash-month">
+      <div class="mstat" data-open-modal="month-detail" data-month-detail-type="income" style="cursor:pointer;">
+        <h3>${t('card_month_income')}</h3>
+        <div class="big" style="color:var(--positive)">EGP ${fmtMoney(mt.income)}</div>
+        <div class="delta">${t('card_month_tap',thisMonthKey())}</div>
+      </div>
+      <div class="mstat" data-open-modal="month-detail" data-month-detail-type="expense" style="cursor:pointer;">
+        <h3>${t('card_month_expense')}</h3>
+        <div class="big" style="color:var(--negative)">EGP ${fmtMoney(mt.expense)}</div>
+        <div class="delta ${mt.net>=0?'up':'down'}">${t('card_month_net',mt.net)}</div>
+      </div>
+      <div class="mstat">
+        <h3>${tt('نسبة الادخار الشهر ده','Savings rate this month')}</h3>
+        <div class="big" style="color:${_savRate==null?'var(--text-muted)':(_savRate>=0?'var(--positive)':'var(--negative)')};font-size:21px;">${_savRate==null?'—':_savRate+'%'}</div>
+        <div class="delta">${_expDeltaPct==null ? tt('مفيش مقارنة بالشهر اللي فات','No last-month comparison') : tt(`المصاريف ${_expDeltaPct>=0?'أعلى':'أقل'} من نفس اليوم الشهر اللي فات بـ ${Math.abs(_expDeltaPct)}%`, `Spending ${_expDeltaPct>=0?'higher':'lower'} than the same day last month by ${Math.abs(_expDeltaPct)}%`)}</div>
+      </div>
     </div>
   `;
 
@@ -3185,7 +3274,7 @@ function renderDashboard(){
       <td data-label="${t('th_type')}"><span class="tag">${a.type}</span></td>
       <td class="amt ${bal<0?'neg':''}" data-label="${t('th_balance')}">${a.currency} ${fmtMoney(bal)}</td>
     </tr>`;
-  }).join('') || `<tr><td colspan="3" class="empty">${t('empty_no_accounts')}</td></tr>`;
+  }).join('') || `<tr><td colspan="3" class="empty">${t('empty_no_accounts')}<div><button type="button" class="btn sm" data-open-modal="account">+ ${tt('أضف حساب','Add account')}</button></div></td></tr>`;
 
   // Due soon: commitments with next payment due within 10 days, or جمعية payout due within 30 days
   const dueItems = [];
@@ -3307,7 +3396,7 @@ function renderDashboard(){
       <td class="td-note" dir="auto" data-label="${t('th_note')}">${tx.note||''}</td>
       <td class="amt ${cls}" data-label="${t('th_amount')}">${sign}${tx.currency} ${fmtMoney(tx.amount)}</td>
     </tr>`;
-  }).join('') || `<tr><td colspan="5" class="empty">${t('empty_no_txn')}</td></tr>`;
+  }).join('') || `<tr><td colspan="5" class="empty">${t('empty_no_txn')}<div><button type="button" class="btn sm" data-open-modal="transaction">+ ${tt('أضف معاملة','Add transaction')}</button></div></td></tr>`;
 }
 
 /* ---------------------------- RENDER: ACCOUNTS ---------------------------- */
@@ -3331,7 +3420,7 @@ function renderAccounts(){
   const visible = DB.accounts.filter(a=>!a.hiddenFromAccountsList);
   const hidden = DB.accounts.filter(a=>a.hiddenFromAccountsList);
   document.getElementById('accounts-body').innerHTML = visible.map(a=>accountRowHTML(a,false)).join('')
-    || `<tr><td colspan="6" class="empty">${t('empty_no_accounts_long')}</td></tr>`;
+    || `<tr><td colspan="6" class="empty">${t('empty_no_accounts_long')}<div><button type="button" class="btn sm" data-open-modal="account">+ ${tt('أضف حساب','Add account')}</button></div></td></tr>`;
 
   const hiddenWrap = document.getElementById('hidden-accounts-wrap');
   if(hiddenWrap){
@@ -3486,7 +3575,7 @@ function renderWealth(){
     </tr>`).join('') + ((DB.assets||[]).length ? `<tr style="background:var(--surface-2);">
       <td colspan="3" style="font-weight:700;">${tt('الإجمالي','Total')}</td>
       <td class="amt" colspan="3" data-label="${tt('الإجمالي','Total')}" style="font-weight:700;">${fmtMoney(totalAssetsEGP())}</td>
-    </tr>` : '') || `<tr><td colspan="6" class="empty">${tt('لا يوجد أصول بعد','No assets yet')}</td></tr>`;
+    </tr>` : '') || `<tr><td colspan="6" class="empty">${tt('لا يوجد أصول بعد','No assets yet')}<div><button type="button" class="btn sm" data-open-modal="asset">+ ${tt('أضف أصل','Add asset')}</button></div></td></tr>`;
 
   document.getElementById('wealth-liabilities-body').innerHTML = (DB.liabilities||[]).map(l=>`
     <tr>
@@ -3502,7 +3591,7 @@ function renderWealth(){
     </tr>`).join('') + ((DB.liabilities||[]).length ? `<tr style="background:var(--surface-2);">
       <td colspan="3" style="font-weight:700;">${tt('الإجمالي','Total')}</td>
       <td class="amt" colspan="3" data-label="${tt('الإجمالي','Total')}" style="font-weight:700;">${fmtMoney(totalWealthLiabilitiesEGP())}</td>
-    </tr>` : '') || `<tr><td colspan="6" class="empty">${tt('لا يوجد التزامات بعد','No liabilities yet')}</td></tr>`;
+    </tr>` : '') || `<tr><td colspan="6" class="empty">${tt('لا يوجد التزامات بعد','No liabilities yet')}<div><button type="button" class="btn sm" data-open-modal="liability">+ ${tt('أضف التزام','Add liability')}</button></div></td></tr>`;
 
   const activeCommitments = DB.commitments.filter(c=>c.status!=='completed' && commitmentRemaining(c)>0);
   document.getElementById('wealth-commitments-body').innerHTML = activeCommitments.map(c=>`
@@ -3515,7 +3604,7 @@ function renderWealth(){
     <tr>
       <td data-label="${t('th_vehicle')}">${v.name}</td>
       <td class="amt" data-label="">${v.currentValue!=null ? fmtMoney(v.currentValue) : tt('غير محدد','Not set')}</td>
-    </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد مركبات بعد','No vehicles yet')}</td></tr>`;
+    </tr>`).join('') || `<tr><td colspan="2" class="empty">${tt('لا يوجد مركبات بعد','No vehicles yet')}<div><button type="button" class="btn sm" data-open-modal="vehicle">+ ${tt('أضف مركبة','Add vehicle')}</button></div></td></tr>`;
 }
 document.getElementById('view-wealth').addEventListener('click', e=>{
   const editAssetId = e.target.dataset.editAsset;
@@ -5574,7 +5663,7 @@ function openModal(kind, ctx={}){
           </div>
           <div class="field-row">
             <div class="field"><label>${tt('التاريخ','Date')}</label><input type="date" name="date" value="${editing?editing.date:todayLocalISO()}" required></div>
-            <div class="field"><label>${tt('المبلغ','Amount')}</label><input type="number" step="0.01" name="amount" value="${editing?editing.amount:(preCommit?preCommit.installmentAmount:(repeatFrom?repeatFrom.amount:''))}" required placeholder="0.00"></div>
+            <div class="field"><label>${tt('المبلغ','Amount')}</label><input type="number" step="0.01" inputmode="decimal" name="amount" value="${editing?editing.amount:(preCommit?preCommit.installmentAmount:(repeatFrom?repeatFrom.amount:''))}" required placeholder="0.00"></div>
           </div>
           <div class="field" id="txn-account-field">
             <label>${tt('الحساب','Account')}</label>
@@ -6230,9 +6319,14 @@ function openModal(kind, ctx={}){
     }
     inputs.forEach(inp=> inp.addEventListener('input', recalc));
   }
+  if(kind==='transaction') setTimeout(focusTxnAmount, 60);
 }
 
 function closeModal(){ document.getElementById('modal-root').innerHTML=''; }
+function focusTxnAmount(){
+  var inp = document.querySelector('#modal-root input[name="amount"]');
+  if(inp){ try{ inp.focus({preventScroll:true}); inp.select(); }catch(e){ inp.focus(); } }
+}
 
 function wireModal(kind){
   const backdrop = document.getElementById('modal-backdrop');
@@ -7168,7 +7262,7 @@ function renderDebts(){
       <div class="card"><h3>${tt('عليا للناس','I owe')}</h3><div class="big" style="color:var(--negative);">EGP ${fmtMoney(byMe)}</div></div>
       <div class="card"><h3>${tt('الصافي','Net')}</h3><div class="big">EGP ${fmtMoney(toMe-byMe)}</div></div>
     </div>
-    ${rows || `<p class="help-text">${tt('مفيش بنود ليا/عليا لسه.','No owed/owing entries yet.')}</p>`}
+    ${rows || `<div class="empty" style="border:1px solid var(--border);border-radius:10px;padding:22px;">${tt('مفيش بنود ليا/عليا لسه.','No owed/owing entries yet.')}<div><button type="button" class="btn sm" onclick="document.getElementById('debt-person').focus()">+ ${tt('ضيف أول بند','Add your first entry')}</button></div></div>`}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
       <input id="debt-person" placeholder="${tt('اسم الشخص','Person name')}" style="flex:2;min-width:120px;">
       <input id="debt-amount" type="number" step="any" min="0" placeholder="${tt('المبلغ','Amount')}" style="flex:1;min-width:90px;">
@@ -7297,7 +7391,7 @@ function renderGold(){
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>${tt('الاسم','Name')}</th><th>${tt('النوع','Type')}</th><th>${tt('العيار','Karat')}</th><th class="amt">${tt('الوزن','Weight')}</th><th class="amt">${tt('القيمة الحالية (جنيه)','Current value (EGP)')}</th><th class="amt">${tt('المكسب/الخسارة','Gain/Loss')}</th><th>${tt('ملحوظة','Note')}</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="8" class="empty">${tt('مفيش دهب مسجل لسه','No gold recorded yet')}</td></tr>`}
+      <tbody>${rows || `<tr><td colspan="8" class="empty">${tt('مفيش دهب مسجل لسه','No gold recorded yet')}<div><button type="button" class="btn sm" onclick="document.getElementById('gold-add').scrollIntoView({behavior:'smooth',block:'center'})">+ ${tt('ضيف أول قطعة دهب','Add your first gold')}</button></div></td></tr>`}
       ${gold.length ? `<tr style="background:var(--surface-2);"><td colspan="4" style="font-weight:700;">${tt('إجمالي الدهب','Total gold')}</td>
         <td class="amt" style="font-weight:700;">${price24 ? fmtMoney(total) : '—'}</td>
         <td class="amt" style="font-weight:700;color:${gain!=null&&price24?(gain>=0?'var(--positive)':'var(--negative)'):'inherit'}">${gain!=null&&price24 ? (gain>=0?'+':'')+fmtMoney(gain) : '—'}</td>
@@ -7518,7 +7612,7 @@ function renderSilver(){
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>${tt('الاسم','Name')}</th><th>${tt('النوع','Type')}</th><th>${tt('العيار','Purity')}</th><th class="amt">${tt('الوزن','Weight')}</th><th class="amt">${tt('القيمة الحالية (جنيه)','Current value (EGP)')}</th><th class="amt">${tt('المكسب/الخسارة','Gain/Loss')}</th><th>${tt('ملحوظة','Note')}</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="8" class="empty">${tt('مفيش فضة مسجلة لسه','No silver recorded yet')}</td></tr>`}
+      <tbody>${rows || `<tr><td colspan="8" class="empty">${tt('مفيش فضة مسجلة لسه','No silver recorded yet')}<div><button type="button" class="btn sm" onclick="document.getElementById('silver-add').scrollIntoView({behavior:'smooth',block:'center'})">+ ${tt('ضيف أول قطعة فضة','Add your first silver')}</button></div></td></tr>`}
       ${items.length ? `<tr style="background:var(--surface-2);"><td colspan="4" style="font-weight:700;">${tt('إجمالي الفضة','Total silver')}</td>
         <td class="amt" style="font-weight:700;">${price ? fmtMoney(total) : '—'}</td>
         <td class="amt" style="font-weight:700;color:${gain!=null&&price?(gain>=0?'var(--positive)':'var(--negative)'):'inherit'}">${gain!=null&&price ? (gain>=0?'+':'')+fmtMoney(gain) : '—'}</td>
@@ -7643,7 +7737,7 @@ function renderDiamonds(){
     <div class="help-text">${tt('الألماس ملوش سعر سوق موحد لحظي — قيمته بتتحدد بالقيراط والقطع واللون والنقاء والشهادة. القيمة اللي هنا تقديرك انت أو تقييم خبير، ولو ما كتبتش قيمة حالية هيتحسب بسعر الشراء. حدّثها لما تعمل تقييم جديد.','Diamonds have no single live market price — value depends on carat, cut, color, clarity and certificate. The value here is your own estimate or an appraiser\u2019s; if you leave it empty, purchase price is used. Update it when you get a new appraisal.')}</div>
     <div class="table-wrap"><table>
       <thead><tr><th>${tt('الاسم','Name')}</th><th class="amt">${tt('القيراط','Carats')}</th><th>${tt('المواصفات','Specs')}</th><th class="amt">${tt('القيمة التقديرية (جنيه)','Estimated value (EGP)')}</th><th class="amt">${tt('المكسب/الخسارة','Gain/Loss')}</th><th>${tt('ملحوظة','Note')}</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="7" class="empty">${tt('مفيش ألماس مسجل لسه','No diamonds recorded yet')}</td></tr>`}
+      <tbody>${rows || `<tr><td colspan="7" class="empty">${tt('مفيش ألماس مسجل لسه','No diamonds recorded yet')}<div><button type="button" class="btn sm" onclick="document.getElementById('diamond-add').scrollIntoView({behavior:'smooth',block:'center'})">+ ${tt('ضيف أول ألماسة','Add your first diamond')}</button></div></td></tr>`}
       ${items.length ? `<tr style="background:var(--surface-2);"><td colspan="3" style="font-weight:700;">${tt('إجمالي الألماس','Total diamonds')}</td>
         <td class="amt" style="font-weight:700;">${fmtMoney(total)}</td>
         <td class="amt" style="font-weight:700;color:${gain!=null?(gain>=0?'var(--positive)':'var(--negative)'):'inherit'}">${gain!=null ? (gain>=0?'+':'')+fmtMoney(gain) : '—'}</td>
@@ -8942,6 +9036,47 @@ if ('serviceWorker' in navigator) {
   R.addEventListener('click',function(){ nav.scrollBy({left:nav.clientWidth*0.8,behavior:'smooth'}); });
   setTimeout(upd,300); setTimeout(upd,1200);
   new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
+})();
+</script>
+<script>
+(function(){
+  var bar = document.querySelector('.global-toolbar');
+  if(!bar || document.getElementById('btn-settings')) return;
+  var gear = document.createElement('button');
+  gear.className = 'gt-btn'; gear.id = 'btn-settings';
+  gear.setAttribute('data-tip', (typeof LANG!=='undefined' && LANG==='ar') ? 'الإعدادات' : 'Settings');
+  gear.innerHTML = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>';
+  bar.appendChild(gear);
+  var panel = document.createElement('div');
+  panel.className = 'settings-panel'; panel.id = 'settings-panel';
+  var ar = (typeof LANG!=='undefined' && LANG==='ar');
+  panel.innerHTML = '<div class="settings-head">' + (ar ? '⚙️ الإعدادات' : '⚙️ Settings') + '</div>';
+  document.body.appendChild(panel);
+  var items = [
+    ['btn-connect-drive', 'ربط Google Drive', 'Connect Google Drive'],
+    ['btn-export', 'تصدير نسخة احتياطية', 'Export backup'],
+    ['btn-import', 'استيراد نسخة احتياطية', 'Import backup'],
+    ['btn-reset-system', 'تصفير النظام بالكامل', 'Reset entire system']
+  ];
+  items.forEach(function(it){
+    var b = document.getElementById(it[0]);
+    if(!b) return;
+    var lbl = document.createElement('span');
+    lbl.className = 'set-lbl'; lbl.textContent = ar ? it[1] : it[2];
+    b.appendChild(lbl);
+    if(it[0] === 'btn-reset-system') b.classList.add('danger-item');
+    panel.appendChild(b);
+    b.addEventListener('click', function(){ panel.classList.remove('open'); });
+  });
+  gear.addEventListener('click', function(e){
+    e.stopPropagation();
+    var np = document.getElementById('notify-panel');
+    if(np) np.style.display = 'none';
+    panel.classList.toggle('open');
+  });
+  document.addEventListener('click', function(e){
+    if(panel.classList.contains('open') && !panel.contains(e.target)) panel.classList.remove('open');
+  });
 })();
 </script>
 </body>
