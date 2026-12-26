@@ -2,7 +2,7 @@
    HTML is network-first so updates always win when online;
    the cache is only an offline fallback. Cross-origin requests
    (Google Drive / OAuth / fonts) are never intercepted or cached. */
-const CACHE = 'fintrack-public-shell-v4';
+const CACHE = 'fintrack-public-shell-v5';
 const SHELL = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

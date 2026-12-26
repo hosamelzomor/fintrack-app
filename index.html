@@ -880,8 +880,8 @@
       en: {'guide-content-accounts': '<div class="g-section-title">🏦 Accounts</div><p class="g-p">Accounts are the foundation everything else builds on. Every transaction must be linked to a specific account.</p><div class="g-cards"><div class="g-card"><div class="g-card-title">💵 Cash</div><div class="g-card-body">Money in your hand or at home. Example: "My wallet", "Cash at home".</div></div><div class="g-card"><div class="g-card-title">🏛️ Bank</div><div class="g-card-body">Your bank accounts. You can add more than one if you bank with several banks.</div></div><div class="g-card"><div class="g-card-title">📱 Mobile Wallet</div><div class="g-card-body">E-wallets like Vodafone Cash, Orange Money, InstaPay.</div></div></div><div class="g-section-title">Adding a New Account</div><div class="g-steps"><div class="g-step"><div class="g-step-n">1</div><div class="g-step-b"><div class="g-step-title">Open the Accounts page</div><div class="g-step-desc">From the sidebar, click <strong>Accounts</strong>.</div></div></div><div class="g-step"><div class="g-step-n">2</div><div class="g-step-b"><div class="g-step-title">Click Add Account</div><div class="g-step-desc">A form opens — enter the account name and choose its type and currency.</div></div></div><div class="g-step"><div class="g-step-n">3</div><div class="g-step-b"><div class="g-step-title">Set the opening balance</div><div class="g-step-desc">Enter the actual balance currently in the account. This is the starting point the system calculates from.</div></div></div></div><div class="g-callout warning">⚠️ <strong>Very important:</strong> The opening balance needs to be accurate. Get it wrong and every balance downstream will be wrong too. Use the <strong>Reconcile</strong> button afterward to fix any discrepancy.</div><div class="g-section-title">Reconcile — Matching Balances</div><p class="g-p">If you notice a difference between the system balance and the real one, use the <strong>Reconcile</strong> button next to that account. The system will ask for the real balance and automatically log an adjustment transaction (reconciliation adjustments are never counted as income or expense in reports). Every reconciliation is logged in the <strong>Reconciliation History</strong> table below the exchange rates, so past corrections can always be reviewed.</p><div class="g-callout tip">🔒 <strong>Currency protection:</strong> once an account has recorded transactions, its currency can no longer be changed from the edit form &mdash; create a new account with the desired currency instead.</div><div class="g-callout tip">🗂️ <strong>Hiding an account:</strong> want an old account off the main list without deleting it or losing its data? Turn on &quot;Hide from Accounts list&quot; in the edit form &mdash; it stays available in the Hidden/Archived Accounts section on the same page, and can be unhidden any time.</div><div class="g-callout warning">⚠️ <strong>The difference between "Exclude from Net Worth" and "Hide from Accounts list":</strong> the first only affects the net worth and dashboard calculations — the account keeps working normally and you can still record new transactions on it. The second is what removes an account from the New Transaction form (since it means "I am done using this account"). If you still want to transact on it, leave it un-hidden even if it is excluded from net worth.</div><div class="g-callout tip">🧩 <strong>Pending reconciliation adjustments:</strong> any difference recorded via Reconcile stays "pending" (excluded from income/expense reports) until you assign it a real category from the "Pending Reconciliation Adjustments" table below the Reconciliation History &mdash; after that it counts as a normal transaction.</div><div class="g-callout tip">🙈 <strong>The internal "Balance Adjustments" category:</strong> the category Reconcile assigns automatically is deliberately hidden — from the Categories page, Budgets, Reports, and the category picker on a normal New Transaction. You never need to see it or pick it yourself, and it can\'t be deleted from the Categories page so the system keeps working correctly. The only place you interact with its differences is the "Pending Reconciliation Adjustments" table above.</div><div class="g-section-title">Backup and Full Reset (top toolbar)</div><div class="g-cards"><div class="g-card"><div class="g-card-title">⬇ Export backup</div><div class="g-card-body">Downloads all your data as a single JSON file to your device &mdash; keep it somewhere safe, and restore from it if anything goes wrong.</div></div><div class="g-card"><div class="g-card-title">⬆ Import backup</div><div class="g-card-body">Lets you restore any previously exported JSON file. It asks for confirmation before completely replacing your current data.</div></div><div class="g-card"><div class="g-card-title">🗑️ Full system reset</div><div class="g-card-body">Permanently erases everything (accounts, transactions, commitments, vehicles) and returns the app to its original, empty state.</div></div></div><div class="g-callout warning">⚠️ <strong>The full reset is deliberately careful:</strong> it asks for two separate confirmations &mdash; a warning message, then typing the exact word "RESET" by hand &mdash; to make sure it was not clicked by accident. Export a backup first if you are not sure.</div><div class="g-section-title">Exchange Rates</div><p class="g-p">If you have accounts in different currencies (USD, SAR...), set the exchange rates on the same page. The system converts everything to EGP in reports and the dashboard.</p>'}
     },
     wealth: {
-      ar: {'guide-content-wealth': '<div class="g-section-title">💎 الثروة (Wealth)</div><p class="g-p">صفحة الثروة بتديك نظرة شاملة على صافي ثروتك الحقيقي — مش بس أرصدة الحسابات، لكن كمان الأصول والمركبات وخصم الالتزامات.</p><div class="g-callout tip">🧮 <strong>معادلة صافي الثروة:</strong> أرصدة الحسابات + الأصول + القيمة السوقية للمركبات − الالتزامات (كل حاجة بتتحول لجنيه مصري تلقائياً حسب أسعار الصرف).</div><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 الأصول (Assets)</div><div class="g-card-body">أي حاجة ليها قيمة مالية عندك: شقة، ذهب، محفظة استثمار.. أضفها من صفحة الثروة بقيمتها الحالية وعملتها.</div></div><div class="g-card"><div class="g-card-title">📉 الالتزامات (Liabilities)</div><div class="g-card-body">أي مبلغ متبقي عليك: قرض، دين شخصي.. بيتخصم من صافي الثروة تلقائياً.</div></div><div class="g-card"><div class="g-card-title">🚗 قيمة المركبات</div><div class="g-card-body">حدد القيمة السوقية الحالية لكل مركبة من صفحة المركبات — وهتدخل في حساب الثروة تلقائياً.</div></div></div><div class="g-callout tip">🔄 <strong>الالتزامات (Commitments):</strong> المبلغ المتبقي من أي التزام نشط (قسط، جمعية..) بيتخصم من صافي الثروة تلقائياً — مش محتاج تضيفه تاني كالتزام يدوي في صفحة الثروة، إلا لو حابب تسجل دين مش متابعه كالتزام بأقساط.</div><div class="g-section-title">🥇 الدهب</div><p class="g-p">سجل دهبك من قسم الدهب في صفحة الثروة: النوع (مشغولات/سبيكة/جنيه دهب)، العيار، والوزن بالجرام (الجنيه الدهب ٨ جرام عيار ٢١، اكتب العدد بس). القيمة = الوزن × العدد × (العيار ÷ ٢٤) × سعر جرام ٢٤، من غير مصنعية لأنها ما بترجعش عند البيع. السعر بييجي تلقائيًا من مصدر عالمي مجاني وبيتحدث لما تفتح الثروة، وتقدر تثبت سعر يدوي: اكتب سعر شراء جرام ٢١ من الصاغة أو MSA Gold وهيتحسب منه باقي العيارات. قيمة الدهب بتدخل في صافي الثروة، ولو كتبت سعر الشراء هيظهر مكسبك أو خسارتك غير المحققة.</p><div class="g-section-title">🗑️ الحذف الآمن والاسترجاع (Soft Delete)</div><p class="g-p">لما تحذف معاملة، النظام مش بيمسحها نهائياً — بينقلها لسلة المحذوفات وبيستبعدها من كل الحسابات والتقارير والميزانيات فوراً. تقدر تسترجعها في أي وقت من فلتر <strong>المحذوفة</strong> في صفحة المعاملات.</p><div class="g-callout warning">⚠️ المعاملة المحذوفة بتفضل محفوظة في النظام لحد ما تسترجعها أو الفلتر يوريها — مفيش حذف نهائي.</div><div class="g-section-title">📊 الرصيد بعد كل معاملة (Running Balance)</div><p class="g-p">لما تفلتر صفحة المعاملات بحساب معين، هيظهر عمود إضافي <strong>الرصيد بعد</strong> بيوريك رصيد الحساب لحظة بلحظة بعد كل معاملة، مرتب زمنياً من الرصيد الافتتاحي. الرصيد ده بيفضل صحيح حتى لو فلترت كمان بالفئة أو النوع أو الشهر.</p><div class="g-section-title">🗂️ الحسابات المخفية / المؤرشفة</div><p class="g-p">تقدر تخفي أي حساب قديم مش بتستخدمه من قائمة الحسابات الرئيسية (بدون ما تحذفه أو تفقد بياناته). الحساب المخفي بيفضل متاح في قسم <strong>Hidden / Archived Accounts</strong> بنفس الصفحة، وتقدر تظهره تاني في أي وقت.</p><div class="g-section-title">🧾 سجل المطابقة (Reconciliation History)</div><p class="g-p">كل مرة تعمل <strong>Reconcile</strong> لحساب (فردي أو Reconcile All)، النظام بيسجل التاريخ والرصيد قبل وبعد والفرق في سجل تاريخي تحت جدول أسعار الصرف في صفحة الحسابات — عشان تقدر تراجع تصحيحاتك القديمة. تعديلات المطابقة دي بتأثر على رصيد الحساب بس مش بتتحسب كدخل أو مصروف في التقارير.</p>'},
-      en: {'guide-content-wealth': '<div class="g-section-title">💎 Wealth</div><p class="g-p">The Wealth page gives you a full picture of your real net worth &mdash; not just account balances, but assets and vehicles too, minus your liabilities.</p><div class="g-callout tip">🧮 <strong>Net Worth formula:</strong> Account Balances + Assets + Vehicle Market Values &minus; Liabilities (everything is auto-converted to EGP using the exchange rates).</div><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Assets</div><div class="g-card-body">Anything with financial value: an apartment, gold, an investment portfolio... Add it from the Wealth page with its current value and currency.</div></div><div class="g-card"><div class="g-card-title">📉 Liabilities</div><div class="g-card-body">Any amount still owed: a loan, a personal debt... automatically subtracted from net worth.</div></div><div class="g-card"><div class="g-card-title">🚗 Vehicle Values</div><div class="g-card-body">Set the current market value for each vehicle from the Vehicles page (the &quot;Current market value&quot; field) &mdash; it flows into the net worth calculation automatically.</div></div></div><div class="g-callout tip">🔄 <strong>Commitments:</strong> the remaining balance of any active Commitment (installment, gam3eya/rotating saving...) is subtracted from net worth automatically &mdash; no need to also add it as a manual Liability, unless it is a debt not tracked as an installment Commitment.</div><div class="g-section-title">🥇 Gold</div><p class="g-p">Record gold in the Gold section of the Wealth page: type (jewelry/bar/gold coin), karat, and weight in grams (a gold coin is 8g 21k — just enter the count). Value = weight × count × (karat ÷ 24) × 24k gram price, excluding manufacturing (مصنعية), which is not recovered on resale. The price auto-fetches from a free global source when you open Wealth, or set a manual price: enter the 21k buy price from your jeweler or MSA Gold and other karats are derived. Gold value counts in net worth, and with a purchase price you see unrealized gain/loss.</p><div class="g-section-title">🗑️ Soft Delete &amp; Restore</div><p class="g-p">When a transaction is deleted, the system does not erase it &mdash; it moves it to a &quot;Deleted&quot; bucket and immediately excludes it from every balance, report, and budget. It can be restored any time from the <strong>Deleted</strong> filter on the Transactions page.</p><div class="g-callout warning">⚠️ A deleted transaction stays stored in the system until it is restored or viewed via the filter &mdash; nothing is permanently erased.</div><div class="g-section-title">📊 Running Balance</div><p class="g-p">When the Transactions page is filtered by a specific account, an extra <strong>Balance After</strong> column appears, showing the account balance moment-by-moment after each transaction, ordered chronologically from the opening balance. This stays accurate even when also filtering by category, type, or month.</p><div class="g-section-title">🗂️ Hidden / Archived Accounts</div><p class="g-p">Any old account no longer in use can be hidden from the main Accounts list (without deleting it or losing its data). A hidden account stays available in the <strong>Hidden / Archived Accounts</strong> section on the same page, and can be unhidden at any time.</p><div class="g-section-title">🧾 Reconciliation History</div><p class="g-p">Every time an account is Reconciled (single or Reconcile All), the system logs the date, the before/after balance, and the difference in a history table beneath the exchange rates on the Accounts page &mdash; so past corrections can always be reviewed. These reconciliation adjustments affect the account balance but are never counted as income or expense in reports.</p>'}
+      ar: {'guide-content-wealth': '<div class="g-section-title">💎 الثروة (Wealth)</div><p class="g-p">صفحة الثروة بتديك نظرة شاملة على صافي ثروتك الحقيقي — مش بس أرصدة الحسابات، لكن كمان الأصول والمركبات وخصم الالتزامات.</p><div class="g-callout tip">🧮 <strong>معادلة صافي الثروة:</strong> أرصدة الحسابات + الأصول + القيمة السوقية للمركبات − الالتزامات (كل حاجة بتتحول لجنيه مصري تلقائياً حسب أسعار الصرف).</div><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 الأصول (Assets)</div><div class="g-card-body">أي حاجة ليها قيمة مالية عندك: شقة، ذهب، محفظة استثمار.. أضفها من صفحة الثروة بقيمتها الحالية وعملتها.</div></div><div class="g-card"><div class="g-card-title">📉 الالتزامات (Liabilities)</div><div class="g-card-body">أي مبلغ متبقي عليك: قرض، دين شخصي.. بيتخصم من صافي الثروة تلقائياً.</div></div><div class="g-card"><div class="g-card-title">🚗 قيمة المركبات</div><div class="g-card-body">حدد القيمة السوقية الحالية لكل مركبة من صفحة المركبات — وهتدخل في حساب الثروة تلقائياً.</div></div></div><div class="g-callout tip">🔄 <strong>الالتزامات (Commitments):</strong> المبلغ المتبقي من أي التزام نشط (قسط، جمعية..) بيتخصم من صافي الثروة تلقائياً — مش محتاج تضيفه تاني كالتزام يدوي في صفحة الثروة، إلا لو حابب تسجل دين مش متابعه كالتزام بأقساط.</div><div class="g-section-title">🥇 الدهب</div><p class="g-p">سجل دهبك من قسم الدهب في صفحة الثروة: النوع (مشغولات/سبيكة/جنيه دهب)، العيار، والوزن بالجرام (الجنيه الدهب ٨ جرام عيار ٢١، اكتب العدد بس). القيمة = الوزن × العدد × (العيار ÷ ٢٤) × سعر جرام ٢٤، من غير مصنعية لأنها ما بترجعش عند البيع. السعر بييجي تلقائيًا من مصدر عالمي مجاني وبيتحدث لما تفتح الثروة، وتقدر تثبت سعر يدوي: اكتب سعر شراء جرام ٢١ من الصاغة أو MSA Gold وهيتحسب منه باقي العيارات. قيمة الدهب بتدخل في صافي الثروة، ولو كتبت سعر الشراء هيظهر مكسبك أو خسارتك غير المحققة.</p><div class="g-section-title">🥈 الفضة و💎 الألماس</div><p class="g-p">الفضة نفس نظام الدهب: مشغولات/سبايك/عملات بعيار ٩٩٩ أو ٩٢٥ أو ٨٠٠ أو عيار مخصص، وسعرها تلقائي أو يدوي بسعر شراء جرام ٩٩٩. الألماس ملوش سعر سوق موحد، فبتسجل القيراط واللون والنقاء والقطع والشهادة وسعر الشراء وقيمتك التقديرية الحالية (أو تقييم خبير)، وبتدخل الثروة بالقيمة التقديرية دي.</p><div class="g-section-title">🗑️ الحذف الآمن والاسترجاع (Soft Delete)</div><p class="g-p">لما تحذف معاملة، النظام مش بيمسحها نهائياً — بينقلها لسلة المحذوفات وبيستبعدها من كل الحسابات والتقارير والميزانيات فوراً. تقدر تسترجعها في أي وقت من فلتر <strong>المحذوفة</strong> في صفحة المعاملات.</p><div class="g-callout warning">⚠️ المعاملة المحذوفة بتفضل محفوظة في النظام لحد ما تسترجعها أو الفلتر يوريها — مفيش حذف نهائي.</div><div class="g-section-title">📊 الرصيد بعد كل معاملة (Running Balance)</div><p class="g-p">لما تفلتر صفحة المعاملات بحساب معين، هيظهر عمود إضافي <strong>الرصيد بعد</strong> بيوريك رصيد الحساب لحظة بلحظة بعد كل معاملة، مرتب زمنياً من الرصيد الافتتاحي. الرصيد ده بيفضل صحيح حتى لو فلترت كمان بالفئة أو النوع أو الشهر.</p><div class="g-section-title">🗂️ الحسابات المخفية / المؤرشفة</div><p class="g-p">تقدر تخفي أي حساب قديم مش بتستخدمه من قائمة الحسابات الرئيسية (بدون ما تحذفه أو تفقد بياناته). الحساب المخفي بيفضل متاح في قسم <strong>Hidden / Archived Accounts</strong> بنفس الصفحة، وتقدر تظهره تاني في أي وقت.</p><div class="g-section-title">🧾 سجل المطابقة (Reconciliation History)</div><p class="g-p">كل مرة تعمل <strong>Reconcile</strong> لحساب (فردي أو Reconcile All)، النظام بيسجل التاريخ والرصيد قبل وبعد والفرق في سجل تاريخي تحت جدول أسعار الصرف في صفحة الحسابات — عشان تقدر تراجع تصحيحاتك القديمة. تعديلات المطابقة دي بتأثر على رصيد الحساب بس مش بتتحسب كدخل أو مصروف في التقارير.</p>'},
+      en: {'guide-content-wealth': '<div class="g-section-title">💎 Wealth</div><p class="g-p">The Wealth page gives you a full picture of your real net worth &mdash; not just account balances, but assets and vehicles too, minus your liabilities.</p><div class="g-callout tip">🧮 <strong>Net Worth formula:</strong> Account Balances + Assets + Vehicle Market Values &minus; Liabilities (everything is auto-converted to EGP using the exchange rates).</div><div class="g-cards"><div class="g-card"><div class="g-card-title">📦 Assets</div><div class="g-card-body">Anything with financial value: an apartment, gold, an investment portfolio... Add it from the Wealth page with its current value and currency.</div></div><div class="g-card"><div class="g-card-title">📉 Liabilities</div><div class="g-card-body">Any amount still owed: a loan, a personal debt... automatically subtracted from net worth.</div></div><div class="g-card"><div class="g-card-title">🚗 Vehicle Values</div><div class="g-card-body">Set the current market value for each vehicle from the Vehicles page (the &quot;Current market value&quot; field) &mdash; it flows into the net worth calculation automatically.</div></div></div><div class="g-callout tip">🔄 <strong>Commitments:</strong> the remaining balance of any active Commitment (installment, gam3eya/rotating saving...) is subtracted from net worth automatically &mdash; no need to also add it as a manual Liability, unless it is a debt not tracked as an installment Commitment.</div><div class="g-section-title">🥇 Gold</div><p class="g-p">Record gold in the Gold section of the Wealth page: type (jewelry/bar/gold coin), karat, and weight in grams (a gold coin is 8g 21k — just enter the count). Value = weight × count × (karat ÷ 24) × 24k gram price, excluding manufacturing (مصنعية), which is not recovered on resale. The price auto-fetches from a free global source when you open Wealth, or set a manual price: enter the 21k buy price from your jeweler or MSA Gold and other karats are derived. Gold value counts in net worth, and with a purchase price you see unrealized gain/loss.</p><div class="g-section-title">🥈 Silver &amp; 💎 Diamonds</div><p class="g-p">Silver works like gold: jewelry/bars/coins at 999/925/800 or custom purity, auto or manual 999 buy price. Diamonds have no single market price, so you record carats, color, clarity, cut, certificate, purchase price and your current estimated value (or an appraisal), which is what counts in net worth.</p><div class="g-section-title">🗑️ Soft Delete &amp; Restore</div><p class="g-p">When a transaction is deleted, the system does not erase it &mdash; it moves it to a &quot;Deleted&quot; bucket and immediately excludes it from every balance, report, and budget. It can be restored any time from the <strong>Deleted</strong> filter on the Transactions page.</p><div class="g-callout warning">⚠️ A deleted transaction stays stored in the system until it is restored or viewed via the filter &mdash; nothing is permanently erased.</div><div class="g-section-title">📊 Running Balance</div><p class="g-p">When the Transactions page is filtered by a specific account, an extra <strong>Balance After</strong> column appears, showing the account balance moment-by-moment after each transaction, ordered chronologically from the opening balance. This stays accurate even when also filtering by category, type, or month.</p><div class="g-section-title">🗂️ Hidden / Archived Accounts</div><p class="g-p">Any old account no longer in use can be hidden from the main Accounts list (without deleting it or losing its data). A hidden account stays available in the <strong>Hidden / Archived Accounts</strong> section on the same page, and can be unhidden at any time.</p><div class="g-section-title">🧾 Reconciliation History</div><p class="g-p">Every time an account is Reconciled (single or Reconcile All), the system logs the date, the before/after balance, and the difference in a history table beneath the exchange rates on the Accounts page &mdash; so past corrections can always be reviewed. These reconciliation adjustments affect the account balance but are never counted as income or expense in reports.</p>'}
     },
     transactions: {
       ar: {'guide-content-transactions': '<div class="g-section-title">💸 المعاملات (Transactions)</div><p class="g-p">المعاملات هي العمود الفقري للنظام. كل دخل أو مصروف أو تحويل بين حسابات لازم تسجّله هنا.</p><div class="g-cards"><div class="g-card"><div class="g-card-title"><span class="g-badge red">Expense</span> مصروف</div><div class="g-card-body">أي حاجة بتصرفها: أكل، مواصلات، فواتير، إيجار. بتخصم من رصيد الحساب.</div></div><div class="g-card"><div class="g-card-title"><span class="g-badge green">Income</span> دخل</div><div class="g-card-body">أي حاجة بتدخل: مرتب، فلوس من حد، أرباح. بتضيف لرصيد الحساب.</div></div><div class="g-card"><div class="g-card-title"><span class="g-badge">Transfer</span> تحويل</div><div class="g-card-body">نقل فلوس من حساب لحساب تاني عندك. مش مصروف ولا دخل — بس إعادة توزيع.</div></div></div><div class="g-section-title">حقول المعاملة</div><div class="g-table-wrap"><table><thead><tr><th>الحقل</th><th>الشرح</th><th>ملاحظة</th></tr></thead><tbody><tr><td><strong>النوع</strong></td><td>Expense / Income / Transfer</td><td>لازم يتحدد أول حاجة</td></tr><tr><td><strong>التاريخ</strong></td><td>تاريخ المعاملة</td><td>مش لازم يكون النهارده</td></tr><tr><td><strong>المبلغ</strong></td><td>القيمة بعملة الحساب</td><td>—</td></tr><tr><td><strong>الحساب</strong></td><td>انهي حساب اتصرفت منه</td><td>—</td></tr><tr><td><strong>الفئة</strong></td><td>تصنيف المصروف أو الدخل</td><td>مش موجود في التحويلات</td></tr><tr><td><strong>Note</strong></td><td>وصف اختياري</td><td>بيساعد في البحث لاحقاً</td></tr></tbody></table></div><div class="g-callout tip">🚗 <strong>تكامل المركبات:</strong> لو اخترت فئة مرتبطة بعربية (وقود، صيانة، زيت)، هتظهر حقول إضافية للعربية والعداد — اللي بيخلي النظام يحسب كفاءة الوقود ويتابع تغيير الزيت تلقائياً.</div><div class="g-section-title">البحث والفلترة</div><div class="g-card" style="margin-bottom:0"><div class="g-card-body"><strong>النوع:</strong> All / Income / Expense / Transfers<br><strong>الشهر:</strong> اعرض معاملات شهر معين<br><strong>الحساب:</strong> معاملات حساب معين<br><strong>الفئة:</strong> من القائمة المنسدلة الشجرية<br><strong>البحث:</strong> ابحث بالنص في الـ Note أو المبلغ</div></div><div class="g-section-title">الحذف الآمن والرصيد بعد كل معاملة</div><p class="g-p">حذف معاملة بينقلها لفلتر <strong>المحذوفة</strong> بدل ما يمسحها نهائياً — تقدر تسترجعها في أي وقت من نفس الفلتر. ولو فلترت بحساب معين، هيظهر عمود إضافي <strong>الرصيد بعد</strong> بيوريك رصيد الحساب لحظة بلحظة بعد كل معاملة.</p><div class="g-callout tip">🔄 <strong>ربط الالتزامات:</strong> لو اخترت فئة "التزامات/أقساط" هنا مباشرة، هيظهر اختيار "الالتزام المرتبط" — وتسجيل المعاملة هيسجل دفعة على الالتزام ده تلقائياً، زي ما لو استخدمت زر "تسجيل دفعة" من صفحة الالتزامات.</div><div class="g-callout tip">🧮 <strong>صف الإجمالي:</strong> تحت الجدول بيظهر صف "الإجمالي" بيجمع عمود المبلغ لكل المعاملات المطابقة للفلتر الحالي (بالجنيه المصري، محوّل تلقائياً لو فيه عملات مختلفة) — مش بس المعاملات الظاهرة في الصفحة الحالية.</div>'},
@@ -1052,6 +1052,8 @@
       </div>
       <div class="grid" id="wealth-cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
       <div id="gold-section"></div>
+      <div id="silver-section"></div>
+      <div id="diamonds-section"></div>
 
       <div class="head-row" style="margin-top:22px;">
         <h3 id="wealth-assets-title">Assets</h3>
@@ -1703,6 +1705,8 @@ function migrateDB(db){
   db.liabilities = db.liabilities || [];
   db.debts = db.debts || [];
   db.gold = db.gold || [];
+  db.silver = db.silver || [];
+  db.diamonds = db.diamonds || [];
   db.settings = db.settings || {};
   db.reconciliations = db.reconciliations || [];
   // Commitment payments linked to a transaction that no longer exists at all are meaningless
@@ -1833,6 +1837,8 @@ function seedDB(){
     liabilities: [],
     debts: [],
     gold: [],
+    silver: [],
+    diamonds: [],
     settings: {},
     reconciliations: [],
     fxRates: [
@@ -1934,7 +1940,7 @@ function wealthAccountBalancesEGP(){
 function debtsOwedToMeEGP(){ return (DB.debts||[]).filter(d=>!d.settled && d.direction!=='by_me').reduce((s,d)=>s+toEGP(d.amount,d.currency||'EGP'),0); }
 function debtsIOweEGP(){ return (DB.debts||[]).filter(d=>!d.settled && d.direction==='by_me').reduce((s,d)=>s+toEGP(d.amount,d.currency||'EGP'),0); }
 function wealthNetWorthEGP(){
-  return wealthAccountBalancesEGP() + totalAssetsEGP() + totalVehicleValueEGP() - totalWealthLiabilitiesEGP() - totalLiabilitiesEGP() + debtsOwedToMeEGP() - debtsIOweEGP() + totalGoldValueEGP();
+  return wealthAccountBalancesEGP() + totalAssetsEGP() + totalVehicleValueEGP() - totalWealthLiabilitiesEGP() - totalLiabilitiesEGP() + debtsOwedToMeEGP() - debtsIOweEGP() + totalGoldValueEGP() + totalSilverValueEGP() + totalDiamondsValueEGP();
 }
 
 // Outstanding commitments (installments/جمعية still owed) — assumed EGP, matching how commitments are entered.
@@ -3373,6 +3379,16 @@ function renderWealth(){
       <h3>🥇 ${tt('الدهب','Gold')}</h3>
       <div class="big" style="color:var(--positive)">EGP ${fmtMoney(totalGoldValueEGP())}</div>
       <div class="delta">${goldPrice24() ? tt('جرام ٢١','21k gram') + ': ' + fmtMoney(goldPrice24()*21/24) : tt('لسه مفيش سعر','No price yet')}</div>
+    </div>
+    <div class="card">
+      <h3>🥈 ${tt('الفضة','Silver')}</h3>
+      <div class="big" style="color:var(--positive)">EGP ${fmtMoney(totalSilverValueEGP())}</div>
+      <div class="delta">${silverPrice999() ? tt('جرام ٩٩٩','999 gram') + ': ' + fmtMoney(silverPrice999()) : tt('لسه مفيش سعر','No price yet')}</div>
+    </div>
+    <div class="card">
+      <h3>💎 ${tt('الألماس','Diamonds')}</h3>
+      <div class="big" style="color:var(--positive)">EGP ${fmtMoney(totalDiamondsValueEGP())}</div>
+      <div class="delta">${tt('قيمة تقديرية يدوية','Manual estimate')}</div>
     </div>
     <div class="card">
       <h3>${tt('إجمالي الالتزامات','Total Liabilities')}</h3>
@@ -7189,7 +7205,7 @@ function renderGold(){
   }).join('');
   host.innerHTML = `
     <div class="head-row" style="margin-top:22px;">
-      <h3>🥇 ${tt('الدهب','Gold')}</h3>
+      <h3>🥇 ${tt('الدهب والفضة والألماس','Gold, Silver & Diamonds')}</h3>
       <button type="button" class="btn secondary sm" id="gold-refresh">🔄 ${tt('تحديث تلقائي للسعر','Auto-refresh price')}</button>
     </div>
     <div class="help-text">
@@ -7324,10 +7340,312 @@ function renderGold(){
   }));
 }
 
+/* ---------------- SILVER + DIAMONDS (inside Wealth) ---------------- */
+// Silver: same system as gold — value = weight × count × (purity/999) ×
+// 999 silver gram price EGP (buy/melt value, no manufacturing). Auto price
+// from xaus spot (silver USD/oz converted with the same implied EGP rate as
+// gold), fallback gold-api XAG × app USD rate; manual 999 gram price wins.
+// Diamonds: no live standardized price exists (carat/cut/color/clarity/
+// certificate), so value is the user's own estimate (manualValueEGP,
+// defaulting to purchase price) — never a fabricated market price.
+function silverPrice999(){ const p = Number(goldSettings().silverPriceEGP999); return p > 0 ? p : 0; }
+function silverItemValueEGP(s){
+  const price = silverPrice999(); if(!price) return 0;
+  return (Number(s.weightGrams)||0) * (Number(s.count)||1) * ((Number(s.purity)||925)/999) * price;
+}
+function totalSilverValueEGP(){ return (DB.silver||[]).reduce((sum,s)=> sum + silverItemValueEGP(s), 0); }
+function diamondItemValueEGP(d){
+  const v = Number(d.manualValueEGP);
+  return v > 0 ? v : (Number(d.purchasePriceEGP)||0);
+}
+function totalDiamondsValueEGP(){ return (DB.diamonds||[]).reduce((sum,d)=> sum + diamondItemValueEGP(d), 0); }
+let _silverFetching = false, _silverEditId = null, _diamondEditId = null;
+async function fetchSilverPriceAuto(){
+  if(_silverFetching) return false;
+  _silverFetching = true;
+  try{
+    let price = 0;
+    try{
+      const r = await fetch('https://xaus.com/api/v1/spot?currency=EGP&unit=gram');
+      const j = await r.json();
+      const silverOz = Number(j && j.silver_usd_oz) || 0;
+      const egpRate = (j && j.xau && j.per_gram_usd) ? Number(j.xau.price) / Number(j.per_gram_usd) : 0;
+      if(silverOz && egpRate) price = silverOz / 31.1035 * egpRate;
+    }catch(e){}
+    if(!price){
+      const r = await fetch('https://api.gold-api.com/price/XAG');
+      const j = await r.json();
+      const usdOz = Number(j && j.price) || 0;
+      if(usdOz) price = usdOz / 31.1035 * fxRate('USD');
+    }
+    if(!price) return false;
+    const st = goldSettings();
+    st.silverPriceEGP999 = Math.round(price * 100) / 100;
+    st.silverPriceUpdatedAt = Date.now();
+    st.silverPriceSource = 'auto';
+    saveDB(); renderAll();
+    return true;
+  }catch(e){ return false; }
+  finally{ _silverFetching = false; }
+}
+function renderSilver(){
+  const host = document.getElementById('silver-section');
+  if(!host) return;
+  const st = goldSettings();
+  const price = silverPrice999();
+  const items = DB.silver || [];
+  const wealthActive = document.getElementById('view-wealth')?.classList.contains('active');
+  if(wealthActive && items.length && st.silverPriceSource !== 'manual' &&
+     (!st.silverPriceUpdatedAt || Date.now() - st.silverPriceUpdatedAt > 30*60*1000)){
+    fetchSilverPriceAuto();
+  }
+  const typeName = t => t==='bar' ? tt('سبيكة','Bar') : t==='coin' ? tt('عملة','Coin') : tt('مشغولات','Jewelry');
+  const total = totalSilverValueEGP();
+  const totalCost = items.reduce((s,x)=> s + (Number(x.purchasePriceEGP)||0), 0);
+  const gain = totalCost > 0 ? total - totalCost : null;
+  const updatedTxt = st.silverPriceUpdatedAt
+    ? new Date(st.silverPriceUpdatedAt).toLocaleString(LANG==='ar'?'ar-EG':'en-GB')
+    : tt('لسه ما اتجابش سعر','No price fetched yet');
+  const rows = items.map(s=>{
+    const v = silverItemValueEGP(s);
+    const cost = Number(s.purchasePriceEGP)||0;
+    return `<tr>
+      <td data-label="">${goldEsc(s.name) || typeName(s.type)}</td>
+      <td data-label="${tt('النوع','Type')}">${typeName(s.type)}</td>
+      <td data-label="${tt('العيار','Purity')}">${s.purity}</td>
+      <td class="amt" data-label="${tt('الوزن','Weight')}">${fmtMoney(s.weightGrams)} ${tt('جم','g')}${(Number(s.count)||1)>1 ? ' × ' + s.count : ''}</td>
+      <td class="amt" data-label="${tt('القيمة الحالية','Current value')}">${price ? fmtMoney(v) : '—'}</td>
+      <td class="amt" data-label="${tt('المكسب/الخسارة','Gain/Loss')}" style="color:${cost&&price?(v-cost>=0?'var(--positive)':'var(--negative)'):'inherit'}">${cost&&price ? (v-cost>=0?'+':'') + fmtMoney(v-cost) : '—'}</td>
+      <td class="td-note" dir="auto" data-label="${tt('ملحوظة','Note')}">${goldEsc(s.note||'')}</td>
+      <td class="td-actions">
+        <button class="btn ghost sm" data-silver-edit="${s.id}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-silver-del="${s.id}">${t('btn_delete')}</button>
+      </td>
+    </tr>`;
+  }).join('');
+  host.innerHTML = `
+    <div class="head-row" style="margin-top:22px;">
+      <h3>🥈 ${tt('الفضة','Silver')}</h3>
+      <button type="button" class="btn secondary sm" id="silver-refresh">🔄 ${tt('تحديث تلقائي للسعر','Auto-refresh price')}</button>
+    </div>
+    <div class="help-text">
+      ${price
+        ? `${tt('سعر جرام فضة ٩٩٩ دلوقتي','999 silver gram now')}: <strong>${fmtMoney(price)}</strong> ${tt('جنيه','EGP')}
+           · 925: ${fmtMoney(price*925/999)} · 800: ${fmtMoney(price*800/999)}
+           · ${st.silverPriceSource==='manual' ? tt('سعر يدوي (سعر الشراء منك)','Manual price (buy-back)') : tt('سعر عالمي تلقائي','Auto global price')}
+           · ${tt('آخر تحديث','Updated')}: ${updatedTxt}`
+        : tt('مفيش سعر فضة لسه — دوس تحديث تلقائي أو اكتب سعر جرام ٩٩٩ يدويًا تحت.','No silver price yet — tap auto-refresh or enter a manual 999 gram price below.')}
+      <br>${tt('القيمة بسعر البيع من غير مصنعية. لسعر السوق المصري اكتب سعر شراء جرام ٩٩٩ من الصاغة أو MSA Gold.','Valued at buy-back/melt value excluding manufacturing. For the Egyptian market price, enter the 999 buy price from your jeweler or MSA Gold.')}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <input id="silver-manual-999" type="number" step="any" min="0" placeholder="${tt('سعر جرام فضة ٩٩٩ يدوي (شراء)','Manual 999 silver gram price (buy)')}" style="flex:1;min-width:190px;">
+      <button type="button" class="btn secondary" id="silver-manual-set">${tt('تثبيت السعر اليدوي','Set manual price')}</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>${tt('الاسم','Name')}</th><th>${tt('النوع','Type')}</th><th>${tt('العيار','Purity')}</th><th class="amt">${tt('الوزن','Weight')}</th><th class="amt">${tt('القيمة الحالية (جنيه)','Current value (EGP)')}</th><th class="amt">${tt('المكسب/الخسارة','Gain/Loss')}</th><th>${tt('ملحوظة','Note')}</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="8" class="empty">${tt('مفيش فضة مسجلة لسه','No silver recorded yet')}</td></tr>`}
+      ${items.length ? `<tr style="background:var(--surface-2);"><td colspan="4" style="font-weight:700;">${tt('إجمالي الفضة','Total silver')}</td>
+        <td class="amt" style="font-weight:700;">${price ? fmtMoney(total) : '—'}</td>
+        <td class="amt" style="font-weight:700;color:${gain!=null&&price?(gain>=0?'var(--positive)':'var(--negative)'):'inherit'}">${gain!=null&&price ? (gain>=0?'+':'')+fmtMoney(gain) : '—'}</td>
+        <td colspan="2"></td></tr>` : ''}
+      </tbody>
+    </table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <input id="silver-name" placeholder="${tt('اسم (اختياري)','Name (optional)')}" style="flex:2;min-width:110px;">
+      <select id="silver-type" style="flex:1;min-width:110px;">
+        <option value="jewelry">${tt('مشغولات','Jewelry')}</option>
+        <option value="bar">${tt('سبيكة','Bar')}</option>
+        <option value="coin">${tt('عملة','Coin')}</option>
+      </select>
+      <select id="silver-purity" style="flex:1;min-width:90px;">
+        <option value="999">999</option><option value="925" selected>925</option>
+        <option value="800">800</option><option value="custom">${tt('عيار مخصص','Custom')}</option>
+      </select>
+      <input id="silver-purity-custom" type="number" step="1" min="100" max="999" placeholder="${tt('العيار','Purity')}" style="flex:1;min-width:80px;display:none;">
+      <input id="silver-weight" type="number" step="any" min="0" placeholder="${tt('الوزن بالجرام','Weight (g)')}" style="flex:1;min-width:100px;">
+      <input id="silver-count" type="number" step="1" min="1" value="1" placeholder="${tt('العدد','Count')}" style="flex:1;min-width:70px;">
+      <input id="silver-cost" type="number" step="any" min="0" placeholder="${tt('سعر الشراء الكلي (اختياري)','Total purchase price (optional)')}" style="flex:2;min-width:140px;">
+      <input id="silver-date" type="date" style="flex:1;min-width:130px;">
+      <input id="silver-note" placeholder="${tt('ملحوظة (اختياري)','Note (optional)')}" style="flex:2;min-width:110px;">
+      <button type="button" class="btn" id="silver-add">${_silverEditId ? tt('حفظ التعديل','Save changes') : '+ ' + tt('إضافة فضة','Add silver')}</button>
+      ${_silverEditId ? `<button type="button" class="btn ghost" id="silver-cancel-edit">${tt('إلغاء','Cancel')}</button>` : ''}
+    </div>`;
+  host.querySelector('#silver-refresh').addEventListener('click', async ()=>{
+    const ok = await fetchSilverPriceAuto();
+    toast(ok ? tt('اتحدث سعر الفضة ✓','Silver price updated ✓')
+             : tt('معرفناش نجيب السعر دلوقتي — السعر القديم زي ما هو','Could not fetch the price now — keeping the last price'));
+    renderAll();
+  });
+  host.querySelector('#silver-manual-set').addEventListener('click', ()=>{
+    const p = Number(host.querySelector('#silver-manual-999').value);
+    if(!(p > 0)){ toast(tt('اكتب سعر جرام ٩٩٩ الأول','Enter the 999 gram price first')); return; }
+    const s2 = goldSettings();
+    s2.silverPriceEGP999 = Math.round(p * 100) / 100;
+    s2.silverPriceUpdatedAt = Date.now();
+    s2.silverPriceSource = 'manual';
+    saveDB(); renderAll();
+    toast(tt('اتثبت السعر اليدوي ✓','Manual price set ✓'));
+  });
+  const puritySel = host.querySelector('#silver-purity');
+  puritySel.addEventListener('change', ()=>{
+    host.querySelector('#silver-purity-custom').style.display = puritySel.value==='custom' ? '' : 'none';
+  });
+  host.querySelector('#silver-add').addEventListener('click', ()=>{
+    const weight = Number(host.querySelector('#silver-weight').value);
+    if(!(weight > 0)){ toast(tt('اكتب الوزن بالجرام','Enter the weight in grams')); return; }
+    const pv = puritySel.value;
+    const purity = Math.min(999, Math.max(100,
+      (pv==='custom' ? Number(host.querySelector('#silver-purity-custom').value) : Number(pv)) || 925));
+    const item = {
+      id: _silverEditId || uid('silver'),
+      name: host.querySelector('#silver-name').value.trim(),
+      type: host.querySelector('#silver-type').value,
+      purity, weightGrams: weight,
+      count: Math.max(1, Math.round(Number(host.querySelector('#silver-count').value)||1)),
+      purchasePriceEGP: Number(host.querySelector('#silver-cost').value) || null,
+      purchaseDate: host.querySelector('#silver-date').value || null,
+      note: host.querySelector('#silver-note').value.trim(),
+    };
+    DB.silver = DB.silver || [];
+    if(_silverEditId){ const i = DB.silver.findIndex(x=>x.id===_silverEditId); if(i>=0) DB.silver[i] = item; _silverEditId = null; }
+    else DB.silver.push(item);
+    saveDB(); renderAll();
+    toast(tt('اتسجلت الفضة ✓','Silver saved ✓'));
+    if(!silverPrice999() && goldSettings().silverPriceSource !== 'manual') fetchSilverPriceAuto();
+  });
+  const cancelBtn = host.querySelector('#silver-cancel-edit');
+  if(cancelBtn) cancelBtn.addEventListener('click', ()=>{ _silverEditId = null; renderAll(); });
+  host.querySelectorAll('[data-silver-edit]').forEach(b=>b.addEventListener('click', ()=>{
+    const s = (DB.silver||[]).find(x=>x.id===b.dataset.silverEdit);
+    if(!s) return;
+    _silverEditId = s.id; renderAll();
+    const h2 = document.getElementById('silver-section');
+    h2.querySelector('#silver-name').value = s.name||'';
+    h2.querySelector('#silver-type').value = s.type||'jewelry';
+    const ps = h2.querySelector('#silver-purity');
+    if([999,925,800].includes(Number(s.purity))) ps.value = String(s.purity);
+    else { ps.value = 'custom'; const pc = h2.querySelector('#silver-purity-custom'); pc.style.display=''; pc.value = s.purity; }
+    h2.querySelector('#silver-weight').value = s.weightGrams||'';
+    h2.querySelector('#silver-count').value = s.count||1;
+    h2.querySelector('#silver-cost').value = s.purchasePriceEGP||'';
+    h2.querySelector('#silver-date').value = s.purchaseDate||'';
+    h2.querySelector('#silver-note').value = s.note||'';
+    h2.querySelector('#silver-name').focus();
+  }));
+  host.querySelectorAll('[data-silver-del]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!confirm(tt('تأكيد حذف قطعة الفضة دي؟','Delete this silver item?'))) return;
+    DB.silver = (DB.silver||[]).filter(x=>x.id!==b.dataset.silverDel);
+    if(_silverEditId === b.dataset.silverDel) _silverEditId = null;
+    saveDB(); renderAll();
+  }));
+}
+function renderDiamonds(){
+  const host = document.getElementById('diamonds-section');
+  if(!host) return;
+  const items = DB.diamonds || [];
+  const total = totalDiamondsValueEGP();
+  const totalCost = items.reduce((s,d)=> s + (Number(d.purchasePriceEGP)||0), 0);
+  const gain = totalCost > 0 ? total - totalCost : null;
+  const rows = items.map(d=>{
+    const v = diamondItemValueEGP(d);
+    const cost = Number(d.purchasePriceEGP)||0;
+    const specs = [d.color, d.clarity, d.cut, d.certificate].filter(Boolean).join(' · ');
+    return `<tr>
+      <td data-label="">${goldEsc(d.name) || tt('ألماسة','Diamond')}</td>
+      <td class="amt" data-label="${tt('القيراط','Carats')}">${fmtMoney(d.carats)}${(Number(d.count)||1)>1 ? ' × ' + d.count : ''}</td>
+      <td data-label="${tt('المواصفات','Specs')}">${goldEsc(specs)}</td>
+      <td class="amt" data-label="${tt('القيمة التقديرية','Estimated value')}">${fmtMoney(v)}</td>
+      <td class="amt" data-label="${tt('المكسب/الخسارة','Gain/Loss')}" style="color:${cost?(v-cost>=0?'var(--positive)':'var(--negative)'):'inherit'}">${cost ? (v-cost>=0?'+':'') + fmtMoney(v-cost) : '—'}</td>
+      <td class="td-note" dir="auto" data-label="${tt('ملحوظة','Note')}">${goldEsc(d.note||'')}</td>
+      <td class="td-actions">
+        <button class="btn ghost sm" data-diamond-edit="${d.id}">${t('btn_edit')}</button>
+        <button class="btn ghost sm" data-diamond-del="${d.id}">${t('btn_delete')}</button>
+      </td>
+    </tr>`;
+  }).join('');
+  host.innerHTML = `
+    <div class="head-row" style="margin-top:22px;"><h3>💎 ${tt('الألماس','Diamonds')}</h3></div>
+    <div class="help-text">${tt('الألماس ملوش سعر سوق موحد لحظي — قيمته بتتحدد بالقيراط والقطع واللون والنقاء والشهادة. القيمة اللي هنا تقديرك انت أو تقييم خبير، ولو ما كتبتش قيمة حالية هيتحسب بسعر الشراء. حدّثها لما تعمل تقييم جديد.','Diamonds have no single live market price — value depends on carat, cut, color, clarity and certificate. The value here is your own estimate or an appraiser\u2019s; if you leave it empty, purchase price is used. Update it when you get a new appraisal.')}</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>${tt('الاسم','Name')}</th><th class="amt">${tt('القيراط','Carats')}</th><th>${tt('المواصفات','Specs')}</th><th class="amt">${tt('القيمة التقديرية (جنيه)','Estimated value (EGP)')}</th><th class="amt">${tt('المكسب/الخسارة','Gain/Loss')}</th><th>${tt('ملحوظة','Note')}</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="7" class="empty">${tt('مفيش ألماس مسجل لسه','No diamonds recorded yet')}</td></tr>`}
+      ${items.length ? `<tr style="background:var(--surface-2);"><td colspan="3" style="font-weight:700;">${tt('إجمالي الألماس','Total diamonds')}</td>
+        <td class="amt" style="font-weight:700;">${fmtMoney(total)}</td>
+        <td class="amt" style="font-weight:700;color:${gain!=null?(gain>=0?'var(--positive)':'var(--negative)'):'inherit'}">${gain!=null ? (gain>=0?'+':'')+fmtMoney(gain) : '—'}</td>
+        <td colspan="2"></td></tr>` : ''}
+      </tbody>
+    </table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <input id="diamond-name" placeholder="${tt('اسم (خاتم، حلق...)','Name (ring, earrings...)')}" style="flex:2;min-width:120px;">
+      <input id="diamond-carats" type="number" step="any" min="0" placeholder="${tt('القيراط','Carats')}" style="flex:1;min-width:80px;">
+      <input id="diamond-count" type="number" step="1" min="1" value="1" placeholder="${tt('العدد','Count')}" style="flex:1;min-width:70px;">
+      <input id="diamond-color" placeholder="${tt('اللون (D, E, F...)','Color (D, E, F...)')}" style="flex:1;min-width:90px;">
+      <input id="diamond-clarity" placeholder="${tt('النقاء (VS1...)','Clarity (VS1...)')}" style="flex:1;min-width:90px;">
+      <input id="diamond-cut" placeholder="${tt('القطع (Round...)','Cut (Round...)')}" style="flex:1;min-width:90px;">
+      <input id="diamond-cert" placeholder="${tt('الشهادة (GIA...)','Certificate (GIA...)')}" style="flex:1;min-width:90px;">
+      <input id="diamond-cost" type="number" step="any" min="0" placeholder="${tt('سعر الشراء (جنيه)','Purchase price (EGP)')}" style="flex:2;min-width:130px;">
+      <input id="diamond-value" type="number" step="any" min="0" placeholder="${tt('القيمة الحالية التقديرية (جنيه)','Current estimated value (EGP)')}" style="flex:2;min-width:160px;">
+      <input id="diamond-note" placeholder="${tt('ملحوظة (اختياري)','Note (optional)')}" style="flex:2;min-width:110px;">
+      <button type="button" class="btn" id="diamond-add">${_diamondEditId ? tt('حفظ التعديل','Save changes') : '+ ' + tt('إضافة ألماس','Add diamond')}</button>
+      ${_diamondEditId ? `<button type="button" class="btn ghost" id="diamond-cancel-edit">${tt('إلغاء','Cancel')}</button>` : ''}
+    </div>`;
+  host.querySelector('#diamond-add').addEventListener('click', ()=>{
+    const carats = Number(host.querySelector('#diamond-carats').value);
+    const cost = Number(host.querySelector('#diamond-cost').value) || null;
+    const value = Number(host.querySelector('#diamond-value').value) || null;
+    if(!(carats > 0) && !cost && !value){ toast(tt('اكتب القيراط أو سعر الشراء أو القيمة التقديرية','Enter carats, purchase price, or estimated value')); return; }
+    const item = {
+      id: _diamondEditId || uid('diamond'),
+      name: host.querySelector('#diamond-name').value.trim(),
+      carats: carats || 0,
+      count: Math.max(1, Math.round(Number(host.querySelector('#diamond-count').value)||1)),
+      color: host.querySelector('#diamond-color').value.trim(),
+      clarity: host.querySelector('#diamond-clarity').value.trim(),
+      cut: host.querySelector('#diamond-cut').value.trim(),
+      certificate: host.querySelector('#diamond-cert').value.trim(),
+      purchasePriceEGP: cost,
+      manualValueEGP: value,
+      note: host.querySelector('#diamond-note').value.trim(),
+    };
+    DB.diamonds = DB.diamonds || [];
+    if(_diamondEditId){ const i = DB.diamonds.findIndex(x=>x.id===_diamondEditId); if(i>=0) DB.diamonds[i] = item; _diamondEditId = null; }
+    else DB.diamonds.push(item);
+    saveDB(); renderAll();
+    toast(tt('اتسجل الألماس ✓','Diamond saved ✓'));
+  });
+  const cancelBtn = host.querySelector('#diamond-cancel-edit');
+  if(cancelBtn) cancelBtn.addEventListener('click', ()=>{ _diamondEditId = null; renderAll(); });
+  host.querySelectorAll('[data-diamond-edit]').forEach(b=>b.addEventListener('click', ()=>{
+    const d = (DB.diamonds||[]).find(x=>x.id===b.dataset.diamondEdit);
+    if(!d) return;
+    _diamondEditId = d.id; renderAll();
+    const h2 = document.getElementById('diamonds-section');
+    h2.querySelector('#diamond-name').value = d.name||'';
+    h2.querySelector('#diamond-carats').value = d.carats||'';
+    h2.querySelector('#diamond-count').value = d.count||1;
+    h2.querySelector('#diamond-color').value = d.color||'';
+    h2.querySelector('#diamond-clarity').value = d.clarity||'';
+    h2.querySelector('#diamond-cut').value = d.cut||'';
+    h2.querySelector('#diamond-cert').value = d.certificate||'';
+    h2.querySelector('#diamond-cost').value = d.purchasePriceEGP||'';
+    h2.querySelector('#diamond-value').value = d.manualValueEGP||'';
+    h2.querySelector('#diamond-note').value = d.note||'';
+    h2.querySelector('#diamond-name').focus();
+  }));
+  host.querySelectorAll('[data-diamond-del]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!confirm(tt('تأكيد حذف الألماسة دي؟','Delete this diamond?'))) return;
+    DB.diamonds = (DB.diamonds||[]).filter(x=>x.id!==b.dataset.diamondDel);
+    if(_diamondEditId === b.dataset.diamondDel) _diamondEditId = null;
+    saveDB(); renderAll();
+  }));
+}
+
 function renderAll(){
   renderDashboard();
   renderDebts();
   renderGold();
+  renderSilver();
+  renderDiamonds();
   renderAccounts();
   renderWealth();
   renderTransactions();
