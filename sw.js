@@ -2,8 +2,8 @@
    HTML is network-first so updates always win when online;
    the cache is only an offline fallback. Cross-origin requests
    (Google Drive / OAuth / fonts) are never intercepted or cached. */
-const CACHE = 'fintrack-public-shell-v5';
-const SHELL = ['./index.html', './manifest.json', './icon.svg'];
+const CACHE = 'fintrack-public-shell-v6';
+const SHELL = ['./index.html', './manifest.json?v=2', './icon.svg?v=2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,16 +26,19 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // Drive/API/OAuth/fonts: untouched
 
   const isHTML = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
-  if (isHTML) {
+  // Manifest/icons network-first too: cache-first kept serving the old logo
+  // after rebrands (2026-12-26 bug). Cache is only the offline fallback.
+  const isBrand = /\/(manifest\.json|icon\.svg|og-image\.svg)$/.test(url.pathname);
+  if (isHTML || isBrand) {
     // Network-first: a fresh version always wins when online.
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          caches.open(CACHE).then((cache) => cache.put(isBrand ? req : './index.html', copy));
           return res;
         })
-        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
+        .catch(() => caches.match(isBrand ? req : './index.html', { ignoreSearch: true }))
     );
     return;
   }
