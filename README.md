@@ -38,17 +38,23 @@ you can re-open it from the user guide. From the browser menu you can install it
 ## حالة الإعداد — Setup status
 
 - النسخة العامة منفصلة تمامًا عن نسخة صاحب النظام الشخصية وبياناته.
-- ربط Drive بضغطة واحدة جاهز في الكود (`DEFAULT_CLIENT_ID` في `index.html`)،
-  وبيتفعل نهائيًا بمجرد إضافة Client ID الخاص بصاحب النظام بعد نشر شاشة
-  موافقة OAuth وإضافة رابط الموقع في Authorized JavaScript origins.
-  لحد ما ده يحصل، النظام بيشتغل محليًا بالكامل، وربط Drive متاح بالإعداد
-  اليدوي الاختياري.
+- ربط Drive بضغطة واحدة شغال: Client ID مضمّن في الكود وشاشة موافقة
+  OAuth منشورة، وملف البيانات بيتنشأ في Drive الخاص بالمستخدم نفسه.
 - This public version is fully separate from the owner's personal copy and data.
-- One-tap Drive connect is built in (`DEFAULT_CLIENT_ID` in `index.html`) and
-  goes live once the owner's Client ID is embedded, after publishing the OAuth
-  consent screen and adding this site's origin to Authorized JavaScript
-  origins. Until then the app works fully locally, with optional manual Drive
-  setup.
+- One-tap Drive connect is live: the Client ID is embedded and the OAuth
+  consent screen is published; the data file is created in the user's own Drive.
+
+## قاعدة الدليل — Guide rule
+
+قاعدة ثابتة (2026-12-26): دليل الاستخدام داخل النظام بالعربي والإنجليزي لازم
+يوثّق كل ميزة واستخدام في النظام، وأي تعديل مستقبلي يضيف أو يغيّر سلوكًا
+ظاهرًا للمستخدم لازم يحدّث الدليل باللغتين في نفس الرفعة تلقائيًا، من غير
+ما يتطلب طلب منفصل.
+
+Standing rule (2026-12-26): the in-app guide in Arabic and English must
+document every feature and usage in the system, and any future change that
+adds or changes user-facing behavior must update the guide in both languages
+in the same push, automatically, without a separate request.
 
 ## التواصل — Contact
 
