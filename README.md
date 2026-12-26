@@ -16,13 +16,13 @@ offline.
 
 - لا يوجد سيرفر يستقبل بياناتك. النظام بيشتغل بالكامل على جهازك، وبياناتك
   بتتسجل في متصفحك.
-- مزامنة Google Drive اختيارية وبضغطة واحدة: ملف البيانات بيتنشأ داخل
-  Google Drive الخاص بيك انت، بصلاحية `drive.file` فقط (الملف اللي أنشأه
+- مزامنة Google Drive اختيارية وبضغطة واحدة: ملف البيانات `moneymap-data.json` بيتنشأ داخل
+  Google Drive الخاص بيك انت (ولو عندك ملف `fintrack-data.json` من النسخة القديمة بيكمل عليه)، بصلاحية `drive.file` فقط (الملف اللي أنشأه
   التطبيق نفسه). صاحب النظام لا يستطيع الوصول إلى بياناتك.
 - There is no server receiving your data. The app runs entirely on your
   device and stores data in your browser.
-- Google Drive sync is optional and one-tap: the data file is created inside
-  **your own** Google Drive, with the `drive.file` permission only (the file
+- Google Drive sync is optional and one-tap: the `moneymap-data.json` data file is created inside
+  **your own** Google Drive (an existing legacy `fintrack-data.json` keeps being used), with the `drive.file` permission only (the file
   the app itself created). The system owner cannot access your data.
 
 ## الاستخدام — Usage
