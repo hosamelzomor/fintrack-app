@@ -127,8 +127,19 @@
 
   /* Global small icon toolbar, shown at the top of every page */
   .global-toolbar{
-    display:flex;align-items:center;justify-content:flex-end;gap:8px;
-    margin-bottom:14px;flex-wrap:wrap;
+    display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    margin-bottom:14px;flex-wrap:nowrap;
+  }
+  .gt-btn{flex:0 0 auto;padding:0;}
+  .gt-btn svg{width:17px;height:17px;display:block;}
+  #gt-sync-label{font-size:11px;align-self:center;white-space:nowrap;
+    flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  @media (max-width:640px){
+    .global-toolbar{gap:4px;}
+    .gt-btn{width:32px;height:32px;}
+    .gt-btn svg{width:16px;height:16px;}
+    #gt-sync-label{font-size:10.5px;max-width:48px;}
+    #gt-sync-label .gt-drive-word{display:none;}
   }
   .gt-btn{
     position:relative;
@@ -986,15 +997,15 @@
 
     <!-- Global icon toolbar: appears above every page -->
     <div class="global-toolbar">
-      <button class="gt-btn" id="btn-notify" data-tip="التنبيهات"><span>🔔</span><span class="notify-badge" id="notify-badge"></span></button>
-      <button class="gt-btn" id="btn-lang-toggle" data-tip="English"><span>🌐</span></button>
-      <button class="gt-btn" id="btn-theme-toggle" data-tip="Light Mode"><span>☀</span></button>
-      <button class="gt-btn" id="gt-drive-status" data-tip="Google Drive: not connected"><span>☁</span><span class="gt-dot" id="gt-drive-dot"></span></button>
-      <span id="gt-sync-label" style="font-size:11px;align-self:center;display:none;"></span>
-      <button class="gt-btn" id="btn-connect-drive" data-tip="Connect Google Drive"><span>🔗</span></button>
-      <button class="gt-btn" id="btn-export" data-tip="Export backup (JSON)"><span>⬇</span></button>
-      <button class="gt-btn" id="btn-import" data-tip="Import backup"><span>⬆</span></button>
-      <button class="gt-btn" id="btn-reset-system" data-tip="Reset entire system (wipe all data)"><span>🗑️</span></button>
+      <button class="gt-btn" id="btn-notify" data-tip="التنبيهات"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span class="notify-badge" id="notify-badge"></span></button>
+      <button class="gt-btn" id="btn-lang-toggle" data-tip="English"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span></button>
+      <button class="gt-btn" id="btn-theme-toggle" data-tip="Light Mode"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <button class="gt-btn" id="gt-drive-status" data-tip="Google Drive: not connected"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="gt-dot" id="gt-drive-dot"></span></button>
+      <span id="gt-sync-label" style="display:none;"></span>
+      <button class="gt-btn" id="btn-connect-drive" data-tip="Connect Google Drive"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></button>
+      <button class="gt-btn" id="btn-export" data-tip="Export backup (JSON)"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></button>
+      <button class="gt-btn" id="btn-import" data-tip="Import backup"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span></button>
+      <button class="gt-btn" id="btn-reset-system" data-tip="Reset entire system (wipe all data)"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span></button>
     </div>
 
     <div class="install-banner" id="install-banner"></div>
@@ -2905,13 +2916,13 @@ function updateSyncStatus(state){
     try{ lastSync = localStorage.getItem('fintrack_last_sync'); dirty = localStorage.getItem('fintrack_dirty')==='1'; }catch(e){}
     if(state==='connected'){
       if(dirty){ txt = tt('Drive: تغييرات لسه متزامنتش','Drive: unsynced changes'); warn = true; }
-      else txt = 'Drive \u2713' + (lastSync ? ' ' + new Date(lastSync).toLocaleTimeString(LANG==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'}) : '');
+      else txt = '<span class="gt-drive-word">Drive </span>\u2713' + (lastSync ? ' ' + new Date(lastSync).toLocaleTimeString(LANG==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'}) : '');
     }
     else if(state==='syncing'){ txt = tt('بيزامن…','Syncing…'); }
     else if(state==='conflict'){ txt = tt('⚠️ تعارض نسخ','⚠️ Version conflict'); warn = true; }
     else if(state==='error'){ txt = tt('⚠️ خطأ مزامنة','⚠️ Sync error'); warn = true; }
     else if(state==='disconnected' && dirty){ txt = tt('⚠️ تغييرات غير متزامنة','⚠️ Unsynced changes'); warn = true; }
-    lbl.textContent = txt;
+    lbl.innerHTML = txt;
     lbl.style.color = warn ? 'var(--negative)' : 'var(--text-faint)';
     lbl.style.display = txt ? '' : 'none';
   }
@@ -3055,7 +3066,7 @@ function updateThemeButtonLabel(){
     ? (typeof t==='function' ? t('btn_theme_dark')  : '🌙 Dark Mode')
     : (typeof t==='function' ? t('btn_theme_light') : '☀ Light Mode');
   btn.dataset.tip = label;
-  btn.querySelector('span').textContent = isLight ? '🌙' : '☀';
+  btn.querySelector('span').innerHTML = isLight ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 }
 document.getElementById('btn-theme-toggle').addEventListener('click', ()=>{
   document.body.classList.toggle('light');
